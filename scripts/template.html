@@ -186,13 +186,13 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     <input id="q" type="search" autocomplete="off" placeholder="NCM (0402.21.10), NBS (1.2301.22.00), CNAE (6920-6/01) ou palavra" aria-label="Buscar">
     <button class="limpar" id="limpar" type="button">Limpar</button>
   </div>
-  <p class="ajuda">Digite o código <b>NCM</b> da mercadoria, o código <b>NBS</b> do serviço, a <b>CNAE</b> da atividade ou uma palavra. Pode digitar só o começo do código para ver todos os itens dentro dele. Clique em <b>Limpar</b> para começar uma nova pesquisa.</p>
+  <p class="ajuda">Digite o código <b>NCM</b> da mercadoria, o código <b>NBS</b> do serviço, a <b>CNAE</b> da atividade (com ou sem pontos e barras) ou uma palavra. Pode digitar só o começo do código para ver todos os itens dentro dele. Clique em <b>Limpar</b> para começar uma nova pesquisa.</p>
   <div class="dica">Exemplos:
     <button class="chip" data-q="0402.21.10">0402.21.10</button>
     <button class="chip" data-q="0207.43.00">0207.43.00</button>
     <button class="chip" data-q="1.2301.22.00">1.2301.22.00</button>
     <button class="chip" data-q="6920-6/01">6920-6/01</button>
-    <button class="chip" data-q="5611-2/01">5611-2/01</button>
+    <button class="chip" data-q="5611201">5611201</button>
     <button class="chip" data-q="contabilista">contabilista</button>
     <button class="chip" data-q="aluguel">aluguel</button>
     <button class="chip" data-q="8703">8703</button>
@@ -544,11 +544,16 @@ function render(){
   if (!raw){ res.innerHTML = "Escolha como pesquisar:"; lista.innerHTML = `<div class="guia">
     <div><b>Mercadoria</b><span>Código NCM, completo ou só o começo</span><code>0402.21.10 · 0402</code></div>
     <div><b>Serviço</b><span>Código NBS, começando por 1.</span><code>1.2301.22.00 · 1.13</code></div>
-    <div><b>Atividade</b><span>CNAE com hífen ou barra</span><code>6920-6/01 · cnae 5611</code></div>
+    <div><b>Atividade</b><span>CNAE com ou sem pontuação</span><code>6920-6/01 · 6920601</code></div>
     <div><b>Palavra</b><span>Nome do produto, serviço ou atividade</span><code>arroz · aluguel · estoque</code></div></div>`; return; }
   const d = dig(raw);
   let html = "", n = 0;
-  const ehCnae = /^(cnae\s*)?\d{2}(\.?\d)?(\d-?\d)?(\/\d{2})?$/i.test(raw) && /[-\/]|cnae/i.test(raw);
+  // CNAE em qualquer formato: 7020-4/00, 70.20-4-00, 70204/00, 7020400 ou "cnae 7020".
+  // Só números: vira CNAE quando o código existe na CNAE e não existe na NCM (nenhum código de 7 dígitos é das duas).
+  const soCod = /^[\d.\s\-\/]+$/.test(raw) && !/^1\./.test(raw);
+  const ehCnae = /^cnae\b/i.test(raw)
+    || (soCod && /[-\/]/.test(raw) && d.length >= 2)
+    || (soCod && !/\./.test(raw) && CMAP.has(d) && !NMAP.has(d) && d.length >= 5);
   if (ehCnae){
     let k = d; if (!CMAP.get(k)) k = [...CMAP.keys()].filter(x => x.startsWith(d)).sort((a,b) => a.length - b.length)[0] || d;
     const row = CMAP.get(k);
