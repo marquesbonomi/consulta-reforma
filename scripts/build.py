@@ -147,6 +147,8 @@ NORMAS=[
  ["LC 214/2025 (texto atualizado, com a LC 227/2026)","Institui IBS, CBS e Imposto Seletivo; anexos com NCM/NBS","base"],
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
  ["Resolução CGIBS nº 13, de 22/07/2026","Altera o art. 617 do regulamento: datas de início de créditos presumidos e de parte da Zona Franca","aplicada"],
+ ["Ato Conjunto RFB/CGIBS nº 7, de 11/11/2026","Altera as datas de início dos documentos fiscais eletrônicos e da DeRE (altera o Ato Conjunto nº 4/2026). Ver aba Prazos e obrigações","aplicada"],
+ ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
  ["Resolução CGIBS nº 14, de 29/07/2026","Percentual da arrecadação do IBS que financia o Comitê Gestor em 2027","sem efeito"],
  ["Resoluções CGIBS nº 1, 2, 3, 4, 5, 8, 9, 11, 16, 17 e 18 de 2026","Funcionamento interno do Comitê Gestor: comissões, eleição, regimento, estrutura, processo eletrônico, licitações, competências e pessoal","sem efeito"],
  ["Resoluções CGIBS nº 7, 10, 12 e 15 de 2026","Orçamento do Comitê Gestor para 2026 e 2027","sem efeito"],
@@ -167,8 +169,19 @@ for k_,p_ in {"adv":"advogados","cont":"contabilistas","arq":"arquitetos","adm":
 for a_ in A:
     for k_,t_ in IDS.items():
         if a_["t"].startswith(t_): a_["id"]=k_
+# avisos de atualização (datas e obrigações; não mudam alíquota nem redução)
+AVISO={
+ "rural":"Produtor rural pessoa física que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026).",
+ "financ":"A versão 2 do regulamento, aprovada em 10/11/2026, altera 3 artigos do setor financeiro; o texto ainda não foi publicado. DeRE: entregas de 15/12/2026 (fase 2) e 1º/01/2027 (fase 3), conforme o Ato Conjunto RFB/CGIBS nº 7/2026. Ver aba Prazos e obrigações.",
+ "planos":"DeRE (declaração de regimes específicos): evento D-3201 a partir de 1º/01/2027 (Ato Conjunto RFB/CGIBS nº 7/2026). Ver aba Prazos e obrigações.",
+ "apostas":"DeRE (declaração de regimes específicos): evento D-4201 a partir de 1º/01/2027 (Ato Conjunto RFB/CGIBS nº 7/2026). Ver aba Prazos e obrigações.",
+}
+for a_ in A:
+    if a_["t"].startswith("Frete de transportador autônomo"): a_["aviso"]="Transportador autônomo de cargas que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026)."
 _ids={a_.get("id") for a_ in A}
 assert all(k_ in _ids for k_ in IDS)
+for a_ in A:
+    if a_.get("id") in AVISO: a_["aviso"]=AVISO[a_["id"]]
 assert all(v_[2:] in _ids for vs_ in CNAE_MAP.values() for v_ in vs_ if v_.startswith("a:")) if "CNAE_MAP" in dir() else True
 assert all(k_ in _ids for k_ in IDS), [k_ for k_ in IDS if not any(a_.get("id")==k_ for a_ in A)]
 
