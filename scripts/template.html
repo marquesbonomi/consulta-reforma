@@ -292,6 +292,11 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   </section>
 
   <section>
+    <h2>Como escriturar</h2>
+    <p>O crédito presumido sobre o estoque será escriturado na <b>EFD-Contribuições</b>, que continua ativa em 2027 para isso. As regras estão na Nota Técnica nº 13/2026 da Receita Federal (veja a aba Prazos e obrigações).</p>
+  </section>
+
+  <section>
     <h2>O que ainda depende de regulamentação</h2>
     <p>O § 2º do art. 381 diz que um ato do Poder Executivo federal vai definir como o estoque de 1º/01/2027 será verificado. Esse ato pode exigir inventário com valoração ou outro método. Até ele sair, o caminho seguro é levantar com cuidado o inventário de 31/12/2026, separar os itens por situação (cumulativo, monofásico/ST, vedação parcial) e guardar as notas de entrada.</p>
     <p>Fale com a equipe da Bonomi Contábil para levantar o estoque que dá direito ao crédito na sua empresa.</p>
@@ -351,6 +356,37 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     <h2>CNPJ do produtor rural e do transportador autônomo</h2>
     <p>O produtor rural pessoa física e o transportador autônomo de cargas que <b>não optarem pelo regime regular</b> do IBS e da CBS ficam <b>dispensados da inscrição no CNPJ de 01/01/2027 a 31/12/2028</b>. Nas operações, seguem identificados pelo CPF. A dispensa vale para o produtor rural com receita bruta anual abaixo de R$ 3,6 milhões. É temporária: a exigência do CNPJ continua prevista.</p>
     <p class="cite">Ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026. O texto do ato ainda não foi incluído nesta consulta.</p>
+  </section>
+
+  <section>
+    <h2>EFD-Contribuições a partir de 2027</h2>
+    <p>A apuração regular do PIS/Pasep e da Cofins termina em <b>31/12/2026</b>, mas a EFD-Contribuições continua ativa em 2027 para finalidades específicas. A Nota Técnica nº 13/2026 (que complementa a NT nº 11/2026) traz as regras para escriturar:</p>
+    <ol>
+      <li>Os <b>saldos credores acumulados</b> de PIS/Cofins não cumulativos existentes em 31/12/2026 e o controle do seu uso (LC 214/2025, art. 378).</li>
+      <li>Os <b>créditos presumidos de CBS</b> sobre depreciação, amortização e cota mensal de bens do ativo imobilizado (art. 380).</li>
+      <li>Os <b>créditos presumidos de CBS sobre o estoque</b> de abertura em 01/01/2027 (art. 381; veja a aba Crédito do estoque).</li>
+      <li>As contribuições sobre receitas do <b>regime de caixa</b>, exigidas à medida do recebimento (art. 408, § 3º).</li>
+    </ol>
+    <p>Não foram criados registros novos: só regras de validação e tabelas de apoio.</p>
+    <ul>
+      <li><b>Final de novembro/2026</b>: programa (PGE) com o controle dos saldos credores de 31/12/2026.</li>
+      <li><b>Segunda quinzena de dezembro/2026</b>: versão para o período da CBS (janeiro/2027 em diante).</li>
+      <li>A Receita vai publicar exemplos práticos para os registros <b>1100 e 1500</b> (créditos próprios e sucessão).</li>
+    </ul>
+    <p class="cite">Comunicado da Receita Federal / SPED de 05/11/2026 (Nota Técnica nº 13/2026).</p>
+  </section>
+
+  <section>
+    <h2>APIs de apuração da CBS</h2>
+    <p>A Receita Federal liberou APIs para os sistemas das empresas consultarem a <b>apuração de débitos e créditos de CBS</b>, em ambiente de testes (produção restrita) e de produção (beta).</p>
+    <ul>
+      <li><b>Débitos:</b> origem, documento fiscal de referência, datas de emissão, registro e atualização, valores e situação (suspenso, extinto, devedor etc.).</li>
+      <li><b>Créditos:</b> valores apurados, parcela apropriada (liberada para uso) e a apropriar, utilizada e não utilizada.</li>
+      <li>Os dados são os mesmos do serviço <b>Minha Apuração Assistida de CBS</b>.</li>
+      <li><b>Acesso:</b> o contribuinte ou o procurador digital gera uma chave pelo serviço "Gerar Credencial de Acesso", no portal Serviços da Receita Federal ou no portal Tributação sobre Consumo (Beta). <b>Quem já tinha chave precisa cancelar e gerar uma nova.</b></li>
+      <li>Documentação técnica: <a href="https://docs.receitafederal.gov.br/apuracao-cbs/" target="_blank" rel="noopener">docs.receitafederal.gov.br/apuracao-cbs</a>. Novos serviços por API estavam previstos para novembro/2026.</li>
+    </ul>
+    <p class="cite">Notícia da Receita Federal de 09/11/2026 (atualizada em 10/11/2026).</p>
   </section>
 
   <section>

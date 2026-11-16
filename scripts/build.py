@@ -149,6 +149,8 @@ NORMAS=[
  ["Resolução CGIBS nº 13, de 22/07/2026","Altera o art. 617 do regulamento: datas de início de créditos presumidos e de parte da Zona Franca","aplicada"],
  ["Ato Conjunto RFB/CGIBS nº 7, de 11/11/2026","Altera as datas de início dos documentos fiscais eletrônicos e da DeRE (altera o Ato Conjunto nº 4/2026). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
+ ["Comunicado RFB/SPED, 05/11/2026: EFD-Contribuições, Nota Técnica nº 13/2026","Como a EFD-Contribuições fica a partir de 2027 (saldos credores, créditos presumidos de depreciação e do estoque, regime de caixa). Ver aba Prazos e obrigações","aplicada"],
+ ["Notícia RFB, 09/11/2026: novas APIs de apuração da CBS","Consulta de débitos e créditos de CBS por API (testes e produção beta). Ver aba Prazos e obrigações","aplicada"],
  ["Resolução CGIBS nº 14, de 29/07/2026","Percentual da arrecadação do IBS que financia o Comitê Gestor em 2027","sem efeito"],
  ["Resoluções CGIBS nº 1, 2, 3, 4, 5, 8, 9, 11, 16, 17 e 18 de 2026","Funcionamento interno do Comitê Gestor: comissões, eleição, regimento, estrutura, processo eletrônico, licitações, competências e pessoal","sem efeito"],
  ["Resoluções CGIBS nº 7, 10, 12 e 15 de 2026","Orçamento do Comitê Gestor para 2026 e 2027","sem efeito"],
