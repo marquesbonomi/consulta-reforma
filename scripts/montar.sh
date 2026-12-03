@@ -15,10 +15,13 @@ python3 -I ../scripts/ncm.py ../fontes/tabela-ncm-vigente.xlsx tipi.json ncm.jso
 pdftotext -layout ../fontes/nbs-2.0.pdf nbs.txt
 python3 -I ../scripts/nbs.py nbs.txt nbs.json
 python3 -I ../scripts/cnae.py ../fontes/cnae-subclasses-2.3.xlsx cnae.json
+pdftotext -layout ../fontes/decreto-12955-2026-regulamento-cbs.pdf cbs.txt
+python3 -I ../scripts/cbs_arts.py cbs.txt cbs_arts.json
+python3 -I ../scripts/cbs_anexos.py ../fontes/decreto-12955-2026-regulamento-cbs.pdf cbs_anx.json
 python3 -I ../scripts/build.py
 cd ..
 python3 -I -c "
 t=open('scripts/template.html').read(); d=open('dados/data.json').read().replace('</','<\\\\/')
 open('index.html','w').write(t.replace('__DATA__',d))"
-rm -f dados/reg.txt dados/lc.txt dados/tipi.txt dados/tipi.json dados/nbs.txt
+rm -f dados/reg.txt dados/lc.txt dados/tipi.txt dados/tipi.json dados/nbs.txt dados/cbs.txt
 echo "index.html gerado."

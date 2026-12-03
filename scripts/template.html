@@ -170,7 +170,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
       <p class="sub">Benefícios de IBS e CBS por NCM, NBS, CNAE ou atividade</p>
     </div>
   </div>
-  <p class="fonte">LC 214/2025 (texto atualizado, com a LC 227/2026), Resolução CGIBS nº 6/2026 (regulamento) e alterações até a Resolução CGIBS nº 18/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026 · Tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3</p>
+  <p class="fonte">LC 214/2025 (texto atualizado, com a LC 227/2026), Resolução CGIBS nº 6/2026 (regulamento do IBS), Decreto nº 12.955/2026 (regulamento da CBS) e alterações até a Resolução CGIBS nº 18/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026 · Tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3</p>
 </header>
 
 <div class="regua">
@@ -406,7 +406,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <section>
     <h2>Regulamento da CBS: mudanças do Decreto nº 13.194/2026</h2>
     <p class="lead">O Decreto nº 13.194, de 02/12/2026, altera o regulamento da CBS (Decreto nº 12.955, de 29/04/2026). Não muda listas de produtos ou serviços, reduções nem alíquotas: muda regras de apuração, de documento fiscal e de setores específicos.</p>
-    <p class="cite">Vigência: na data da publicação (02/12/2026), exceto as mudanças nos arts. 528 a 536 (Zona Franca de Manaus e Áreas de Livre Comércio), que valem a partir de 01/01/2027 (art. 3º). Os artigos citados abaixo são do regulamento da CBS. O texto completo do Decreto nº 12.955/2026 ainda não está nesta consulta.</p>
+    <p class="cite">Vigência: na data da publicação (02/12/2026), exceto as mudanças nos arts. 528 a 536 (Zona Franca de Manaus e Áreas de Livre Comércio), que valem a partir de 01/01/2027 (art. 3º). Os artigos citados abaixo são do regulamento da CBS, que já está nesta consulta consolidado com essas mudanças (o texto de cada artigo aparece nas fichas da pesquisa).</p>
   </section>
 
   <section>
@@ -470,7 +470,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 <script>
 const DATA = __DATA__;
 const TR = {
-  zero:{l:"Alíquota zero",c:"t-zero"}, isento:{l:"Isento",c:"t-zero"}, imune:{l:"Imune",c:"t-zero"},
+  susp:{l:"Suspensão",c:"t-esp"}, zero:{l:"Alíquota zero",c:"t-zero"}, isento:{l:"Isento",c:"t-zero"}, imune:{l:"Imune",c:"t-zero"},
   red60:{l:"Redução de 60%",c:"t-red"}, red30:{l:"Redução de 30%",c:"t-red"}, red40:{l:"Redução de 40%",c:"t-red"},
   red50:{l:"Redução de 50%",c:"t-red"}, red70:{l:"Redução de 70%",c:"t-red"},
   regesp:{l:"Regime específico",c:"t-esp"}, credpres:{l:"Crédito presumido",c:"t-esp"}, is:{l:"Imposto Seletivo",c:"t-is"}
@@ -498,10 +498,15 @@ function calcHTML(red){
 
 function leiHTML(lc, reg, anexo){
   const p = [`LC 214/2025, art. ${lc}${anexo ? ", Anexo " + anexo : ""}`];
-  if (reg && reg !== "—") p.push(`Resolução CGIBS 6/2026, art. ${reg}`);
+  if (reg && reg !== "—") p.push(`Regulamentos do IBS (Resolução CGIBS 6/2026) e da CBS (Decreto 12.955/2026), art. ${reg}`);
   return p.map(x => `<span>${x}</span>`).join("");
 }
 
+function textoRegs(t, tc, lei){
+  if (!t && !tc) return "";
+  const corpo = lei ? esc(t) : (t ? "REGULAMENTO DO IBS (Resolução CGIBS nº 6/2026)\n\n" + esc(t) : "") + (tc ? (t ? "\n\n" : "") + "REGULAMENTO DA CBS (Decreto nº 12.955/2026, consolidado)\n\n" + esc(tc) : "");
+  return `<details><summary>Ver texto ${lei ? "da lei" : "dos regulamentos"}</summary><pre class="txt">${corpo}</pre></details>`;
+}
 function fichaItem(i, m){
   const f = DATA.fontes[i.a], t = TR[f.trat];
   const isAnexo = /^[IVX]+$/.test(i.a);
@@ -513,16 +518,17 @@ function fichaItem(i, m){
     .concat(i.x.map(([k,c]) => `<code class="x" title="Exceção">${c}</code>`)).join("");
   const red = (m && m.tipo === "exc") ? 0 : f.trat === "is" ? null : f.red;
   return `<article class="ficha">
-    <div class="topo"><span class="trat ${t.c}">${t.l}</span>${casa}<span class="onde">${isAnexo ? "Anexo " + i.a + " · item " + i.n + " · " : ""}${esc(f.tit)}</span></div>
+    <div class="topo"><span class="trat ${t.c}">${t.l}</span>${f.cond ? `<span class="casa c-parc">Condicionado</span>` : ""}${casa}<span class="onde">${isAnexo ? "Anexo " + i.a + " · item " + i.n + " · " : f.rot ? esc(f.rot) + " · item " + i.n + " · " : ""}${esc(f.tit)}</span></div>
     <div>${i.g ? `<div class="grupo">${esc(i.g)}</div>` : ""}<p class="desc">${esc(i.d)}</p>
       ${codes ? `<div class="codes">${codes}</div>` : ""}
       ${aviso}
       ${i.pend ? `<p class="obs">Código NBS pendente de classificação na lei.</p>` : ""}
+      ${f.cond ? `<p class="vig">Condição: ${esc(f.cond)}</p>` : ""}
       ${f.trat === "is" ? `<p class="obs">As alíquotas do Imposto Seletivo serão fixadas em lei ordinária. IBS e CBS continuam incidindo normalmente.</p>` : ""}
     </div>
     ${f.trat === "is" ? calcHTML(0) : calcHTML(red)}
     <div class="lei">${leiHTML(f.lc, f.reg, isAnexo ? i.a : "")}</div>
-    ${f.texto ? `<details><summary>Ver texto do regulamento</summary><pre class="txt">${esc(f.texto)}</pre></details>` : ""}
+    ${textoRegs(f.texto, f.textoc)}
   </article>`;
 }
 
@@ -533,7 +539,7 @@ function fichaAtiv(a){
     <div><p class="desc">${esc(a.t)}</p>${a.obs ? `<p class="obs">${esc(a.obs)}</p>` : ""}${a.vig ? `<p class="vig">Vigência: ${esc(a.vig)}</p>` : ""}${a.aviso ? `<p class="vig">Atualização: ${esc(a.aviso)}</p>` : ""}${a.aba ? `<p class="obs"><button class="link-aba" data-ir="${a.aba}">Abrir a explicação completa</button></p>` : ""}</div>
     ${calcHTML(a.red)}
     <div class="lei">${leiHTML(a.lc, a.reg)}</div>
-    <details><summary>Ver texto ${a.reg === "—" ? "da lei" : "do regulamento"}</summary><pre class="txt">${esc(a.texto)}</pre></details>
+    ${textoRegs(a.texto, a.textoc, a.reg === "—")}
   </article>`;
 }
 
@@ -564,8 +570,9 @@ let LTXT = null;
 function leafTxt(){ if (!LTXT) LTXT = LEAVES.map(r => sem(trilha(dig(r[0])).map(x => limpa(x[1])).join(" "))); return LTXT; }
 function tratarNcm(d){
   const r = porCodigo(d, "ncm");
-  const ok = r.filter(x => x.m.tipo === "full" && x.i.a !== "XVII").sort((a,b) => DATA.fontes[b.i.a].red - DATA.fontes[a.i.a].red);
-  return { best: ok[0], is: r.some(x => x.i.a === "XVII" && x.m.tipo === "full"), todas: r };
+  const ok = r.filter(x => x.m.tipo === "full" && x.i.a !== "XVII" && !DATA.fontes[x.i.a].cond).sort((a,b) => DATA.fontes[b.i.a].red - DATA.fontes[a.i.a].red);
+  const cond = r.filter(x => x.m.tipo === "full" && DATA.fontes[x.i.a].cond);
+  return { best: ok[0], is: r.some(x => x.i.a === "XVII" && x.m.tipo === "full"), cond, todas: r };
 }
 function badge(t){
   if (!t.best) return `<span class="trat t-cheia">Alíquota cheia</span>`;
@@ -577,7 +584,7 @@ const ipiTxt = v => v == null ? "ver TIPI" : v === "NT" ? "NT" : v + "%";
 function tabelaNcm(rows, max){
   const tot = cheiaTot();
   const linhas = rows.slice(0, max).map(r => { const d = dig(r[0]), t = tratarNcm(d);
-    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n">${pct(tot*(1-redDe(t)))}</td><td class="n">${ipiTxt(r[2])}</td></tr>`; }).join("");
+    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.cond && t.cond.length ? ` <span class="trat t-esp" title="Benefício só em operações específicas">Condicionado</span>` : ""}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n">${pct(tot*(1-redDe(t)))}</td><td class="n">${ipiTxt(r[2])}</td></tr>`; }).join("");
   return `<div class="tabela"><table><thead><tr><th>NCM</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th><th>IPI</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const NOTA_IPI = `IPI pela TIPI (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026). A partir de 2027 o IPI fica zerado, exceto para produtos com industrialização incentivada na Zona Franca de Manaus (Constituição, ADCT, art. 126, III, "a"; lista a ser divulgada pela União, LC 214/2025, art. 454, § 3º).`;
@@ -599,10 +606,11 @@ function blocoNcm(d, raw){
     const f = DATA.fontes[t.best.i.a];
     st = `<div><h3>${TR[f.trat].l}</h3><p>${/^[IVX]+$/.test(t.best.i.a) ? `Anexo ${t.best.i.a} da LC 214/2025, item ${t.best.i.n}` : esc(f.tit)} · LC art. ${f.lc}${f.reg !== "—" ? ` · Regulamento art. ${f.reg}` : ""}. Detalhes e condições abaixo.</p>${redB < .6 || cap === 30 ? cond : ""}</div>${calcHTML(f.red)}`;
   } else {
-    st = `<div><h3>Alíquota cheia</h3><p>Este NCM não consta nas listas de benefício da LC 214/2025 nem do regulamento do IBS. Aplica-se a alíquota cheia de IBS e CBS.</p>${cond}</div>${calcHTML(0)}`;
+    st = `<div><h3>Alíquota cheia</h3><p>Este NCM não consta nas listas de benefício da LC 214/2025 nem dos regulamentos do IBS e da CBS. Aplica-se a alíquota cheia de IBS e CBS.</p>${cond}</div>${calcHTML(0)}`;
   }
   const ex = (DATA.ncm.ex[row[0]] || []).map(e => `<li>Ex ${e[0]}: ${esc(e[1])} (${ipiTxt(e[2])})</li>`).join("");
-  return `<div class="ncmbox">${tril}<div class="status">${st}</div>
+  const notaCond = t.cond.length ? `<p class="vig">Benefício condicionado: este NCM também está ${t.cond.map(x => esc(DATA.fontes[x.i.a].rot) + " (" + esc(TR[DATA.fontes[x.i.a].trat].l.toLowerCase()) + ")").join(" e ")}, que só vale em operações específicas. Veja a condição abaixo.</p>` : "";
+  return `<div class="ncmbox">${tril}<div class="status">${st}</div>${notaCond}
     ${t.is ? `<p class="obs"><b>Sujeito ao Imposto Seletivo</b> (LC 214/2025, Anexo XVII). As alíquotas serão fixadas em lei ordinária.</p>` : ""}
     <div class="ipi"><b>IPI (TIPI): ${ipiTxt(row[2])}</b>${ex ? `<ul>${ex}</ul>` : ""}<small>${NOTA_IPI}</small></div></div>`;
 }
@@ -778,7 +786,7 @@ $("#normas").innerHTML = DATA.normas.map(([n,d,st]) => `<div class="norma"><b>${
 
 $("#anexos").innerHTML = Object.entries(DATA.fontes).map(([k,f]) => {
   const n = DATA.itens.filter(i => i.a === k).length, t = TR[f.trat];
-  return `<button class="anx" data-a="${k}"><span class="trat ${t.c}" style="align-self:flex-start">${t.l}</span><b>${esc(f.tit)}</b><small>${/^[IVX]+$/.test(k) ? "Anexo " + k + " · " : ""}${n} ${n>1?"itens":"item"} · LC art. ${f.lc}</small></button>`;
+  return `<button class="anx" data-a="${k}"><span class="trat ${t.c}" style="align-self:flex-start">${t.l}</span><b>${esc(f.tit)}</b><small>${/^[IVX]+$/.test(k) ? "Anexo " + k + " · " : f.rot ? esc(f.rot) + " · " : ""}${n} ${n>1?"itens":"item"} · LC art. ${f.lc}</small></button>`;
 }).join("") + `<button class="anx" data-ativ="1"><span class="trat t-esp" style="align-self:flex-start">Vários</span><b>Atividades e regimes</b><small>${DATA.ativ.length} entradas · profissões, imóveis, bares, financeiro…</small></button>`;
 
 $("#anexos").addEventListener("click", e => {

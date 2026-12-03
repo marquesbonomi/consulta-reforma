@@ -7,6 +7,7 @@ No ar em: **https://marquesbonomi.github.io/consulta-reforma/** (GitHub Pages, p
 ## Base legal usada
 - LC 214/2025, texto atualizado com a LC 227/2026 (`fontes/lc-214-2025-atualizada.pdf`): anexos com NCM/NBS.
 - Resolução CGIBS nº 6/2026, regulamento do IBS (`fontes/resolucao-cgibs-6-2026-regulamento-ibs.pdf`).
+- Regulamento da CBS (`fontes/decreto-12955-2026-regulamento-cbs.pdf`, texto consolidado do Planalto, já com o Decreto nº 13.194/2026): mesma numeração de artigos do regulamento do IBS; `cbs_arts.py` separa os artigos (descarta a redação antiga riscada) e `cbs_anexos.py` lê as listas dos Anexos III, IV e V (benefícios condicionados).
 - Tabela NCM vigente (`fontes/tabela-ncm-vigente.xlsx`, Siscomex/Gecex): códigos e descrições oficiais.
 - TIPI (`fontes/tipi.pdf`): alíquota de IPI por NCM, mostrada como informação.
 - NBS 2.0 (`fontes/nbs-2.0.pdf`): códigos e descrições dos serviços.

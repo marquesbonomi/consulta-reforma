@@ -1,6 +1,7 @@
 import json, re
 rows = json.load(open("rows.json"))
 arts = json.load(open("reg_arts.json"))
+carts = json.load(open("cbs_arts.json"))   # regulamento da CBS (Decreto nº 12.955/2026), mesma numeração do regulamento do IBS
 
 ANEXOS = [  # (romano, idx inicio em rows, tratamento, reducao, art LC, art Reg, titulo curto)
  ("I",0,"zero",1.0,"125","199","Cesta Básica Nacional de Alimentos"),
@@ -81,8 +82,8 @@ itens+=IS
 # saúde menstrual (art. 223 Reg / 147 LC) tem NCM no próprio artigo
 itens.append({"a":"art223","n":"1","d":"Tampões higiênicos, absorventes higiênicos internos ou externos (descartáveis ou reutilizáveis), calcinhas absorventes e coletores menstruais, do código 9619.00.00 da NCM/SH, que atendam às normas da Anvisa","g":"","p":[["ncm","9619.00.00"]],"x":[],"pend":False})
 
-def art(n, lim=2200):
-    t=arts.get(n,"")
+def art(n, lim=2200, fonte=None):
+    t=(fonte if fonte is not None else arts).get(n,"")
     m=re.search(r"\n ?Art\. \d+", t[10:]);  t=t[:m.start()+10] if m else t
     return t[:lim]+(" […]" if len(t)>lim else "")
 
@@ -91,11 +92,32 @@ FONTES["XVII"]={"trat":"is","red":0,"lc":"409","reg":"—","tit":"Bens sujeitos 
 FONTES["art223"]={"trat":"zero","red":1.0,"lc":"147","reg":"223","tit":"Cuidados básicos à saúde menstrual"}
 for k,f in FONTES.items():
     f["texto"]=art(f["reg"].split(",")[0]) if f["reg"]!="—" else ""
+    f["textoc"]=art(f["reg"].split(",")[0], fonte=carts) if f["reg"]!="—" else ""
+
+# ---- Anexos do regulamento da CBS com benefícios condicionados (valem para IBS e CBS: LC 214, arts. 105, 109 e 110) ----
+CANX=json.load(open("cbs_anx.json"))
+CFONTES={
+ "R3":("III","susp",None,"105","186","Reporto: bens para portos e ferrovias, com suspensão","Só para beneficiário do Reporto, em bens do ativo imobilizado usados nos serviços portuários e ferroviários do art. 186; a suspensão vira alíquota zero após 5 anos. Compras até 31/12/2028; Simples Nacional não pode aderir."),
+ "R4":("IV","susp",None,"109","196","Bens de capital com suspensão na venda a contribuinte do regime regular","Só quando o comprador é contribuinte do regime regular (inclusive Simples inscrito no regime regular) e incorpora o bem ao ativo imobilizado; aí a suspensão vira alíquota zero."),
+ "R5a":("V, Tabela I","zero",1.0,"110","197","Tratores, máquinas e implementos agrícolas para produtor rural não contribuinte","Alíquota zero só na venda a produtor rural não contribuinte (art. 239). Na venda a outros compradores, alíquota cheia."),
+ "R5b":("V, Tabela II","zero",1.0,"110","197","Veículos de carga para transportador autônomo pessoa física não contribuinte","Alíquota zero só na venda a transportador autônomo de carga pessoa física não contribuinte (art. 250). Na venda a outros compradores, alíquota cheia."),
+}
+CMAPA={"R3":"III","R4":"IV","R5a":"V1","R5b":"V2"}
+# Anexo XI da LC 214 também é condicionado: só vale na venda à administração pública (art. 142 da LC; art. 218 dos regulamentos)
+FONTES["XI"]["cond"]="Os bens e serviços deste anexo só têm a redução quando fornecidos à administração pública direta, autarquias e fundações públicas. Os serviços de segurança da informação e cibernética também têm a redução quando prestados por empresa com sócio brasileiro com pelo menos 20% do capital (art. 218, II). Nas demais vendas, alíquota cheia."
+FONTES["XI"]["rot"]="Anexo XI da LC 214/2025"
+for k,(rom,trat,red,lc,reg,tit,cond) in CFONTES.items():
+    FONTES[k]={"trat":trat,"red":red if red is not None else 0,"lc":lc,"reg":reg,"tit":tit,"cond":cond,"rot":"Regulamento da CBS, Anexo "+rom,
+               "texto":art(reg),"textoc":art(reg, fonte=carts)}
+    for n,d,c in CANX[CMAPA[k]]:
+        P=[["ncm",x] for x in re.findall(r"\d{4}\.\d{2}\.\d{2}|\d{4}\.\d{2}|\d{4}", c)]
+        itens.append({"a":k,"n":n,"d":d,"g":"","p":P,"x":[],"pend":False})
 
 PROF=["administradores","advogados","arquitetos e urbanistas","assistentes sociais","bibliotecários","biólogos","contabilistas (contadores e técnicos em contabilidade)","economistas","economistas domésticos","profissionais de educação física","engenheiros e agrônomos","estatísticos","médicos veterinários e zootecnistas","museólogos","químicos","profissionais de relações públicas","técnicos industriais","técnicos agrícolas"]
 A=[]
 def add(t,trat,red,reg,lc,kw="",regs=None,obs="",vig="",texto=None,aba=""):
-    A.append({"t":t,"trat":trat,"red":red,"reg":reg,"lc":lc,"kw":kw,"obs":obs,"vig":vig,"aba":aba,"texto":texto if texto is not None else "\n\n".join(art(r) for r in (regs or [reg]))})
+    A.append({"t":t,"trat":trat,"red":red,"reg":reg,"lc":lc,"kw":kw,"obs":obs,"vig":vig,"aba":aba,"texto":texto if texto is not None else "\n\n".join(art(r) for r in (regs or [reg])),
+              "textoc":"" if texto is not None else "\n\n".join(art(r, fonte=carts) for r in (regs or [reg]))})
 
 def lc_art(n):
     t=open("lc.txt").read()
@@ -148,7 +170,7 @@ NORMAS=[
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
  ["Resolução CGIBS nº 13, de 22/07/2026","Altera o art. 617 do regulamento: datas de início de créditos presumidos e de parte da Zona Franca","aplicada"],
  ["Decreto nº 13.194, de 02/12/2026","Altera o regulamento da CBS (Decreto nº 12.955/2026): imóveis, pagamento antecipado, documento fiscal, crédito do estoque, cooperativas, serviços financeiros, Zona Franca. Ver aba Regulamento CBS","aplicada"],
- ["Decreto nº 12.955, de 29/04/2026 (regulamento da CBS)","Texto completo ainda não incluído nesta consulta; só as alterações do Decreto nº 13.194/2026","pendente"],
+ ["Decreto nº 12.955, de 29/04/2026 (regulamento da CBS), consolidado com o Decreto nº 13.194/2026","Regulamento da CBS: texto dos artigos em cada ficha e listas de NCM dos Anexos III, IV e V (Reporto e bens de capital)","base"],
  ["Ato Conjunto RFB/CGIBS nº 7, de 11/11/2026","Altera as datas de início dos documentos fiscais eletrônicos e da DeRE (altera o Ato Conjunto nº 4/2026). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
  ["Comunicado RFB/SPED, 05/11/2026: EFD-Contribuições, Nota Técnica nº 13/2026","Como a EFD-Contribuições fica a partir de 2027 (saldos credores, créditos presumidos de depreciação e do estoque, regime de caixa). Ver aba Prazos e obrigações","aplicada"],
