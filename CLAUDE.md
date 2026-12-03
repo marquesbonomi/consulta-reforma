@@ -1,6 +1,7 @@
 # Consulta Reforma Tributária — regras para o Claude
 
-Página pública da Bonomi Contábil para clientes consultarem benefícios de IBS/CBS.
+Página da Bonomi Contábil, protegida por login, para consultar benefícios de IBS/CBS.
+Endereço oficial: **https://crt.bonomi.com.br/** — usar só esse (não citar mais o endereço github.io).
 Falar em português, direto. Público é cliente: linguagem simples, sem jargão interno.
 
 - Qualquer commit no `main` publica o site (GitHub Pages). Testar antes.
@@ -8,6 +9,6 @@ Falar em português, direto. Público é cliente: linguagem simples, sem jargão
   Sempre registrar a norma em `NORMAS` (build.py), mesmo quando não tem efeito.
 - Nunca inventar item, código ou percentual: tudo tem que sair do texto da norma, com o artigo citado.
 - Alíquotas padrão da tela (em `scripts/template.html`): CBS 11,32% e IBS 0,1%.
-- Nada de dado de cliente, senha ou token neste repositório (ele é público).
+- Nada de dado de cliente, senha ou token neste repositório.
 - CNAE e regras por atividade da NBS são ligações por afinidade (`CNAE_MAP`/`NBS_MAP` no build.py), não tabela oficial: a tela avisa isso. Ao mudar, citar o artigo que justifica.
 - O site é protegido por login: `montar.sh` precisa de EMAIL_ACESSO e SENHA_ACESSO (pedir ao dono; nunca gravar em arquivo). Nunca publicar `dados/aberto.html` nem commitar `dados/`.
