@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Consulta Reforma Tributária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +29,8 @@
   --zero:#5fd0a7; --zero-bg:#1b3229; --red:#8dbbec; --red-bg:#1c2a3a; --esp:#e2bf6c; --esp-bg:#332a17;
   --is:#f0938a; --is-bg:#3a1f1c; --warn:#e2bf6c; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
+html{background:var(--bg);min-height:100%}
+body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
 .wrap{max-width:980px;margin:0 auto}
 .marca{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -155,9 +161,14 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .tabela .pos{font-size:.78rem;color:var(--muted);margin-top:1px}
 .t-cheia{background:var(--code-bg);color:var(--muted)}
 .sec{font:700 1.05rem var(--f-display);margin:18px 0 4px}
-.aviso{margin-top:28px;font-size:.84rem;color:var(--muted);max-width:70ch}
+.aviso{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.aviso h2{margin:0;font:700 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.aviso p{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.aviso p b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{text-align:left}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 <header>
@@ -478,7 +489,11 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <div class="normas" id="normas"></div>
 </div>
 
-<p class="aviso">Material informativo da Bonomi Contábil, com base na LC 214/2025, na Resolução CGIBS nº 6/2026, nas tabelas NCM, TIPI, NBS e CNAE. Código NCM ou NBS que não consta nas listas de benefício segue a alíquota cheia. As reduções valem para IBS e CBS. O cálculo mostra só a alíquota nominal, sem base de cálculo, redutores ou créditos, e vários benefícios dependem das condições descritas em cada artigo. Antes de aplicar no seu negócio, fale com a equipe da Bonomi Contábil.</p>
+<aside class="aviso" aria-label="Aviso">
+  <h2>Aviso importante</h2>
+  <p>Material informativo da <b>Bonomi Contábil</b>, com base na LC 214/2025, nos regulamentos do IBS (Resolução CGIBS nº 6/2026) e da CBS (Decreto nº 12.955/2026) e nas tabelas NCM, TIPI, NBS e CNAE. Código NCM ou NBS que não consta nas listas de benefício segue a alíquota cheia. As reduções valem para IBS e CBS. O cálculo mostra só a alíquota nominal, sem base de cálculo, redutores ou créditos, e vários benefícios dependem das condições descritas em cada artigo.</p>
+  <p><b>Antes de aplicar no seu negócio, fale com a equipe da Bonomi Contábil.</b></p>
+</aside>
 </div>
 
 <script>
@@ -839,3 +854,5 @@ let tm; $("#q").addEventListener("input", () => { clearTimeout(tm); tm = setTime
 $("#q").value = "0402.21.10";
 render();
 </script>
+</body>
+</html>
