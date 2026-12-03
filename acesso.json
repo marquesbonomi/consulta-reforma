@@ -1,0 +1,11 @@
+{
+ "v": 1,
+ "iter": 600000,
+ "users": [
+  {
+   "salt": "DjoAorr4TA5i3hhozlTLpw==",
+   "iv": "lxrl1vJn7tydrDv7",
+   "k": "2F/QsIOdwp2mtoofCTYm1cBLljJeQ3iGF/N1M6k3cHNuQLQijHj830vRCo3KKBJK"
+  }
+ ]
+}

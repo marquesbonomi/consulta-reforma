@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Remonta a base (dados/data.json) a partir dos PDFs em fontes/ e gera o index.html.
+# Remonta a base (dados/data.json) a partir dos PDFs em fontes/ e gera o index.html protegido por login.
 # Precisa de: pdftotext (poppler-utils), python3 e pdfplumber (pip install pdfplumber).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -22,6 +22,11 @@ python3 -I ../scripts/build.py
 cd ..
 python3 -I -c "
 t=open('scripts/template.html').read(); d=open('dados/data.json').read().replace('</','<\\\\/')
-open('index.html','w').write(t.replace('__DATA__',d))"
-rm -f dados/reg.txt dados/lc.txt dados/tipi.txt dados/tipi.json dados/nbs.txt dados/cbs.txt
-echo "index.html gerado."
+open('dados/aberto.html','w').write(t.replace('__DATA__',d))"
+# O site publicado é só a tela de login com o conteúdo criptografado (scripts/proteger.mjs).
+# Precisa do e-mail e da senha de um acesso cadastrado; eles NÃO ficam no repositório.
+if [ -z "${EMAIL_ACESSO:-}" ] || [ -z "${SENHA_ACESSO:-}" ]; then
+  echo "Informe EMAIL_ACESSO e SENHA_ACESSO de um acesso cadastrado. O index.html NÃO foi atualizado."; exit 1
+fi
+node scripts/proteger.mjs dados/aberto.html index.html acesso.json
+echo "index.html (protegido) gerado. Versão aberta para conferência: dados/aberto.html (fora do git)."

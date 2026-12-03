@@ -49,6 +49,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .aliq label{display:flex;align-items:center;gap:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .aliq input{width:6.2em;font:600 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-align:right}
 .aliq .tot{font:600 .95rem var(--f-mono);color:var(--ink)}
+.sair{margin-left:auto;font:600 .85rem var(--f-body);padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
+.sair:hover,.sair:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .aliq .tot span{color:var(--muted);font:600 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
 .busca{margin-top:22px;display:flex;flex-direction:column;gap:10px}
 .busca input{width:100%;font:500 1.15rem var(--f-body);padding:14px 16px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
@@ -206,6 +208,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     <label for="cbs">CBS % <input id="cbs" inputmode="decimal" value="11,32"></label>
     <label for="ibs">IBS % <input id="ibs" inputmode="decimal" value="0,1"></label>
     <div class="tot"><span>Cheia</span><b id="cheia"></b></div>
+    <button type="button" class="sair" id="sair">Sair</button>
   </div>
 </div>
 
@@ -864,6 +867,7 @@ const irNcm = tr => { $("#q").value = tr.dataset.ncm || tr.dataset.cod; render()
 $("#lista").addEventListener("click", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr) irNcm(tr); const ax = e.target.closest("[data-anexo]"); if (ax) verAnexo(ax.dataset.anexo); });
 $("#lista").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); irNcm(tr); } });
 $("#lista").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (!b) return; aba(b.dataset.ir); $(".tabs").scrollIntoView({block:"start"}); });
+$("#sair").addEventListener("click", () => { try { sessionStorage.removeItem("consulta-reforma-acesso"); localStorage.removeItem("consulta-reforma-acesso"); } catch (e) {} location.reload(); });
 $("#limpar").addEventListener("click", () => { $("#q").value = ""; aba("busca"); render(); $("#q").focus(); });
 let tm; $("#q").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { aba("busca"); render(); }, 150); });
 ["cbs","ibs"].forEach(id => $("#"+id).addEventListener("input", render));

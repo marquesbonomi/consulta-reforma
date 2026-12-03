@@ -1,6 +1,6 @@
 # Consulta Reforma Tributária — Bonomi Contábil
 
-Página pública de consulta (repositório `marquesbonomi/consulta-reforma`) dos benefícios de IBS e CBS por NCM, NBS ou atividade.
+Página de consulta, **protegida por login**, (repositório `marquesbonomi/consulta-reforma`) dos benefícios de IBS e CBS por NCM, NBS ou atividade.
 
 No ar em: **https://marquesbonomi.github.io/consulta-reforma/** (GitHub Pages, publica sozinho a cada mudança no `main`). Sem domínio próprio, por decisão do dono: não mexer no DNS do bonomi.com.br.
 
@@ -30,3 +30,14 @@ No ar em: **https://marquesbonomi.github.io/consulta-reforma/** (GitHub Pages, p
 3. Ajustar `scripts/build.py` (entradas `add(...)`, `ANEXOS`, `NORMAS`) e, se a LC mudar de paginação, o intervalo de páginas em `scripts/tables.py`.
 4. Rodar `scripts/montar.sh`, abrir o `index.html` e testar alguns códigos.
 5. Commit no `main` = publicar.
+
+## Acesso (login)
+- O `index.html` publicado é só a tela de login (`scripts/login.html`) com o conteúdo da consulta criptografado
+  (AES-256-GCM). A chave do conteúdo fica em `acesso.json`, cifrada uma vez para cada acesso com uma chave
+  derivada de e-mail + senha (PBKDF2-SHA256, 600 mil iterações). **E-mail e senha não ficam no repositório.**
+- Montar o site exige o e-mail e a senha de um acesso já cadastrado:
+  `EMAIL_ACESSO=... SENHA_ACESSO=... bash scripts/montar.sh`. Sem eles, o `index.html` não é atualizado.
+- Incluir um acesso: `EMAIL_ACESSO=... SENHA_ACESSO=... node scripts/proteger.mjs --incluir NOVO_EMAIL NOVA_SENHA acesso.json`
+  e depois rodar o `montar.sh`. Para tirar um acesso, apagar a entrada dele em `acesso.json` não basta (quem já
+  tinha a chave continua abrindo): é preciso recriar a chave (apagar `acesso.json`, recadastrar quem fica) e remontar.
+- A base montada (`dados/`) e a versão aberta (`dados/aberto.html`) ficam fora do git.
