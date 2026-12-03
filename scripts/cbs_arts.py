@@ -4,7 +4,7 @@
 import re, json, sys
 src = open(sys.argv[1]).read().replace("\f", "\n")
 lines = [l for l in src.split("\n") if not re.search(r"planalto\.gov\.br|\d{2}/\d{2}/\d{4}, \d{2}:\d{2}\s+d12955", l)]
-txt = "\n".join(lines)
+txt = "\n".join(l for l in lines if l.strip())   # sem linhas vazias: a quebra de página não separa um dispositivo em dois
 txt = txt[:txt.find("\n ANEXO I\n") if "\n ANEXO I\n" in txt else len(txt)]
 fim = re.search(r"\n\s+ANEXO I\s*\n", txt)
 if fim: txt = txt[:fim.start()]
@@ -13,13 +13,19 @@ txt = re.sub(r"[ \t]+", " ", txt)
 txt = re.sub(r"(?<![.;:])\n (?!(Art\. \d|§|[IVXL]+ -|[a-z]\)|Parágrafo|\d+\.|CAPÍTULO|Seção|Subseção|TÍTULO|LIVRO))", " ", txt)
 partes = re.split(r"\n ?(?=Art\. \d+(?:-[A-Z])?\.? )", txt)
 ROT = re.compile(r"^ ?(Art\. \d+(?:-[A-Z])?\.?|§ ?\d+º?(?:-[A-Z])?\.?|Parágrafo único\.?|[IVXL]+ ?-|[a-z]\)|\d+\.)")
+NOTA = re.compile(r"^((ou|e) )?\((Redação dada|Incluíd[oa]|Renumerad[oa]|Revogad[oa]) pel[oa] ")
 def limpa(corpo):
-    out = []
+    # a nota "(Redação dada pelo Decreto ...)" às vezes fica numa linha própria: junta à linha do dispositivo
+    linhas = []
     for p in corpo.split("\n"):
         p = p.strip()
         if not p: continue
+        if (NOTA.match(p) or re.match(r"^(nº )?[\d.]+, de \d{4}\)", p)) and linhas: linhas[-1] += " " + p
+        else: linhas.append(p)
+    out = []
+    for p in linhas:
         m = ROT.match(p)
-        nova = re.search(r"\((Redação dada|Incluíd[oa]|Renumerad[oa]) pel[oa] Decreto nº [\d.]+, de \d{4}\)", p)
+        nova = re.search(r"\(Redação dada pel[oa] Decreto", p)
         if nova and m and out:
             rot = m.group(1).replace(" ", "")
             for k in range(len(out) - 1, max(-1, len(out) - 4), -1):
