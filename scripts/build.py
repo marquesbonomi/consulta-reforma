@@ -147,6 +147,8 @@ NORMAS=[
  ["LC 214/2025 (texto atualizado, com a LC 227/2026)","Institui IBS, CBS e Imposto Seletivo; anexos com NCM/NBS","base"],
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
  ["Resolução CGIBS nº 13, de 22/07/2026","Altera o art. 617 do regulamento: datas de início de créditos presumidos e de parte da Zona Franca","aplicada"],
+ ["Decreto nº 13.194, de 02/12/2026","Altera o regulamento da CBS (Decreto nº 12.955/2026): imóveis, pagamento antecipado, documento fiscal, crédito do estoque, cooperativas, serviços financeiros, Zona Franca. Ver aba Regulamento CBS","aplicada"],
+ ["Decreto nº 12.955, de 29/04/2026 (regulamento da CBS)","Texto completo ainda não incluído nesta consulta; só as alterações do Decreto nº 13.194/2026","pendente"],
  ["Ato Conjunto RFB/CGIBS nº 7, de 11/11/2026","Altera as datas de início dos documentos fiscais eletrônicos e da DeRE (altera o Ato Conjunto nº 4/2026). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
  ["Comunicado RFB/SPED, 05/11/2026: EFD-Contribuições, Nota Técnica nº 13/2026","Como a EFD-Contribuições fica a partir de 2027 (saldos credores, créditos presumidos de depreciação e do estoque, regime de caixa). Ver aba Prazos e obrigações","aplicada"],
@@ -182,8 +184,17 @@ for a_ in A:
     if a_["t"].startswith("Frete de transportador autônomo"): a_["aviso"]="Transportador autônomo de cargas que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026)."
 _ids={a_.get("id") for a_ in A}
 assert all(k_ in _ids for k_ in IDS)
+# Decreto nº 13.194/2026 (altera o regulamento da CBS, Decreto nº 12.955/2026)
+D13194={
+ "imoveis":"Regulamento da CBS (Decreto nº 13.194/2026): define serviço de construção civil (art. 360, §§ 13 a 15), administração de imóvel (§ 12-A) e permuta com torna (§ 4º); caução não sofre CBS até ser revertida (art. 363, §§ 6º e 7º); regras do redutor de ajuste estimado e recálculo (arts. 375 e 375-A). Ver aba Regulamento CBS.",
+ "locacao":"Regulamento da CBS (Decreto nº 13.194/2026): administração de imóvel inclui gestão predial, de condomínio e de locações (art. 360, § 12-A). Ver aba Regulamento CBS.",
+ "coop":"Regulamento da CBS (Decreto nº 13.194/2026): a opção pelo regime é feita de 1º de setembro a 30 de novembro do ano anterior (art. 393, § 1º); não há anulação de crédito quando a operação tem alíquota zero por outro dispositivo (art. 391, § 4º).",
+ "rural":"Regulamento da CBS (Decreto nº 13.194/2026): também é produtor rural quem faz aquicultura ou pesca, e o produtor integrado ganhou definição própria (art. 238, II e III).",
+ "financ":"Regulamento da CBS (Decreto nº 13.194/2026): muitas regras do setor mudaram (créditos de quem toma crédito, antecipação de recebíveis, fidelização, seguros, consórcio, novo regime para proteção patrimonial mutualista). Ver aba Regulamento CBS.",
+}
 for a_ in A:
     if a_.get("id") in AVISO: a_["aviso"]=AVISO[a_["id"]]
+    if a_.get("id") in D13194: a_["aviso"]=(a_.get("aviso","")+" "+D13194[a_["id"]]).strip()
 assert all(v_[2:] in _ids for vs_ in CNAE_MAP.values() for v_ in vs_ if v_.startswith("a:")) if "CNAE_MAP" in dir() else True
 assert all(k_ in _ids for k_ in IDS), [k_ for k_ in IDS if not any(a_.get("id")==k_ for a_ in A)]
 
