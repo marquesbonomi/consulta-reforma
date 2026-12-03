@@ -42,7 +42,7 @@ body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font:16px/1
 header{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
 h1{font:700 clamp(1.6rem,4vw,2.2rem)/1.1 var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:.95rem;margin:4px 0 0}
-.fonte{font-size:.8rem;color:var(--muted);text-align:right;max-width:340px}
+.fonte{font-size:.8rem;line-height:1.55;color:var(--muted);text-align:justify;text-align-last:right;hyphens:auto;-webkit-hyphens:auto;max-width:360px;margin:0}
 .regua{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .aliq{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .limpar{flex:none;font:600 1rem var(--f-body);padding:0 18px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--accent);cursor:pointer}
 .limpar:hover{background:var(--accent);color:var(--surface)}
 .limpar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ajuda{margin:0;font-size:.92rem;color:var(--muted);max-width:75ch}
+.ajuda{margin:0;font-size:.92rem;line-height:1.6;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .ajuda b{color:var(--ink);font-weight:600}
 .guia{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .guia div{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -165,7 +165,24 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .aviso h2{margin:0;font:700 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .aviso p{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .aviso p b{color:var(--ink);font-weight:600}
-@media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{text-align:left}}
+@media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{text-align:left;text-align-last:left;max-width:none}
+  /* tabelas de códigos viram cartões: código e selo em cima, descrição, depois Total e IPI */
+  .tabela.cods{overflow:visible;background:none;border:0;border-radius:0}
+  .tabela.cods table,.tabela.cods tbody{display:block}
+  .tabela.cods thead{display:none}
+  .tabela.cods tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"c b" "d d" "t i";gap:6px 12px;padding:12px 14px;margin-bottom:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+  .tabela.cods td{display:block;border:0;padding:0}
+  .tabela.cods td:nth-child(1){grid-area:c;font-size:.92rem;font-weight:600;align-self:center}
+  .tabela.cods td:nth-child(2){grid-area:d}
+  .tabela.cods td:nth-child(3){grid-area:b;text-align:right;align-self:center}
+  .tabela.cods td:nth-child(4){grid-area:t;text-align:left}
+  .tabela.cods td:nth-child(5){grid-area:i;text-align:right}
+  .tabela.cods td.n::before{content:attr(data-label) " ";font:600 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .tabela.cods tbody tr:hover td{background:none}
+  .tabela.cods tbody tr:hover,.tabela.cods tbody tr:focus-visible{border-color:var(--accent);outline:none}
+  .status{grid-template-columns:1fr}
+  .status .calc{justify-self:start;text-align:left}
+  .trilha li{grid-template-columns:6.5em 1fr}}
 </style>
 </head>
 <body>
@@ -613,8 +630,8 @@ const ipiTxt = v => v == null ? "ver TIPI" : v === "NT" ? "NT" : v + "%";
 function tabelaNcm(rows, max){
   const tot = cheiaTot();
   const linhas = rows.slice(0, max).map(r => { const d = dig(r[0]), t = tratarNcm(d);
-    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.cond && t.cond.length ? ` <span class="trat t-esp" title="Benefício só em operações específicas">Condicionado</span>` : ""}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n">${pct(tot*(1-redDe(t)))}</td><td class="n">${ipiTxt(r[2])}</td></tr>`; }).join("");
-  return `<div class="tabela"><table><thead><tr><th>NCM</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th><th>IPI</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.cond && t.cond.length ? ` <span class="trat t-esp" title="Benefício só em operações específicas">Condicionado</span>` : ""}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n" data-label="Total">${pct(tot*(1-redDe(t)))}</td><td class="n" data-label="IPI">${ipiTxt(r[2])}</td></tr>`; }).join("");
+  return `<div class="tabela cods"><table><thead><tr><th>NCM</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th><th>IPI</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const NOTA_IPI = `IPI pela TIPI (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026). A partir de 2027 o IPI fica zerado, exceto para produtos com industrialização incentivada na Zona Franca de Manaus (Constituição, ADCT, art. 126, III, "a"; lista a ser divulgada pela União, LC 214/2025, art. 454, § 3º).`;
 function blocoNcm(d, raw){
@@ -663,8 +680,8 @@ function regrasNbs(d){
 function tabelaNbs(rows, max){
   const tot = cheiaTot();
   const linhas = rows.slice(0, max).map(r => { const d = dig(r[0]), t = tratarNbs(d), pos = BMAP.get(d.slice(0,5));
-    return `<tr tabindex="0" data-cod="${r[0]}"><td class="c">${r[0]}</td><td>${esc(r[1])}${pos ? `<div class="pos">${esc(pos[1].slice(0,110))}</div>` : ""}</td><td>${badge(t)}${!t.best && regrasNbs(d).length ? ` <span class="trat t-esp" title="Depende de quem presta o serviço">Pode ter redução</span>` : ""}</td><td class="n">${pct(tot*(1-redDe(t)))}</td></tr>`; }).join("");
-  return `<div class="tabela"><table><thead><tr><th>NBS</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+    return `<tr tabindex="0" data-cod="${r[0]}"><td class="c">${r[0]}</td><td>${esc(r[1])}${pos ? `<div class="pos">${esc(pos[1].slice(0,110))}</div>` : ""}</td><td>${badge(t)}${!t.best && regrasNbs(d).length ? ` <span class="trat t-esp" title="Depende de quem presta o serviço">Pode ter redução</span>` : ""}</td><td class="n" data-label="Total">${pct(tot*(1-redDe(t)))}</td></tr>`; }).join("");
+  return `<div class="tabela cods"><table><thead><tr><th>NBS</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const NOTA_SERV = `Serviços também podem ter benefício pela atividade de quem presta (ex.: profissões regulamentadas com redução de 30%, bares e restaurantes, hotelaria, imóveis, serviços financeiros). Busque pela atividade ou pela CNAE.`;
 function blocoNbs(d, raw){
@@ -682,7 +699,7 @@ function blocoNbs(d, raw){
     const f = DATA.fontes[t.best.i.a];
     st = `<div><h3>${TR[f.trat].l}</h3><p>Anexo ${t.best.i.a} da LC 214/2025, item ${t.best.i.n} · LC art. ${f.lc} · Regulamento art. ${f.reg}. Detalhes e condições abaixo.</p></div>${calcHTML(f.red)}`;
   } else {
-    st = `<div><h3>Alíquota cheia</h3><p>Este código NBS não consta nas listas de benefício da LC 214/2025 nem do regulamento do IBS. Aplica-se a alíquota cheia de IBS e CBS${rg.length ? ", salvo as regras por atividade listadas abaixo, que dependem de quem presta o serviço" : ""}.</p>${rg.length ? "" : `<p>${NOTA_SERV}</p>`}</div>${calcHTML(0)}`;
+    st = `<div><h3>Alíquota cheia</h3><p>Este código NBS não consta nas listas de benefício da LC 214/2025 nem dos regulamentos do IBS e da CBS. Aplica-se a alíquota cheia de IBS e CBS${rg.length ? ", salvo as regras por atividade listadas abaixo, que dependem de quem presta o serviço" : ""}.</p>${rg.length ? "" : `<p>${NOTA_SERV}</p>`}</div>${calcHTML(0)}`;
   }
   return `<div class="ncmbox">${tril}<div class="status">${st}</div></div>` + fichas;
 }
@@ -709,7 +726,7 @@ function fichaAnexo(rom){
 function tabelaCnae(rows, max){
   const linhas = rows.slice(0, max).map(r => { const d = dig(r[0]), rg = regrasCnae(d);
     return `<tr tabindex="0" data-cod="${r[0]}"><td class="c">${r[0]}</td><td>${esc(r[1])}</td><td>${rg.length ? rg.map(v => { const x = nomeRegra(v), T = TR[x.trat]; return `<span class="trat ${T.c}" title="${esc(x.t)}">${T.l}</span>`; }).join(" ") : `<span class="trat t-cheia">Sem regra específica</span>`}</td></tr>`; }).join("");
-  return `<div class="tabela"><table><thead><tr><th>CNAE</th><th>Atividade</th><th>Regras que podem se aplicar</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  return `<div class="tabela cods"><table><thead><tr><th>CNAE</th><th>Atividade</th><th>Regras que podem se aplicar</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
 const NOTA_CNAE = `A lei não liga benefícios diretamente à CNAE: eles dependem do produto vendido (NCM), do serviço prestado (NBS) ou de condições da atividade. Esta lista mostra as regras que podem se aplicar a quem exerce esta atividade. Confira as condições de cada uma.`;
 function blocoCnae(d, raw){
@@ -725,7 +742,7 @@ function blocoCnae(d, raw){
   const comercio = div >= 45 && div <= 47 ? `<p>No comércio, o IBS e a CBS dependem do <b>NCM de cada produto vendido</b>. Consulte os produtos pelo NCM.</p>` : "";
   const st = rg.length
     ? `<div><h3>${rg.length} ${rg.length>1?"regras podem":"regra pode"} se aplicar</h3><p>${NOTA_CNAE}</p>${comercio}</div>`
-    : `<div><h3>Sem regra específica para esta atividade</h3><p>Não há benefício ligado a esta atividade na LC 214/2025 nem no regulamento do IBS. A princípio aplica-se a alíquota cheia, salvo benefício do produto vendido (NCM) ou do serviço prestado (NBS).</p>${comercio}</div>${calcHTML(0)}`;
+    : `<div><h3>Sem regra específica para esta atividade</h3><p>Não há benefício ligado a esta atividade na LC 214/2025 nem nos regulamentos do IBS e da CBS. A princípio aplica-se a alíquota cheia, salvo benefício do produto vendido (NCM) ou do serviço prestado (NBS).</p>${comercio}</div>${calcHTML(0)}`;
   const fichas = rg.map(v => v.startsWith("a:") ? fichaAtiv(ATIV.get(v.slice(2))) : fichaAnexo(v.slice(2))).join("");
   return `<div class="ncmbox">${tril}<div class="status">${st}</div></div>` + (fichas ? `<h2 class="sec">Regras que podem se aplicar</h2><div class="lista">${fichas}</div>` : "");
 }
