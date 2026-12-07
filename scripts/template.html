@@ -934,7 +934,10 @@ async function chaveChat(K){ const hk = await crypto.subtle.importKey("raw", K, 
 function carregarBase(){
   if (!carregandoBase) carregandoBase = (async () => {
     const K = await chaveSite(); if (!K) throw new Error("sem-login");
-    const r = await fetch("corpus.bin", { cache: "no-cache" }); if (!r.ok) throw new Error("sem-base");
+    // o crt.bonomi.com.br (Vercel) repassa só a página principal; se o arquivo não vier daqui, busca no GitHub Pages
+    let r = null;
+    for (const u of ["corpus.bin", ...(CHAT.base ? [CHAT.base] : [])]){ try { const x = await fetch(u, { cache: "no-cache" }); if (x.ok){ r = x; break; } } catch (e) {} }
+    if (!r) throw new Error("sem-base");
     const buf = new Uint8Array(await r.arrayBuffer());
     const ck = await crypto.subtle.importKey("raw", K, "AES-GCM", false, ["decrypt"]);
     const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, ck, buf.slice(12));

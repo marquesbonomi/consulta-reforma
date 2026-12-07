@@ -1,3 +1,4 @@
 {
- "url": "https://chat-reforma.bonomi.workers.dev/"
+ "url": "https://chat-reforma.bonomi.workers.dev/",
+ "base": "https://marquesbonomi.github.io/consulta-reforma/corpus.bin"
 }
