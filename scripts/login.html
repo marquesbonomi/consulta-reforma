@@ -55,7 +55,8 @@ const b64 = (u) => btoa(String.fromCharCode(...u));
 const CHAVE = 'consulta-reforma-acesso';
 const guarda = { ler(){ try { return sessionStorage.getItem(CHAVE) || localStorage.getItem(CHAVE); } catch { return null; } },
   salvar(k, sempre){ try { (sempre ? localStorage : sessionStorage).setItem(CHAVE, k); } catch {} },
-  limpar(){ try { sessionStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE); } catch {} } };
+  limpar(){ try { for (const k of [CHAVE, CHAVE + '-usuario']) { sessionStorage.removeItem(k); localStorage.removeItem(k); } } catch {} } };
+async function codigoPessoa(email){ const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email.trim().toLowerCase())); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 async function abrirConteudo(K){
   const ck = await crypto.subtle.importKey('raw', K, 'AES-GCM', false, ['decrypt']);
   const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(PACOTE.iv) }, ck, ub64(PACOTE.ct)));
@@ -77,7 +78,9 @@ document.getElementById('f').addEventListener('submit', async (e) => {
   try {
     const K = await chaveDoAcesso(document.getElementById('email').value, document.getElementById('senha').value);
     if (!K) { erro.textContent = 'E-mail ou senha incorretos. Confira e tente de novo.'; erro.hidden = false; return; }
-    guarda.salvar(b64(K), document.getElementById('lembrar').checked);
+    const sempre = document.getElementById('lembrar').checked;
+    guarda.salvar(b64(K), sempre);
+    try { (sempre ? localStorage : sessionStorage).setItem(CHAVE + '-usuario', await codigoPessoa(document.getElementById('email').value)); } catch {}
     await abrirConteudo(K);
   } catch { erro.textContent = 'Não foi possível abrir a consulta neste navegador. Tente atualizar a página.'; erro.hidden = false; }
   finally { bt.disabled = false; bt.textContent = 'Entrar'; }

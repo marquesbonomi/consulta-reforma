@@ -163,6 +163,33 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .tabela .pos{font-size:.78rem;color:var(--muted);margin-top:1px}
 .t-cheia{background:var(--code-bg);color:var(--muted)}
 .sec{font:700 1.05rem var(--f-display);margin:18px 0 4px}
+.chat{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.chat-topo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.chat-topo h2{margin:0;font:700 1.2rem/1.25 var(--f-display)}
+.chat-topo p{margin:0;font-size:.88rem;line-height:1.55;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.chat-msgs{display:flex;flex-direction:column;gap:12px}
+.msg{border-radius:10px;padding:12px 16px;max-width:100%;min-width:0;line-height:1.6;font-size:.97rem}
+.msg-eu{align-self:flex-end;background:var(--accent-soft);color:var(--ink);max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-ia{align-self:stretch;background:var(--surface);border:1px solid var(--line)}
+.msg-ia p{margin:0 0 8px}.msg-ia p:last-child{margin-bottom:0}
+.msg-ia ul,.msg-ia ol{margin:4px 0 8px;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.msg-ia .ref{font-size:.82rem;color:var(--accent);font-weight:600;white-space:normal}
+.msg-ia .digitando{color:var(--muted);font-style:italic}
+.msg-ia details{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.msg-ia details ul{font-size:.82rem}
+.msg-aviso{align-self:stretch;background:var(--esp-bg);color:var(--esp);font-weight:600;font-size:.92rem}
+.msg-erro{align-self:stretch;background:var(--is-bg);color:var(--is);font-weight:600;font-size:.92rem}
+.chat-ex{display:flex;flex-wrap:wrap;gap:6px}
+.chat-ex button{font:500 .88rem var(--f-body);text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chat-ex button:hover,.chat-ex button:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.chat-form{display:flex;flex-direction:column;gap:8px}
+.chat-form textarea{width:100%;font:500 1rem/1.5 var(--f-body);padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical;min-height:3.2em}
+.chat-form textarea:focus{outline:none;border-color:var(--accent)}
+.chat-acoes{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chat-acoes span{font-size:.85rem;color:var(--muted)}
+.botao-chat{font:600 1rem var(--f-body);padding:10px 22px;border:0;border-radius:8px;background:var(--accent);color:var(--surface);cursor:pointer}
+.botao-chat:disabled{opacity:.55;cursor:wait}
+.botao-chat:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .aviso{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:6px}
 .aviso h2{margin:0;font:700 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .aviso p{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
@@ -235,6 +262,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 
 <div class="tabs" role="tablist">
   <button class="tab" role="tab" id="tab-busca" aria-selected="true">Resultado</button>
+  <button class="tab" role="tab" id="tab-chat" aria-selected="false">Pergunte sobre a reforma</button>
   <button class="tab" role="tab" id="tab-anexos" aria-selected="false">Navegar por benefício</button>
   <button class="tab" role="tab" id="tab-estoque" aria-selected="false">Crédito do estoque</button>
   <button class="tab" role="tab" id="tab-prazos" aria-selected="false">Prazos e obrigações</button>
@@ -501,6 +529,20 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     </ul>
     <p class="cite">Dispositivos revogados (art. 2º): parágrafo único do art. 279; inciso III do art. 291; § 5º do art. 310; incisos I e II do art. 315; parágrafo único do art. 316; § 4º do art. 319; §§ 5º e 6º do art. 323; inciso II do § 1º do art. 329; parágrafo único do art. 334; parágrafo único do art. 351; incisos I e II do § 12 do art. 375; e inciso I do § 3º do art. 518.</p>
   </section>
+</div>
+</div>
+
+<div id="v-chat" hidden>
+<div class="chat">
+  <div class="chat-topo">
+    <h2>Pergunte sobre a reforma</h2>
+    <p>Respostas geradas por inteligência artificial (Claude, da Anthropic) a partir das normas desta consulta: LC 214/2025, regulamentos do IBS e da CBS, anexos e atos. Cada resposta cita a base legal; confira os artigos antes de decidir. As perguntas não são guardadas. Limite de 30 perguntas por pessoa por dia.</p>
+  </div>
+  <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
+  <form class="chat-form" id="chat-form">
+    <textarea id="chat-q" aria-label="Sua pergunta" rows="2" maxlength="2000" placeholder="Escreva sua pergunta sobre IBS, CBS ou a transição da reforma"></textarea>
+    <div class="chat-acoes"><span id="chat-rest"></span><button type="submit" class="botao-chat" id="chat-env">Enviar</button></div>
+  </form>
 </div>
 </div>
 
@@ -827,7 +869,7 @@ function verAnexo(a){
 }
 
 function aba(n){
-  for (const k of ["busca","anexos","estoque","prazos","cbs","normas"]){
+  for (const k of ["busca","chat","anexos","estoque","prazos","cbs","normas"]){
     $("#tab-"+k).setAttribute("aria-selected", n===k); $("#v-"+k).hidden = n!==k; }
 }
 const NT = {base:["Base","t-zero"], aplicada:["Aplicada","t-red"], "sem efeito":["Sem efeito nos benefícios","t-esp"], pendente:["Texto pendente","t-cheia"]};
@@ -867,13 +909,123 @@ const irNcm = tr => { $("#q").value = tr.dataset.ncm || tr.dataset.cod; render()
 $("#lista").addEventListener("click", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr) irNcm(tr); const ax = e.target.closest("[data-anexo]"); if (ax) verAnexo(ax.dataset.anexo); });
 $("#lista").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); irNcm(tr); } });
 $("#lista").addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if (!b) return; aba(b.dataset.ir); $(".tabs").scrollIntoView({block:"start"}); });
-$("#sair").addEventListener("click", () => { try { sessionStorage.removeItem("consulta-reforma-acesso"); localStorage.removeItem("consulta-reforma-acesso"); } catch (e) {} location.reload(); });
+$("#sair").addEventListener("click", () => { try { for (const k of ["consulta-reforma-acesso", "consulta-reforma-acesso-usuario"]) { sessionStorage.removeItem(k); localStorage.removeItem(k); } } catch (e) {} location.reload(); });
 $("#limpar").addEventListener("click", () => { $("#q").value = ""; aba("busca"); render(); $("#q").focus(); });
 let tm; $("#q").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { aba("busca"); render(); }, 150); });
 ["cbs","ibs"].forEach(id => $("#"+id).addEventListener("input", render));
 
 $("#q").value = "0402.21.10";
 render();
+// ---------- Chat "Pergunte sobre a reforma" ----------
+// A busca dos trechos acontece aqui na página (base criptografada corpus.bin, aberta com a chave do login).
+// O servidor intermediário (Cloudflare Worker) só confere o acesso, aplica o limite diário e chama o Claude.
+const CHAT = DATA.chat || {};
+const ST = "consulta-reforma-acesso";
+const lerSt = (k) => { try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch (e) { return null; } };
+let BASE = null, carregandoBase = null;
+const historico = [];
+const PARADAS = new Set("que para com por uma umas uns dos das nos nas pelo pela pelos pelas sobre como qual quais quando onde esse essa isso este esta isto aquele aquela tem ter sao foi ser sera seja mais menos muito muita tambem entre ate apos sem sob ou nao sim deve pode podem quem cujo cuja ao aos lhe lhes meu minha seu sua seus suas nosso nossa empresa empresas".split(" "));
+function toks(t){ return sem(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !PARADAS.has(w)).map((w) => /^\d+$/.test(w) ? w : w.length > 6 ? w.slice(0, 6) : w); }
+async function chaveSite(){ const b = lerSt(ST); if (!b) return null; return Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); }
+async function chaveChat(K){ const hk = await crypto.subtle.importKey("raw", K, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return [...new Uint8Array(await crypto.subtle.sign("HMAC", hk, new TextEncoder().encode("chat-v1")))].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+function carregarBase(){
+  if (!carregandoBase) carregandoBase = (async () => {
+    const K = await chaveSite(); if (!K) throw new Error("sem-login");
+    const r = await fetch("corpus.bin", { cache: "no-cache" }); if (!r.ok) throw new Error("sem-base");
+    const buf = new Uint8Array(await r.arrayBuffer());
+    const ck = await crypto.subtle.importKey("raw", K, "AES-GCM", false, ["decrypt"]);
+    const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, ck, buf.slice(12));
+    const docs = JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+    const df = new Map(); let soma = 0;
+    for (const d of docs){ const tf = new Map(); for (const w of toks(d.ref + " " + d.t)) tf.set(w, (tf.get(w) || 0) + 1); d._tf = tf; d._n = [...tf.values()].reduce((a, b) => a + b, 0); soma += d._n; for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1); }
+    BASE = { docs, df, media: soma / docs.length };
+    return BASE;
+  })().catch((e) => { carregandoBase = null; throw e; });
+  return carregandoBase;
+}
+// BM25 simples, com reforço para artigo citado pelo número e para itens ligados a códigos da pergunta
+function buscar(texto, max = 24, limiteChars = 70000){
+  const { docs, df, media } = BASE, N = docs.length, q = [...new Set(toks(texto))];
+  const arts = [...sem(texto).matchAll(/art(?:igo|\.)?\s*(\d+(?:-[a-z])?)/g)].map((m) => m[1]);
+  const pont = [];
+  for (const d of docs){
+    let s = 0;
+    for (const w of q){ const f = d._tf.get(w); if (!f) continue; const idf = Math.log(1 + (N - df.get(w) + .5) / (df.get(w) + .5)); s += idf * (f * 2.2) / (f + 1.2 * (1 - .75 + .75 * d._n / media)); }
+    if (arts.length && arts.some((a) => new RegExp(`art\\. ${a}( |$|\\()`, "i").test(d.ref))) s += 8;
+    if (s > 0) pont.push([s, d]);
+  }
+  pont.sort((a, b) => b[0] - a[0]);
+  const out = []; let tot = 0;
+  for (const [, d] of pont){ if (out.length >= max) break; if (tot + d.t.length > limiteChars) continue; out.push({ ref: d.ref, t: d.t }); tot += d.t.length; }
+  return out;
+}
+// códigos na pergunta: usa o resultado que a própria consulta calcula
+function trechosDeCodigos(texto){
+  const out = [];
+  for (const m of texto.matchAll(/\b(\d{4}\.?\d{2}\.?\d{2})\b/g)){ const d = dig(m[1]), row = NMAP.get(d); if (!row) continue; const t = tratarNcm(d);
+    out.push({ ref: `Consulta – resultado do NCM ${row[0]}`, t: `NCM ${row[0]}: ${trilha(d).map((x) => limpa(x[1])).join(" > ")}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (" + (/^[IVX]+$/.test(t.best.i.a) ? "LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n : DATA.fontes[t.best.i.a].tit) + "; LC art. " + DATA.fontes[t.best.i.a].lc + ")" : "alíquota cheia (não consta nas listas de benefício)"}.` + (t.cond.length ? `\nBenefício condicionado: ${t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | ")}` : "") + (t.is ? "\nSujeito ao Imposto Seletivo (LC 214/2025, Anexo XVII)." : "") + `\nIPI na TIPI: ${ipiTxt(row[2])}.` }); }
+  for (const m of texto.matchAll(/\b(1\.\d{4}\.\d{2}\.\d{2})\b/g)){ const d = dig(m[1]), row = BMAP.get(d); if (!row) continue; const t = tratarNbs(d), rg = regrasNbs(d);
+    out.push({ ref: `Consulta – resultado do NBS ${row[0]}`, t: `NBS ${row[0]}: ${row[1]}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n + ")" : "alíquota cheia pelo código"}.` + (rg.length ? `\nRegras por atividade que podem se aplicar: ${rg.map((v) => nomeRegra(v).t).join("; ")}.` : "") }); }
+  for (const m of texto.matchAll(/\b(\d{4}-?\d\/?\d{2})\b/g)){ const d = dig(m[1]), row = CMAP.get(d); if (!row || d.length !== 7) continue; const rg = regrasCnae(d);
+    out.push({ ref: `Consulta – resultado da CNAE ${row[0]}`, t: `CNAE ${row[0]}: ${row[1]}.\n` + (rg.length ? `Regras que podem se aplicar (ligação por afinidade, não oficial): ${rg.map((v) => nomeRegra(v).t).join("; ")}.` : "Sem regra específica para esta atividade.") }); }
+  return out.slice(0, 4);
+}
+function formatar(txt){
+  const blocos = esc(txt).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]\n]{3,160})\]/g, '<span class="ref">[$1]</span>').split(/\n{2,}/);
+  return blocos.map((b) => {
+    const ls = b.split("\n");
+    if (ls.every((l) => /^\s*[-•]\s+/.test(l))) return "<ul>" + ls.map((l) => "<li>" + l.replace(/^\s*[-•]\s+/, "") + "</li>").join("") + "</ul>";
+    if (ls.every((l) => /^\s*\d+[.)]\s+/.test(l))) return "<ol>" + ls.map((l) => "<li>" + l.replace(/^\s*\d+[.)]\s+/, "") + "</li>").join("") + "</ol>";
+    return "<p>" + ls.join("<br>") + "</p>";
+  }).join("");
+}
+function addMsg(cls, html){ const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("#chat-msgs").appendChild(d); return d; }
+function exemplosChat(){
+  if ($("#chat-msgs").children.length) return;
+  const ex = ["Posso usar o crédito do estoque antes de julho de 2027?", "Serviços de contabilidade têm redução de IBS e CBS?", "Como fica a nota fiscal de serviço a partir de 2027?", "Venda de trator para produtor rural tem alíquota zero?"];
+  const d = addMsg("msg-ia", `<p>${CHAT.url ? "Exemplos de perguntas:" : "O chat está sendo configurado e ficará disponível em breve."}</p>` + (CHAT.url ? `<div class="chat-ex">${ex.map((q) => `<button type="button">${esc(q)}</button>`).join("")}</div>` : ""));
+  d.querySelectorAll(".chat-ex button").forEach((b) => b.addEventListener("click", () => { $("#chat-q").value = b.textContent; $("#chat-q").focus(); }));
+  if (!CHAT.url){ $("#chat-env").disabled = true; $("#chat-q").disabled = true; }
+}
+async function perguntar(pergunta){
+  const usuario = lerSt(ST + "-usuario");
+  if (!usuario){ addMsg("msg-erro", "Para usar o chat, clique em Sair e entre de novo com seu e-mail e senha."); return; }
+  addMsg("msg-eu", esc(pergunta));
+  const caixa = addMsg("msg-ia", '<p class="digitando">Procurando nas normas…</p>');
+  $("#chat-env").disabled = true;
+  try {
+    await carregarBase();
+    const ultimaPerg = historico.filter((m) => m.role === "user").slice(-1).map((m) => m.content).join(" ");
+    const trechos = [...trechosDeCodigos(pergunta), ...buscar(pergunta + " " + pergunta + " " + ultimaPerg)].slice(0, 26);
+    caixa.innerHTML = '<p class="digitando">Analisando os artigos…</p>';
+    const K = await chaveSite();
+    const r = await fetch(CHAT.url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await chaveChat(K) }, body: JSON.stringify({ pergunta, usuario, trechos, historico: historico.slice(-4) }) });
+    if (r.headers.get("X-Restantes")) $("#chat-rest").textContent = `Perguntas restantes hoje: ${r.headers.get("X-Restantes")}`;
+    if (!r.ok){ let m = "O chat está indisponível agora. Tente de novo em alguns minutos."; try { m = (await r.json()).erro || m; } catch (e) {} caixa.className = "msg msg-erro"; caixa.textContent = m; return; }
+    const leitor = r.body.getReader(), dec = new TextDecoder(); let resto = "", texto = "";
+    for (;;){
+      const { value, done } = await leitor.read(); if (done) break;
+      resto += dec.decode(value, { stream: true });
+      const linhas = resto.split("\n"); resto = linhas.pop();
+      for (const l of linhas){ if (!l.trim()) continue; const ev = JSON.parse(l);
+        if (ev.t){ texto += ev.t; caixa.innerHTML = formatar(texto); }
+        if (ev.aviso) addMsg("msg-aviso", esc(ev.aviso));
+        if (ev.erro){ const e = addMsg("msg-erro", esc(ev.erro)); if (!texto) caixa.remove(); }
+        if (ev.restantes !== undefined) $("#chat-rest").textContent = `Perguntas restantes hoje: ${ev.restantes}`; }
+    }
+    if (texto){
+      caixa.insertAdjacentHTML("beforeend", `<details><summary>Trechos consultados (${trechos.length})</summary><ul>${trechos.map((t) => `<li>${esc(t.ref)}</li>`).join("")}</ul></details>`);
+      historico.push({ role: "user", content: pergunta }, { role: "assistant", content: texto.slice(0, 6000) });
+    }
+  } catch (e) {
+    caixa.className = "msg msg-erro";
+    caixa.textContent = e && e.message === "sem-login" ? "Para usar o chat, clique em Sair e entre de novo." : "Não foi possível consultar agora. Verifique a internet e tente de novo.";
+  } finally { $("#chat-env").disabled = false; }
+}
+$("#tab-chat").onclick = () => { aba("chat"); exemplosChat(); if (CHAT.url) carregarBase().catch(() => {}); };
+$("#chat-form").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#chat-q").value.trim(); if (!q || $("#chat-env").disabled) return; $("#chat-q").value = ""; perguntar(q); });
+$("#chat-q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("#chat-form").requestSubmit(); } });
+
 </script>
 </body>
 </html>

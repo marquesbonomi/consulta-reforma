@@ -12,3 +12,4 @@ Falar em português, direto. Público é cliente: linguagem simples, sem jargão
 - Nada de dado de cliente, senha ou token neste repositório.
 - CNAE e regras por atividade da NBS são ligações por afinidade (`CNAE_MAP`/`NBS_MAP` no build.py), não tabela oficial: a tela avisa isso. Ao mudar, citar o artigo que justifica.
 - O site é protegido por login: `montar.sh` precisa de EMAIL_ACESSO e SENHA_ACESSO (pedir ao dono; nunca gravar em arquivo). Nunca publicar `dados/aberto.html` nem commitar `dados/`.
+- Chat: `chat/worker.mjs` (Cloudflare Worker, colado à mão pelo dono) e `chat.json` (endereço). Norma nova só exige remontar o site (corpus.bin vai junto). Nunca pedir nem gravar a chave da API da Anthropic.

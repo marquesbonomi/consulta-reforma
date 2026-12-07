@@ -252,7 +252,7 @@ NBS_MAP={"101":["a:imoveis"],"10301":["a:bares"],"103013":["!a:bares"],  # 1.030
  "11406":["a:comunic"],"11805":["a:turismo"],"122051200":["a:desporto"],"12505":["a:desporto","a:prof-edf"],"12507":["a:hotel"]}
 assert all(v_.lstrip("!")[2:] in _ids for vs_ in NBS_MAP.values() for v_ in vs_), "NBS_MAP com id inexistente"
 NBS=json.load(open("nbs.json")); CNAE=json.load(open("cnae.json"))
-json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
+json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP,"chat":(json.load(open("../chat.json")) if __import__("os").path.exists("../chat.json") else {})}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
 from collections import Counter
 print(len(itens), Counter(i["a"] for i in itens)); print(len(A))
 print([ (i["n"],i["p"],i["x"]) for i in itens if i["a"]=="I"][18:20])

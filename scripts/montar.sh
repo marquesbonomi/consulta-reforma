@@ -19,6 +19,7 @@ pdftotext -layout ../fontes/decreto-12955-2026-regulamento-cbs.pdf cbs.txt
 python3 -I ../scripts/cbs_arts.py cbs.txt cbs_arts.json
 python3 -I ../scripts/cbs_anexos.py ../fontes/decreto-12955-2026-regulamento-cbs.pdf cbs_anx.json
 python3 -I ../scripts/build.py
+python3 -I ../scripts/corpus.py lc.txt reg_arts.json cbs_arts.json data.json ../scripts/template.html corpus.json
 cd ..
 python3 -I -c "
 t=open('scripts/template.html').read(); d=open('dados/data.json').read().replace('</','<\\\\/')
@@ -29,4 +30,5 @@ if [ -z "${EMAIL_ACESSO:-}" ] || [ -z "${SENHA_ACESSO:-}" ]; then
   echo "Informe EMAIL_ACESSO e SENHA_ACESSO de um acesso cadastrado. O index.html NÃO foi atualizado."; exit 1
 fi
 node scripts/proteger.mjs dados/aberto.html index.html acesso.json
+node scripts/proteger.mjs --corpus dados/corpus.json corpus.bin acesso.json
 echo "index.html (protegido) gerado. Versão aberta para conferência: dados/aberto.html (fora do git)."

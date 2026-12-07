@@ -41,3 +41,12 @@ No ar em: **https://crt.bonomi.com.br/** (endereço oficial, definido pela Bonom
   e depois rodar o `montar.sh`. Para tirar um acesso, apagar a entrada dele em `acesso.json` não basta (quem já
   tinha a chave continua abrindo): é preciso recriar a chave (apagar `acesso.json`, recadastrar quem fica) e remontar.
 - A base montada (`dados/`) e a versão aberta (`dados/aberto.html`) ficam fora do git.
+
+## Chat "Pergunte sobre a reforma"
+- Aba dentro da consulta. A busca dos trechos é feita na página: `scripts/corpus.py` monta `dados/corpus.json`
+  (LC 214 e regulamentos artigo por artigo, itens de anexos, atividades e textos das abas) e o `montar.sh`
+  publica criptografado como `corpus.bin`.
+- O servidor intermediário (`chat/worker.mjs`, Cloudflare Workers) guarda a chave da API, confere a `CHAVE_CHAT`,
+  limita 30 perguntas por pessoa por dia e chama o Claude Opus 5.5. Instalação: `chat/COMO-INSTALAR.md`.
+- Endereço do Worker em `chat.json` (`{"url": "..."}`); vazio = aba mostra "chat em configuração".
+- Testes do Worker: `cd chat && npm install && npm run build && npm test` (API simulada, sem custo).

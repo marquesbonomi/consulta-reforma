@@ -1,0 +1,70 @@
+# Monta a base de busca do chat (dados/corpus.json): LC 214 e regulamentos artigo por artigo,
+# itens dos anexos, atividades e os textos das abas informativas. Cada trecho tem a sua referência.
+import json, re, sys, html
+lc_txt, reg_arts, cbs_arts, data_json, template, saida = sys.argv[1:7]
+docs = []
+def add(ref, texto, lim=2400):
+    texto = re.sub(r"[ \t]+", " ", texto).strip()
+    if not texto: return
+    if len(texto) <= lim:
+        docs.append({"ref": ref, "t": texto}); return
+    # artigos longos: partes de até ~lim caracteres, quebrando em parágrafos
+    partes, atual = [], ""
+    for par in texto.split("\n"):
+        if len(atual) + len(par) > lim and atual: partes.append(atual); atual = ""
+        atual += par + "\n"
+    if atual.strip(): partes.append(atual)
+    for k, p in enumerate(partes, 1):
+        docs.append({"ref": f"{ref} (parte {k}/{len(partes)})", "t": p.strip()})
+
+# ---- LC 214/2025: artigos em ordem crescente (artigos citados de outras leis ficam dentro do artigo da LC) ----
+linhas = open(lc_txt).read().replace("\f", "\n").split("\n")
+fim = next(i for i, l in enumerate(linhas) if re.fullmatch(r"\s*ANEXO I\s*", l))
+corpo = [l for l in linhas[:fim] if l.strip() and not re.fullmatch(r"\s*\d{1,3}\s*", l)]
+ART = re.compile(r"^\s*Art\. (\d+)(?:º|°)?(-[A-Z])?\.? ")
+arts, cur, ultimo = {}, None, 0
+for l in corpo:
+    m = ART.match(l)
+    if m:
+        n = int(m.group(1)); chave = m.group(1) + (m.group(2) or "")
+        if n >= ultimo and chave not in arts:
+            cur = chave; ultimo = n; arts[cur] = []
+    if cur: arts[cur].append(l.strip())
+for k, ls in arts.items():
+    t = "\n".join(ls)
+    t = re.sub(r"(?<![.;:])\n(?!(§|[IVXL]+ ?-|[a-z]\)|Parágrafo|Art\.))", " ", t)
+    add(f"LC 214/2025, art. {k}", t)
+n_lc = len(arts)
+
+# ---- regulamentos (mesma numeração de artigos) ----
+for k, t in json.load(open(reg_arts)).items(): add(f"Regulamento do IBS (Resolução CGIBS nº 6/2026), art. {k}", t)
+for k, t in json.load(open(cbs_arts)).items(): add(f"Regulamento da CBS (Decreto nº 12.955/2026), art. {k}", t)
+
+# ---- itens de anexos, atividades e normas ----
+d = json.load(open(data_json))
+F = d["fontes"]
+for i in d["itens"]:
+    f = F[i["a"]]
+    onde = f"LC 214/2025, Anexo {i['a']}" if re.fullmatch(r"[IVX]+", i["a"]) else (f.get("rot") or f["tit"])
+    cod = " ".join(c for _, c in i["p"])
+    add(f"{onde}, item {i['n']}", f"{f['tit']} — tratamento: {f['trat']}" + (f" (redução de {int(round(f['red']*100))}%)" if f.get('red') else "")
+        + (f". Condição: {f['cond']}" if f.get('cond') else "") + f".\nItem {i['n']}: {i['d']}" + (f"\nCódigos: {cod}" if cod else "")
+        + f"\nBase: LC 214/2025, art. {f['lc']}" + (f"; regulamentos do IBS e da CBS, art. {f['reg']}" if f['reg'] != '—' else ""))
+for a in d["ativ"]:
+    add(f"Consulta – {a['t']}", f"{a['t']} — tratamento: {a['trat']}" + (f" (redução de {int(round(a['red']*100))}%)" if a.get('red') else "")
+        + (f"\n{a['obs']}" if a.get('obs') else "") + (f"\nVigência: {a['vig']}" if a.get('vig') else "") + (f"\nAtualização: {a['aviso']}" if a.get('aviso') else "")
+        + f"\nBase: LC 214/2025, art. {a['lc']}" + (f"; regulamentos do IBS e da CBS, art. {a['reg']}" if a['reg'] != '—' else ""))
+add("Consulta – Normas consideradas", "\n".join(f"{n} — {desc} ({st})" for n, desc, st in d["normas"]), lim=6000)
+
+# ---- textos das abas informativas (crédito do estoque, prazos, regulamento CBS) ----
+t = open(template).read()
+for aba, nome in [("v-estoque", "Crédito do estoque"), ("v-prazos", "Prazos e obrigações"), ("v-cbs", "Regulamento CBS (Decreto nº 13.194/2026)")]:
+    i = t.index(f'<div id="{aba}"'); j = t.index('<div id="v-', i + 10)
+    for sec in re.findall(r"<section>(.*?)</section>", t[i:j], re.S):
+        h = re.search(r"<h2>(.*?)</h2>", sec)
+        txt = re.sub(r"<(br|/p|/li|/h2|/h3|/tr)>", "\n", sec); txt = html.unescape(re.sub(r"<[^>]+>", " ", txt))
+        txt = "\n".join(re.sub(r"\s+", " ", x).strip() for x in txt.split("\n") if x.strip())
+        add(f"Consulta – aba {nome}: {html.unescape(re.sub('<[^>]+>', '', h.group(1))) if h else ''}", txt, lim=4000)
+
+json.dump(docs, open(saida, "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(docs), "trechos;", n_lc, "artigos da LC 214;", round(sum(len(x["t"]) for x in docs) / 1e6, 2), "milhões de caracteres")

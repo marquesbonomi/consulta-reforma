@@ -1,0 +1,15 @@
+{
+  "name": "consulta-reforma-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild worker.mjs --bundle --format=esm --platform=browser --conditions=worker,browser --target=es2022 --outfile=dist/worker.js --minify --legal-comments=none",
+    "test": "node --test teste.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

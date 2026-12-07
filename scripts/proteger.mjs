@@ -7,9 +7,14 @@
 //     → criptografa aberto.html; o e-mail/senha informados precisam ser de um acesso já cadastrado
 //       (no primeiro uso, sem acesso.json, cria a chave e cadastra esse acesso).
 //   ... node scripts/proteger.mjs --incluir NOVO_EMAIL NOVA_SENHA acesso.json
+//   ... node scripts/proteger.mjs --corpus dados/corpus.json corpus.bin acesso.json
+//     → base de busca do chat, compactada (gzip) e criptografada com a mesma chave do site
+//   ... node scripts/proteger.mjs --chave-chat acesso.json
+//     → mostra a CHAVE_CHAT a colar como segredo no Worker da Cloudflare (derivada da chave do site)
 //     → cadastra mais um acesso (EMAIL_ACESSO/SENHA_ACESSO de um acesso existente liberam a chave).
 import { webcrypto as wc } from 'node:crypto';
 import fs from 'node:fs';
+import zlib from 'node:zlib';
 const ITER = 600000;
 const b64 = (u) => Buffer.from(u).toString('base64');
 const ub64 = (s) => new Uint8Array(Buffer.from(s, 'base64'));
@@ -38,6 +43,32 @@ function exige(v, nome) { if (!v) { console.error(`Falta ${nome}.`); process.exi
 
 const args = process.argv.slice(2);
 const EMAIL = process.env.EMAIL_ACESSO, SENHA = process.env.SENHA_ACESSO;
+
+async function chaveDoSite(arq) {
+  const acesso = JSON.parse(fs.readFileSync(exige(arq, 'acesso.json')));
+  const K = await abre(acesso, exige(EMAIL, 'EMAIL_ACESSO'), exige(SENHA, 'SENHA_ACESSO'));
+  if (!K) { console.error('E-mail/senha de acesso não conferem.'); process.exit(1); }
+  return K;
+}
+// chave do chat = HMAC-SHA256(chave do site, "chat-v1"); a página calcula a mesma coisa depois do login
+async function chaveChat(K) {
+  const hk = await wc.subtle.importKey('raw', K, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return Buffer.from(await wc.subtle.sign('HMAC', hk, enc.encode('chat-v1'))).toString('hex');
+}
+if (args[0] === '--chave-chat') {
+  console.log(await chaveChat(await chaveDoSite(args[1])));
+  process.exit(0);
+}
+if (args[0] === '--corpus') {
+  const [, entrada, saida, arq] = args;
+  const K = await chaveDoSite(arq);
+  const ck = await wc.subtle.importKey('raw', K, 'AES-GCM', false, ['encrypt']);
+  const iv = wc.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await wc.subtle.encrypt({ name: 'AES-GCM', iv }, ck, zlib.gzipSync(fs.readFileSync(exige(entrada, 'corpus.json')), { level: 9 })));
+  fs.writeFileSync(exige(saida, 'saída'), Buffer.concat([Buffer.from(iv), Buffer.from(ct)]));
+  console.log('Base do chat criptografada:', saida, `(${(fs.statSync(saida).size / 1e6).toFixed(2)} MB)`);
+  process.exit(0);
+}
 
 if (args[0] === '--incluir') {
   const [, novoEmail, novaSenha, arq] = args;
