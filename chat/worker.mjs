@@ -87,7 +87,8 @@ export default {
     if (request.method !== "POST") return json({ erro: "Use POST." }, 405, h);
 
     const auth = request.headers.get("Authorization") || "";
-    if (!env.CHAVE_CHAT || !iguais(auth.replace(/^Bearer\s+/i, ""), env.CHAVE_CHAT)) {
+    const segredo = String(env.CHAVE_CHAT || "").replace(/\s+/g, "");
+    if (!segredo || !iguais(auth.replace(/^Bearer\s+/i, "").trim(), segredo)) {
       return json({ erro: "Acesso não autorizado. Saia e entre de novo na consulta." }, 401, h);
     }
     let c;
