@@ -4,16 +4,21 @@ O chat da consulta (aba **Pergunte sobre a reforma**) precisa de um pequeno serv
 da API da Anthropic, confere o login e limita a 30 perguntas por pessoa por dia. Ele fica no
 Cloudflare Workers (plano gratuito), num endereço `*.workers.dev`. **Não mexe no domínio nem no Registro.br.**
 
-## 1. Conta da API da Anthropic (uma vez)
-1. Entre em **console.anthropic.com** com o e-mail da Bonomi.
-2. *Billing*: coloque crédito pré-pago (sugestão inicial: US$ 20).
-3. *Limits*: defina um teto mensal de gasto.
-4. *API Keys* → **Create Key** → copie a chave (começa com `sk-ant-`). Não envie a chave por chat ou e-mail.
+## 1. Chave da API da Anthropic só para o chat (uma vez)
+A Bonomi já tem conta e crédito na API (usada pelos robôs do Zap Contábil, vigias e Sucesso do Cliente).
+**Não criar conta nova**: só uma chave própria para o chat, para o gasto ficar separado e poder ter teto próprio.
+1. Entre em **console.anthropic.com** (conta da Bonomi).
+2. *Settings* → **Workspaces** → **Create Workspace** → nome: `Consulta Reforma`.
+   No workspace, defina o **limite de gasto mensal** (o teto vale só para o chat).
+3. *API Keys* → **Create Key** → workspace `Consulta Reforma`, nome: `chat-consulta-reforma` → copie a chave.
+   Ela vai direto para o segredo do Worker (passo 4). Não envie por WhatsApp, e-mail ou chat.
+4. Se precisar parar o chat, desative só essa chave: os robôs do Zap continuam funcionando.
 
 ## 2. Criar o Worker (uma vez)
-1. Entre em **dash.cloudflare.com** (conta gratuita, com o e-mail da Bonomi).
-2. Menu **Workers & Pages** → **Create** → **Create Worker** → nome: `chat-reforma` → **Deploy**.
-3. **Edit code**: apague todo o conteúdo do editor, cole o conteúdo de `chat/dist/worker.js` e clique em **Deploy**.
+Na **mesma conta da Cloudflare** em que já roda o `zap-roteador` (não mexer nele):
+1. **dash.cloudflare.com** → **Workers & Pages** → **Create** → **Create Worker** → nome: `chat-reforma` → **Deploy**.
+   O endereço será `https://chat-reforma.bonomi.workers.dev`.
+2. **Edit code**: apague todo o conteúdo do editor, cole o conteúdo de `chat/dist/worker.js` e clique em **Deploy**.
 
 ## 3. Contador diário (KV)
 1. Menu **Storage & Databases** → **KV** → **Create** → nome: `chat-reforma-limites`.
