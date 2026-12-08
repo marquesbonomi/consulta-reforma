@@ -42,7 +42,8 @@ body{min-height:100vh;margin:0;background:var(--bg);color:var(--ink);font:16px/1
 header{padding-block:28px 18px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
 h1{font:700 clamp(1.6rem,4vw,2.2rem)/1.1 var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
 .sub{color:var(--muted);font-size:.95rem;margin:4px 0 0}
-.fonte{font-size:.8rem;line-height:1.55;color:var(--muted);text-align:justify;text-align-last:right;hyphens:auto;-webkit-hyphens:auto;max-width:360px;margin:0}
+.fonte{flex:1 1 100%;font-size:.82rem;line-height:1.6;color:var(--muted);text-align:justify;text-align-last:left;hyphens:manual;margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 8px 8px 0;max-width:880px}
+.fonte b{display:block;font:700 .7rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:3px}
 .regua{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .aliq{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
@@ -197,7 +198,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .aviso h2{margin:0;font:700 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .aviso p{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .aviso p b{color:var(--ink);font-weight:600}
-@media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{text-align:left;text-align-last:left;max-width:none}
+@media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{max-width:none}
   /* tabelas de códigos viram cartões: código e selo em cima, descrição, depois Total e IPI */
   .tabela.cods{overflow:visible;background:none;border:0;border-radius:0}
   .tabela.cods table,.tabela.cods tbody{display:block}
@@ -230,7 +231,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
       <p class="sub">Benefícios de IBS e CBS por NCM, NBS, CNAE ou atividade</p>
     </div>
   </div>
-  <p class="fonte">LC 214/2025 (texto atualizado, com a LC 227/2026), Resolução CGIBS nº 6/2026 (regulamento do IBS), Decreto nº 12.955/2026 (regulamento da CBS) e alterações até a Resolução CGIBS nº 18/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026 · Tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3</p>
+  <p class="fonte"><b>Base da consulta</b>Emenda Constitucional nº 132/2023; LC 214/2025, texto atualizado com a LC 227/2026; regulamento do IBS (Resolução CGIBS nº 6/2026) e regulamento da CBS (Decreto nº 12.955/2026), com as alterações até a Resolução CGIBS nº 18/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026; cartilhas da Receita Federal; tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3.</p>
 </header>
 
 <div class="regua">
