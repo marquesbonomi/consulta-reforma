@@ -1,0 +1,82 @@
+# Lê as normas de fontes/legislacao (EC 132, LC 227, portarias) e devolve trechos artigo por artigo para o chat.
+# Usado por corpus.py. Artigos são aceitos só em sequência (1, 2, 3...), para não confundir com artigos
+# de outras leis citados entre aspas; nas emendas, cada dispositivo alterado vira um trecho próprio.
+import re, subprocess, os
+NORMAS_LEG = [
+    ("ec-132-2023.pdf", "EC 132/2023", True),
+    ("lc-227-2026.pdf", "LC 227/2026", False),
+    ("portaria-conjunta-mf-cgibs-7-2026.pdf", "Portaria Conjunta MF/CGIBS nº 7/2026", False),
+    ("portaria-rfb-501-2024.pdf", "Portaria RFB nº 501/2024", False),
+    ("portaria-rfb-549-2025.pdf", "Portaria RFB nº 549/2025", False),
+]
+# artigos que só reescrevem outra lei já incluída na consulta em texto atualizado: entram resumidos
+RESUMO = {
+    "LC 227/2026, art. 174": "Art. 174. A Lei Complementar nº 214, de 16 de janeiro de 2025, passa a vigorar com as alterações deste artigo. "
+        "Observação da consulta: essas alterações já estão no texto atualizado da LC 214/2025 usado nesta consulta; consulte o artigo correspondente da LC 214/2025.",
+}
+LIXO = re.compile(r"^(\d\d/\d\d/\d{4}, \d\d:\d\d|\d+/\d+|https?://\S+|Lcp 227|Emenda Constitucional nº 132|Port\..*nº \d+-\d{4}|NORMAS|Visão Multivigente|\* Este texto não substitui.*)$")
+ART = re.compile(r'^Art\. (\d+)(?:º|°)?(-[A-Z])?\.?\s')
+CIT = re.compile(r'^["“]?Art\. (\d+(?:-[A-Z])?)(?:º|°)?\.?\s')
+
+MARCA = re.compile(r'^(Art\. \d|§|Parágrafo|[IVXL]+ ?[-–]|[a-z]\) )')
+NOTA = re.compile(r'^\[?(Redação|Incluíd|Revogad|Renumerad)|^dada pel|^pelo\(a\)|date_range|^\[$')
+
+def ler(caminho):
+    txt = subprocess.run(["pdftotext", caminho, "-"], capture_output=True, text=True, check=True).stdout.replace("\f", "\n")
+    ls = [l.strip() for l in txt.split("\n") if l.strip() and not LIXO.match(l.strip())]
+    # páginas "multivigentes" da Receita trazem a redação antiga, a marca import_export e a nova: fica só a nova
+    # (se logo antes da marca veio a nota de alteração, não há redação antiga a tirar: é dispositivo incluído)
+    out, apos_nota = [], False
+    for l in ls:
+        if l == "import_export":
+            if not apos_nota:
+                while out and not MARCA.match(out[-1]): out.pop()
+                if out: out.pop()
+            apos_nota = False
+            continue
+        if NOTA.search(l):
+            antes = re.split(r"\s*\[(Redação|Incluíd|Revogad|Renumerad)", l)[0].strip()
+            if antes and not NOTA.search(antes): out.append(antes)
+            apos_nota = True; continue
+        out.append(l); apos_nota = False
+    return out
+
+def juntar(ls):
+    t = "\n".join(ls)
+    return re.sub(r"(?<![.;:])\n(?!([\"“]?§|[\"“]?[IVXL]+ ?[-–]|[\"“]?[a-z]\)|[\"“]?Parágrafo|[\"“]?Art\.))", " ", t)
+
+def trechos(pasta):
+    saida = []
+    for arq, nome, emenda in NORMAS_LEG:
+        ls = ler(os.path.join(pasta, arq))
+        arts, cur, prox = [], None, 1
+        for l in ls:
+            m = ART.match(l)
+            if m and int(m.group(1)) == prox and not m.group(2):
+                cur = [m.group(1), []]; arts.append(cur); prox += 1
+            if cur: cur[1].append(l)
+        for n, linhas in arts:
+            rot = f"{nome}, art. {n}{'º' if int(n) < 10 else ''}"
+            if rot in RESUMO:
+                saida.append((rot, RESUMO[rot])); continue
+            if not emenda:
+                saida.append((rot, juntar(linhas))); continue
+            # emenda: separa cada dispositivo da Constituição/ADCT alterado
+            onde = "ADCT" if "Disposições Constitucionais Transitórias" in " ".join(linhas[:3]) else "Constituição"
+            blocos, atual, alvo = [], [], None
+            for l in linhas:
+                c = CIT.match(l)
+                if c and l is not linhas[0]:
+                    if atual: blocos.append((alvo, atual))
+                    atual, alvo = [], c.group(1)
+                atual.append(l)
+            if atual: blocos.append((alvo, atual))
+            for alvo, b in blocos:
+                saida.append((rot + (f" (texto do art. {alvo} {"do" if onde == "ADCT" else "da"} {onde})" if alvo else ""), juntar(b)))
+    return saida
+
+if __name__ == "__main__":
+    import sys
+    t = trechos(sys.argv[1])
+    for r, x in t: print(len(x), r)
+    print(len(t), "trechos")

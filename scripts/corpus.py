@@ -81,5 +81,11 @@ for arq, nome in CARTILHAS.items():
         ls = [l for l in ls if l and not l.startswith("Sumário ") and not re.fullmatch(r"Receita Federal( \d+ / \d+)?", l)]
         if ls: add(f"{nome}, p. {k}", "\n".join(ls), lim=4000)
 
+# ---- EC 132/2023, LC 227/2026 e portarias (fontes/legislacao), artigo por artigo ----
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import legislacao
+for ref, txt in legislacao.trechos(os.path.join(os.path.dirname(os.path.abspath(template)), "..", "fontes", "legislacao")):
+    add(ref, txt)
+
 json.dump(docs, open(saida, "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(docs), "trechos;", n_lc, "artigos da LC 214;", round(sum(len(x["t"]) for x in docs) / 1e6, 2), "milhões de caracteres")

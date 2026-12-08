@@ -167,7 +167,11 @@ add("Zona Franca de Manaus e Áreas de Livre Comércio","regesp",None,"432","439
 
 NORMAS=[
  ["LC 214/2025 (texto atualizado, com a LC 227/2026)","Institui IBS, CBS e Imposto Seletivo; anexos com NCM/NBS","base"],
+ ["Emenda Constitucional nº 132, de 20/12/2023","A reforma na Constituição: cria IBS, CBS e Imposto Seletivo e define a transição de 2026 a 2033. Disponível no chat","base"],
+ ["LC 227, de 13/01/2026","Comitê Gestor do IBS, processo administrativo do IBS, distribuição da arrecadação, ITCMD e ajustes no Simples Nacional e em outras leis. As alterações que fez na LC 214 já estão no texto da consulta. Disponível no chat","base"],
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
+ ["Portaria Conjunta MF/CGIBS nº 7, de 30/04/2026","Reconhece como regras comuns ao IBS e à CBS as do Livro I dos dois regulamentos, no texto original de 30/04/2026; o reconhecimento não alcança alterações posteriores (art. 1º, parágrafo único). Disponível no chat","sem efeito"],
+ ["Portarias RFB nº 501/2024 e nº 549/2025","Programa da Receita Federal para implantar a reforma e piloto da CBS (fase de testes com empresas). Disponíveis no chat","sem efeito"],
  ["Resolução CGIBS nº 13, de 22/07/2026","Altera o art. 617 do regulamento: datas de início de créditos presumidos e de parte da Zona Franca","aplicada"],
  ["Decreto nº 13.194, de 02/12/2026","Altera o regulamento da CBS (Decreto nº 12.955/2026): imóveis, pagamento antecipado, documento fiscal, crédito do estoque, cooperativas, serviços financeiros, Zona Franca. Ver aba Regulamento CBS","aplicada"],
  ["Decreto nº 12.955, de 29/04/2026 (regulamento da CBS), consolidado com o Decreto nº 13.194/2026","Regulamento da CBS: texto dos artigos em cada ficha e listas de NCM dos Anexos III, IV e V (Reporto e bens de capital)","base"],
