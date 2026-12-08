@@ -618,6 +618,7 @@ function fichaItem(i, m){
       ${aviso}
       ${i.pend ? `<p class="obs">Código NBS pendente de classificação na lei.</p>` : ""}
       ${f.cond ? `<p class="vig">Condição: ${esc(f.cond)}</p>` : ""}
+      ${f.aviso ? `<p class="vig">Atualização: ${esc(f.aviso)}</p>` : ""}
       ${f.trat === "is" ? `<p class="obs">As alíquotas do Imposto Seletivo serão fixadas em lei ordinária. IBS e CBS continuam incidindo normalmente.</p>` : ""}
     </div>
     ${f.trat === "is" ? calcHTML(0) : calcHTML(red)}

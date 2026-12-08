@@ -13,6 +13,7 @@ No ar em: **https://crt.bonomi.com.br/** (endereço oficial, definido pela Bonom
 - NBS 2.0 (`fontes/nbs-2.0.pdf`): códigos e descrições dos serviços.
 - CNAE-Subclasses 2.3 (`fontes/cnae-subclasses-2.3.xlsx`, IBGE): atividades econômicas.
 - Demais resoluções do CGIBS analisadas em `fontes/resolucoes/` (a lista e o efeito de cada uma estão em `NORMAS`, no fim de `scripts/build.py`, e na aba "Normas consideradas" da página).
+- Cartilhas oficiais da Receita Federal em `fontes/cartilhas/` (cashback; medicamentos e saúde menstrual; locação de imóveis): entram no chat página por página (lista `CARTILHAS` em `scripts/corpus.py`) e geram avisos de "Atualização" nas fichas (`CARTILHA` em `scripts/build.py`). Cartilha nova: copiar o PDF para lá e incluir o nome nas duas listas e em `NORMAS`.
 
 ## Como a página é montada
 `scripts/montar.sh` lê os PDFs de `fontes/` e gera `dados/data.json` e `index.html`:

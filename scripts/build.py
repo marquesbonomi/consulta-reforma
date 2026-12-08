@@ -175,6 +175,9 @@ NORMAS=[
  ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
  ["Comunicado RFB/SPED, 05/11/2026: EFD-Contribuições, Nota Técnica nº 13/2026","Como a EFD-Contribuições fica a partir de 2027 (saldos credores, créditos presumidos de depreciação e do estoque, regime de caixa). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia RFB, 09/11/2026: novas APIs de apuração da CBS","Consulta de débitos e créditos de CBS por API (testes e produção beta). Ver aba Prazos e obrigações","aplicada"],
+ ["Cartilha da Receita Federal: Cashback, imposto de volta para as famílias (atualizada em 02/12/2026)","Quem tem direito, percentuais (100% da CBS em energia, água, esgoto, gás canalizado, telecomunicações e botijão de até 13 kg; 20% nos demais), CPF na nota, calendário (CBS desde jan/2027, IBS desde jan/2029). Disponível no chat","aplicada"],
+ ["Cartilha da Receita Federal: O que muda para medicamentos e saúde menstrual (dez/2026)","Alíquota zero (arts. 146 e 147) e redução de 60% (art. 133), lista de medicamentos a cada 120 dias e condição CMED. Disponível no chat e nas fichas","aplicada"],
+ ["Cartilha da Receita Federal: Locação de imóveis, o que muda com o IBS e a CBS (dez/2026)","Quando a pessoa física é contribuinte, redução de 70%, redutor social, temporada como hotelaria, opção de 3,65% para contratos antigos, CNPJ e nota fiscal. Disponível no chat e na ficha de locação","aplicada"],
  ["Resolução CGIBS nº 14, de 29/07/2026","Percentual da arrecadação do IBS que financia o Comitê Gestor em 2027","sem efeito"],
  ["Resoluções CGIBS nº 1, 2, 3, 4, 5, 8, 9, 11, 16, 17 e 18 de 2026","Funcionamento interno do Comitê Gestor: comissões, eleição, regimento, estrutura, processo eletrônico, licitações, competências e pessoal","sem efeito"],
  ["Resoluções CGIBS nº 7, 10, 12 e 15 de 2026","Orçamento do Comitê Gestor para 2026 e 2027","sem efeito"],
@@ -214,6 +217,15 @@ D13194={
  "rural":"Regulamento da CBS (Decreto nº 13.194/2026): também é produtor rural quem faz aquicultura ou pesca, e o produtor integrado ganhou definição própria (art. 238, II e III).",
  "financ":"Regulamento da CBS (Decreto nº 13.194/2026): muitas regras do setor mudaram (créditos de quem toma crédito, antecipação de recebíveis, fidelização, seguros, consórcio, novo regime para proteção patrimonial mutualista). Ver aba Regulamento CBS.",
 }
+# Cartilhas da Receita Federal (dez/2026): orientação, sem mudança de alíquota
+CARTILHA={
+ "locacao":"Cartilha da Receita Federal (dez/2026): a pessoa física só é contribuinte se, no ano anterior, alugou mais de 3 imóveis distintos E teve receita de locação acima do limite (R$ 240 mil corrigidos pelo IPCA; cerca de R$ 260,5 mil até out/2026), conforme LC 214/2025, art. 251, § 1º, I; empresa no regime regular entra no regime imobiliário mesmo com um só imóvel; aluguel residencial por temporada (até 90 dias) segue as regras de hotelaria (art. 253); contratos por prazo determinado firmados até 16/01/2025 podem optar por 3,65% sobre a receita (art. 487).",
+ "med0":"Cartilha da Receita Federal (dez/2026): a lista de medicamentos com alíquota zero é divulgada a cada 120 dias pelo Ministério da Fazenda e pelo Comitê Gestor, ouvido o Ministério da Saúde (art. 146, §§ 3º e 4º).",
+ "med60":"Cartilha da Receita Federal (dez/2026): a redução de 60% é sobre a alíquota, não sobre o preço; para medicamento industrializado ou importado, só vale se a empresa firmou compromisso de ajustamento de conduta com a União e o Comitê Gestor ou cumpre as regras da CMED (art. 133, § 2º).",
+}
+FONTES["art223"]["aviso"]="Cartilha da Receita Federal (dez/2026): a alíquota zero está ligada ao produto (NCM 9619.00.00 e normas da Anvisa), sem cadastro, renda ou idade de quem compra; não se confunde com a distribuição gratuita do Programa Dignidade Menstrual."
+for a_ in A:
+    if a_.get("id") in CARTILHA: a_["aviso"]=(a_.get("aviso","")+" "+CARTILHA[a_["id"]]).strip()
 for a_ in A:
     if a_.get("id") in AVISO: a_["aviso"]=AVISO[a_["id"]]
     if a_.get("id") in D13194: a_["aviso"]=(a_.get("aviso","")+" "+D13194[a_["id"]]).strip()

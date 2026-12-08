@@ -66,5 +66,20 @@ for aba, nome in [("v-estoque", "Crédito do estoque"), ("v-prazos", "Prazos e o
         txt = "\n".join(re.sub(r"\s+", " ", x).strip() for x in txt.split("\n") if x.strip())
         add(f"Consulta – aba {nome}: {html.unescape(re.sub('<[^>]+>', '', h.group(1))) if h else ''}", txt, lim=4000)
 
+# ---- cartilhas oficiais da Receita Federal (fontes/cartilhas), página por página ----
+import subprocess, os
+CARTILHAS = {
+    "rfb-2026-12-cartilha-cashback.pdf": "Cartilha RFB – Cashback: imposto de volta para as famílias (02/12/2026)",
+    "rfb-2026-12-cartilha-medicamentos-saude-menstrual.pdf": "Cartilha RFB – O que muda para medicamentos e saúde menstrual (dez/2026)",
+    "rfb-2026-12-cartilha-locacao-imoveis.pdf": "Cartilha RFB – Locação de imóveis: o que muda com o IBS e a CBS (dez/2026)",
+}
+pasta = os.path.join(os.path.dirname(os.path.abspath(template)), "..", "fontes", "cartilhas")
+for arq, nome in CARTILHAS.items():
+    txt = subprocess.run(["pdftotext", "-layout", os.path.join(pasta, arq), "-"], capture_output=True, text=True, check=True).stdout
+    for k, pag in enumerate(txt.split("\f"), 1):
+        ls = [re.sub(r"\s+", " ", l).strip(" ›") for l in pag.split("\n")]
+        ls = [l for l in ls if l and not l.startswith("Sumário ") and not re.fullmatch(r"Receita Federal( \d+ / \d+)?", l)]
+        if ls: add(f"{nome}, p. {k}", "\n".join(ls), lim=4000)
+
 json.dump(docs, open(saida, "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(docs), "trechos;", n_lc, "artigos da LC 214;", round(sum(len(x["t"]) for x in docs) / 1e6, 2), "milhões de caracteres")
