@@ -8,13 +8,18 @@ NORMAS_LEG = [
     ("portaria-conjunta-mf-cgibs-7-2026.pdf", "Portaria Conjunta MF/CGIBS nº 7/2026", False),
     ("portaria-rfb-501-2024.pdf", "Portaria RFB nº 501/2024", False),
     ("portaria-rfb-549-2025.pdf", "Portaria RFB nº 549/2025", False),
+    ("../atos/ato-conjunto-rfb-cgibs-6-2026.pdf", "Ato Conjunto RFB/CGIBS nº 6/2026", False),
+    ("../atos/ato-conjunto-rfb-cgibs-7-2026.pdf", "Ato Conjunto RFB/CGIBS nº 7/2026", False),
+    ("../atos/ato-conjunto-rfb-cgibs-8-2026.pdf", "Ato Conjunto RFB/CGIBS nº 8/2026", False),
+    ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
+    ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
 ]
 # artigos que só reescrevem outra lei já incluída na consulta em texto atualizado: entram resumidos
 RESUMO = {
     "LC 227/2026, art. 174": "Art. 174. A Lei Complementar nº 214, de 16 de janeiro de 2025, passa a vigorar com as alterações deste artigo. "
         "Observação da consulta: essas alterações já estão no texto atualizado da LC 214/2025 usado nesta consulta; consulte o artigo correspondente da LC 214/2025.",
 }
-LIXO = re.compile(r"^(\d\d/\d\d/\d{4}, \d\d:\d\d|\d+/\d+|https?://\S+|Lcp 227|Emenda Constitucional nº 132|Port\..*nº \d+-\d{4}|NORMAS|Visão Multivigente|\* Este texto não substitui.*)$")
+LIXO = re.compile(r"^(\d+ de \d+|Assinatura digital.*|ROBINSON SAKIYAMA.*|FLAVIO CESAR.*|Secretário Especial da Receita.*|Brasil|Bens e Serviços|Assinado de forma digital|MENDES DE.*|DE OLIVEIRA:\d+|OLIVEIRA:\d+.*|Dados: \d{4}\..*|\d{3} -0\d'00'|\d\d/\d\d/\d{4}, \d\d:\d\d|\d+/\d+|https?://\S+|Lcp 227|Emenda Constitucional nº 132|Port\..*nº \d+-\d{4}|NORMAS|Visão Multivigente|\* Este texto não substitui.*)$")
 ART = re.compile(r'^Art\. (\d+)(?:º|°)?(-[A-Z])?\.?\s')
 CIT = re.compile(r'^["“]?Art\. (\d+(?:-[A-Z])?)(?:º|°)?\.?\s')
 

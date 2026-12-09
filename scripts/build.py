@@ -176,6 +176,10 @@ NORMAS=[
  ["Decreto nº 13.194, de 02/12/2026","Altera o regulamento da CBS (Decreto nº 12.955/2026): imóveis, pagamento antecipado, documento fiscal, crédito do estoque, cooperativas, serviços financeiros, Zona Franca. Ver aba Regulamento CBS","aplicada"],
  ["Decreto nº 12.955, de 29/04/2026 (regulamento da CBS), consolidado com o Decreto nº 13.194/2026","Regulamento da CBS: texto dos artigos em cada ficha e listas de NCM dos Anexos III, IV e V (Reporto e bens de capital)","base"],
  ["Ato Conjunto RFB/CGIBS nº 7, de 11/11/2026","Altera as datas de início dos documentos fiscais eletrônicos e da DeRE (altera o Ato Conjunto nº 4/2026). Ver aba Prazos e obrigações","aplicada"],
+ ["Ato Conjunto RFB/CGIBS nº 6, de 28/08/2026","Nanoempreendedor (pessoa física com receita abaixo de 50% do limite do MEI) fica dispensado de CNPJ e de nota fiscal eletrônica até 31/12/2028, salvo se optar pelo regime regular. Ver aba Prazos e obrigações","aplicada"],
+ ["Ato Conjunto RFB/CGIBS nº 8, de 13/11/2026","Dispensa o produtor rural pessoa física e o transportador autônomo de carga, não optantes pelo regime regular, de inscrição no CNPJ de 01/01/2027 a 31/12/2028. Ver aba Prazos e obrigações","aplicada"],
+ ["Ato Conjunto RFB/CGIBS nº 9, de 01/12/2026","Programa Nacional de Conformidade Tributária (PNCT) para 2027: sem penalidade por obrigação acessória quando houver dúvida relevante e interpretação fundamentada; manifestação técnica; contador indicado. Ver aba Prazos e obrigações","aplicada"],
+ ["Ato Conjunto RFB/CGIBS nº 10, de 04/12/2026","Prazo de até 21 dias para recolher IBS e CBS na importação por remessa internacional no Regime de Tributação Simplificada (Correios e courier OEA). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia oficial do CGIBS, 12/11/2026 (4ª Reunião Ordinária)","Aprovou a versão 2 do regulamento (3 artigos do setor financeiro, texto ainda não publicado), a prorrogação da DeRE e a dispensa temporária de CNPJ para produtor rural e transportador autônomo","aplicada"],
  ["Comunicado RFB/SPED, 05/11/2026: EFD-Contribuições, Nota Técnica nº 13/2026","Como a EFD-Contribuições fica a partir de 2027 (saldos credores, créditos presumidos de depreciação e do estoque, regime de caixa). Ver aba Prazos e obrigações","aplicada"],
  ["Notícia RFB, 09/11/2026: novas APIs de apuração da CBS","Consulta de débitos e créditos de CBS por API (testes e produção beta). Ver aba Prazos e obrigações","aplicada"],
@@ -204,13 +208,13 @@ for a_ in A:
         if a_["t"].startswith(t_): a_["id"]=k_
 # avisos de atualização (datas e obrigações; não mudam alíquota nem redução)
 AVISO={
- "rural":"Produtor rural pessoa física que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026).",
+ "rural":"Produtor rural pessoa física que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (Ato Conjunto RFB/CGIBS nº 8, de 13/11/2026, art. 2º).",
  "financ":"A versão 2 do regulamento, aprovada em 10/11/2026, altera 3 artigos do setor financeiro; o texto ainda não foi publicado. DeRE: entregas de 15/12/2026 (fase 2) e 1º/01/2027 (fase 3), conforme o Ato Conjunto RFB/CGIBS nº 7/2026. Ver aba Prazos e obrigações.",
  "planos":"DeRE (declaração de regimes específicos): evento D-3201 a partir de 1º/01/2027 (Ato Conjunto RFB/CGIBS nº 7/2026). Ver aba Prazos e obrigações.",
  "apostas":"DeRE (declaração de regimes específicos): evento D-4201 a partir de 1º/01/2027 (Ato Conjunto RFB/CGIBS nº 7/2026). Ver aba Prazos e obrigações.",
 }
 for a_ in A:
-    if a_["t"].startswith("Frete de transportador autônomo"): a_["aviso"]="Transportador autônomo de cargas que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (ato conjunto RFB/CGIBS aprovado em 10/11/2026, conforme notícia oficial do CGIBS de 12/11/2026)."
+    if a_["t"].startswith("Frete de transportador autônomo"): a_["aviso"]="Transportador autônomo de cargas que não optar pelo regime regular fica dispensado de inscrição no CNPJ de 1º/01/2027 a 31/12/2028 e segue identificado pelo CPF (Ato Conjunto RFB/CGIBS nº 8, de 13/11/2026, art. 2º)."
 _ids={a_.get("id") for a_ in A}
 assert all(k_ in _ids for k_ in IDS)
 # Decreto nº 13.194/2026 (altera o regulamento da CBS, Decreto nº 12.955/2026)
