@@ -18,7 +18,7 @@ NORMAS_LEG = [
     ("../atos/ato-conjunto-rfb-cgibs-8-2026.pdf", "Ato Conjunto RFB/CGIBS nº 8/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
-] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 11)]
+] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 15)]
 # documentos cujos anexos (listas de membros etc.) não entram no chat
 SEM_ANEXOS = {"ato-tecnico-conjunto-9-2026.pdf"}
 # artigos que só reescrevem outra lei já incluída na consulta em texto atualizado: entram resumidos
