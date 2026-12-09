@@ -11,8 +11,8 @@ if fim: txt = txt[:fim.start()]
 txt = re.sub(r"[ \t]+", " ", txt)
 # junta linhas quebradas no meio da frase
 txt = re.sub(r"(?<![.;:])\n (?!(Art\. \d|§|[IVXL]+ -|[a-z]\)|Parágrafo|\d+\.|CAPÍTULO|Seção|Subseção|TÍTULO|LIVRO))", " ", txt)
-partes = re.split(r"\n ?(?=Art\. \d+(?:-[A-Z])?\.? )", txt)
-ROT = re.compile(r"^ ?(Art\. \d+(?:-[A-Z])?\.?|§ ?\d+º?(?:-[A-Z])?\.?|Parágrafo único\.?|[IVXL]+ ?-|[a-z]\)|\d+\.)")
+partes = re.split(r"\n ?(?=Art\. \d+(?:-[A-Z])?(?:º|\.)? )", txt)
+ROT = re.compile(r"^ ?(Art\. \d+(?:-[A-Z])?(?:º|\.)?|§ ?\d+º?(?:-[A-Z])?\.?|Parágrafo único\.?|[IVXL]+ ?-|[a-z]\)|\d+\.)")
 NOTA = re.compile(r"^((ou|e) )?\((Redação dada|Incluíd[oa]|Renumerad[oa]|Revogad[oa]) pel[oa] ")
 def limpa(corpo):
     # a nota "(Redação dada pelo Decreto ...)" às vezes fica numa linha própria: junta à linha do dispositivo
@@ -38,7 +38,7 @@ def limpa(corpo):
     return "\n".join(out)
 arts = {}
 for p in partes:
-    m = re.match(r"Art\. (\d+(?:-[A-Z])?)\.? ", p)
+    m = re.match(r"Art\. (\d+(?:-[A-Z])?)(?:º|\.)? ", p)
     if not m or m.group(1) in arts: continue
     corpo = re.split(r"\n ?(?:CAPÍTULO|Seção|Subseção|TÍTULO|LIVRO) [IVXL]+", p)[0]
     arts[m.group(1)] = limpa(corpo)

@@ -37,7 +37,7 @@ for k, ls in arts.items():
 n_lc = len(arts)
 
 # ---- regulamentos (mesma numeração de artigos) ----
-for k, t in json.load(open(reg_arts)).items(): add(f"Regulamento do IBS (Resolução CGIBS nº 6/2026), art. {k}", t)
+for k, t in json.load(open(reg_arts)).items(): add(f"Regulamento do IBS (Resolução CGIBS nº 6/2026{', alterado pela Resolução CGIBS nº 23/2026' if t.startswith('[ALTERADO') else ''}), art. {k}", t)
 for k, t in json.load(open(cbs_arts)).items(): add(f"Regulamento da CBS (Decreto nº 12.955/2026), art. {k}", t)
 
 # ---- itens de anexos, atividades e normas ----

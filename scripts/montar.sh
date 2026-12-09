@@ -7,6 +7,7 @@ mkdir -p dados
 cd dados
 pdftotext -layout ../fontes/resolucao-cgibs-6-2026-regulamento-ibs.pdf reg.txt
 python3 -I ../scripts/arts.py reg.txt reg_arts.json
+python3 -I ../scripts/alteracoes_ibs.py reg_arts.json ../fontes/resolucoes/resolucao-cgibs-23-2026-altera-regulamento-ibs.pdf
 pdftotext -layout ../fontes/lc-214-2025-atualizada.pdf lc.txt
 python3 -I ../scripts/tables.py ../fontes/lc-214-2025-atualizada.pdf
 pdftotext -layout ../fontes/tipi.pdf tipi.txt

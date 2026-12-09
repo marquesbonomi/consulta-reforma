@@ -231,7 +231,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
       <p class="sub">Benefícios de IBS e CBS por NCM, NBS, CNAE ou atividade</p>
     </div>
   </div>
-  <p class="fonte"><b>Base da consulta</b>Emenda Constitucional nº 132/2023; LC 214/2025, texto atualizado com a LC 227/2026; regulamento do IBS (Resolução CGIBS nº 6/2026) e regulamento da CBS (Decreto nº 12.955/2026), com as alterações até a Resolução CGIBS nº 18/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026; cartilhas da Receita Federal; tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3.</p>
+  <p class="fonte"><b>Base da consulta</b>Emenda Constitucional nº 132/2023; LC 214/2025, texto atualizado com a LC 227/2026; regulamento do IBS (Resolução CGIBS nº 6/2026, alterada pela Resolução CGIBS nº 23/2026) e regulamento da CBS (Decreto nº 12.955/2026), com as alterações até a Resolução CGIBS nº 24/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026; cartilhas da Receita Federal; tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3.</p>
 </header>
 
 <div class="regua">
@@ -555,7 +555,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <section>
     <h2>O que ainda vem por aí</h2>
     <ul>
-      <li><b>Regulamento do IBS, versão 2:</b> aprovado pelo CGIBS em 10/11/2026, com ajustes em 3 artigos do setor financeiro. O texto ainda não foi publicado. Até lá, esta consulta usa a Resolução CGIBS nº 6/2026.</li>
+      <li><b>Regulamento do IBS:</b> alterado pela Resolução CGIBS nº 23, de 02/12/2026 (85 artigos alterados ou incluídos, inclusive serviços financeiros, imóveis, cooperativas, produtor rural e Zona Franca). Como não há texto consolidado oficial, cada artigo alterado mostra primeiro a nova redação e depois o texto original. Novas alterações serão incluídas quando forem publicadas.</li>
       <li><b>Regulamento da CBS:</b> já atualizado pelo Decreto nº 13.194/2026, incluído nesta consulta (veja a aba Regulamento CBS). Novas alterações serão incluídas quando forem publicadas.</li>
     </ul>
   </section>
@@ -683,7 +683,7 @@ function leiHTML(lc, reg, anexo){
 
 function textoRegs(t, tc, lei){
   if (!t && !tc) return "";
-  const corpo = lei ? esc(t) : (t ? "REGULAMENTO DO IBS (Resolução CGIBS nº 6/2026)\n\n" + esc(t) : "") + (tc ? (t ? "\n\n" : "") + "REGULAMENTO DA CBS (Decreto nº 12.955/2026, consolidado)\n\n" + esc(tc) : "");
+  const corpo = lei ? esc(t) : (t ? "REGULAMENTO DO IBS (Resolução CGIBS nº 6/2026, com as alterações da Resolução CGIBS nº 23/2026)\n\n" + esc(t) : "") + (tc ? (t ? "\n\n" : "") + "REGULAMENTO DA CBS (Decreto nº 12.955/2026, consolidado)\n\n" + esc(tc) : "");
   return `<details><summary>Ver texto ${lei ? "da lei" : "dos regulamentos"}</summary><pre class="txt">${corpo}</pre></details>`;
 }
 function fichaItem(i, m){
