@@ -18,7 +18,9 @@ NORMAS_LEG = [
     ("../atos/ato-conjunto-rfb-cgibs-8-2026.pdf", "Ato Conjunto RFB/CGIBS nº 8/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
-] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 6)]
+] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 11)]
+# documentos cujos anexos (listas de membros etc.) não entram no chat
+SEM_ANEXOS = {"ato-tecnico-conjunto-9-2026.pdf"}
 # artigos que só reescrevem outra lei já incluída na consulta em texto atualizado: entram resumidos
 RESUMO = {
     "LC 227/2026, art. 174": "Art. 174. A Lei Complementar nº 214, de 16 de janeiro de 2025, passa a vigorar com as alterações deste artigo. "
@@ -61,6 +63,7 @@ def trechos(pasta):
     saida = []
     for arq, nome, emenda in NORMAS_LEG:
         ls = ler(os.path.join(pasta, arq))
+        if os.path.basename(arq) in SEM_ANEXOS and "ANEXO I" in ls: ls = ls[:ls.index("ANEXO I")]
         arts, cur, prox = [], None, 1
         for l in ls:
             m = ART.match(l)
