@@ -5,6 +5,7 @@ import re, subprocess, os
 NORMAS_LEG = [
     ("ec-132-2023.pdf", "EC 132/2023", True),
     ("lc-227-2026.pdf", "LC 227/2026", False),
+    ("lc-238-2026.pdf", "LC 238/2026 (limite do MEI)", False),  # texto do Planalto em lc-238-2026.txt (cópia da página em .htm)
     ("portaria-conjunta-mf-cgibs-7-2026.pdf", "Portaria Conjunta MF/CGIBS nº 7/2026", False),
     ("portaria-rfb-501-2024.pdf", "Portaria RFB nº 501/2024", False),
     ("portaria-rfb-549-2025.pdf", "Portaria RFB nº 549/2025", False),
