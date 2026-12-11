@@ -7,6 +7,7 @@ NORMAS_LEG = [
     ("lc-227-2026.pdf", "LC 227/2026", False),
     ("lc-238-2026.pdf", "LC 238/2026 (limite do MEI)", False),
     ("mp-1399-2026.pdf", "MP nº 1.399/2026 (alíquotas do Imposto Seletivo em 2027)", False),  # texto do Planalto em mp-1399-2026.txt  # texto do Planalto em lc-238-2026.txt (cópia da página em .htm)
+    ("portaria-conjunta-mf-cgibs-14-2026.pdf", "Portaria Conjunta MF/CGIBS nº 14/2026 (combustíveis)", False),
     ("portaria-conjunta-mf-cgibs-7-2026.pdf", "Portaria Conjunta MF/CGIBS nº 7/2026", False),
     ("portaria-rfb-501-2024.pdf", "Portaria RFB nº 501/2024", False),
     ("portaria-rfb-549-2025.pdf", "Portaria RFB nº 549/2025", False),
@@ -20,7 +21,8 @@ NORMAS_LEG = [
     ("../atos/ato-conjunto-rfb-cgibs-8-2026.pdf", "Ato Conjunto RFB/CGIBS nº 8/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
-] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 15)]
+    ("../atos/ato-conjunto-rfb-cgibs-11-2026.pdf", "Ato Conjunto RFB/CGIBS nº 11/2026 (valor de mercado do imóvel)", False),  # textos sem PDF: .txt do site de normas da Receita
+] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 16)]
 # documentos cujos anexos (listas de membros etc.) não entram no chat
 SEM_ANEXOS = {"ato-tecnico-conjunto-9-2026.pdf"}
 # artigos que só reescrevem outra lei já incluída na consulta em texto atualizado: entram resumidos
