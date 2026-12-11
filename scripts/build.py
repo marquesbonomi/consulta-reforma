@@ -226,7 +226,7 @@ NORMAS=[
  ["Tabela NCM vigente em 30/10/2026 (última atualização: Resolução Gecex nº 926/2026)","Códigos e descrições oficiais de todas as mercadorias","base"],
  ["NBS 2.0 (Anexo I da Portaria Conjunta RFB/SCS, com alterações até 06/12/2018)","Códigos e descrições oficiais dos serviços","base"],
  ["CNAE-Subclasses 2.3 (IBGE)","Atividades econômicas, ligadas às regras que podem se aplicar a cada uma","base"],
- ["TIPI 2022 (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026)","Alíquotas de IPI por NCM, mostradas como informação","base"],
+ ["TIPI 2022 (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026)","Não é mais mostrada: a partir de 2027 o IPI tem alíquota zero, exceto produtos com industrialização incentivada na Zona Franca de Manaus (ADCT, art. 126, III, \"a\"). Serve de referência para as alíquotas iniciais do Imposto Seletivo (MP nº 1.399/2026, art. 3º, § 1º, III)","base"],
 ]
 # ---- Imposto Seletivo em 2027: alíquotas da MP nº 1.399/2026 (efeitos a partir de 02/02/2027) ----
 # item = item do Anexo XVII da LC 214; p = códigos (prefixos); x = exceções; t = texto mostrado

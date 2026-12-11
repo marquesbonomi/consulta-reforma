@@ -200,7 +200,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .aviso p{margin:0;font-size:.9rem;line-height:1.65;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .aviso p b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.sep{display:none}.ficha{grid-template-columns:1fr}.calc{text-align:left;justify-self:start}.fonte{max-width:none}
-  /* tabelas de códigos viram cartões: código e selo em cima, descrição, depois Total e IPI */
+  /* tabelas de códigos viram cartões: código e selo em cima, descrição, depois o Total */
   .tabela.cods{overflow:visible;background:none;border:0;border-radius:0}
   .tabela.cods table,.tabela.cods tbody{display:block}
   .tabela.cods thead{display:none}
@@ -232,7 +232,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
       <p class="sub">Benefícios de IBS e CBS por NCM, NBS, CNAE ou atividade</p>
     </div>
   </div>
-  <p class="fonte"><b>Base da consulta</b>Emenda Constitucional nº 132/2023; LC 214/2025, texto atualizado com a LC 227/2026; regulamento do IBS (Resolução CGIBS nº 6/2026, alterada pela Resolução CGIBS nº 23/2026) e regulamento da CBS (Decreto nº 12.955/2026), com as alterações até a Resolução CGIBS nº 24/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026; cartilhas da Receita Federal; tabelas NCM, TIPI, NBS 2.0 e CNAE 2.3.</p>
+  <p class="fonte"><b>Base da consulta</b>Emenda Constitucional nº 132/2023; LC 214/2025, texto atualizado com a LC 227/2026; regulamento do IBS (Resolução CGIBS nº 6/2026, alterada pela Resolução CGIBS nº 23/2026) e regulamento da CBS (Decreto nº 12.955/2026), com as alterações até a Resolução CGIBS nº 24/2026, o Ato Conjunto RFB/CGIBS nº 7/2026 e o Decreto nº 13.194/2026; cartilhas da Receita Federal; tabelas NCM, NBS 2.0 e CNAE 2.3.</p>
 </header>
 
 <div class="regua">
@@ -689,7 +689,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 
 <aside class="aviso" aria-label="Aviso">
   <h2>Aviso importante</h2>
-  <p>Material informativo da <b>Bonomi Contábil</b>, com base na LC 214/2025, nos regulamentos do IBS (Resolução CGIBS nº 6/2026) e da CBS (Decreto nº 12.955/2026) e nas tabelas NCM, TIPI, NBS e CNAE. Código NCM ou NBS que não consta nas listas de benefício segue a alíquota cheia. As reduções valem para IBS e CBS. O cálculo mostra só a alíquota nominal, sem base de cálculo, redutores ou créditos, e vários benefícios dependem das condições descritas em cada artigo.</p>
+  <p>Material informativo da <b>Bonomi Contábil</b>, com base na LC 214/2025, nos regulamentos do IBS (Resolução CGIBS nº 6/2026) e da CBS (Decreto nº 12.955/2026) e nas tabelas NCM, NBS e CNAE. Código NCM ou NBS que não consta nas listas de benefício segue a alíquota cheia. As reduções valem para IBS e CBS. O cálculo mostra só a alíquota nominal, sem base de cálculo, redutores ou créditos, e vários benefícios dependem das condições descritas em cada artigo.</p>
   <p><b>Antes de aplicar no seu negócio, fale com a equipe da Bonomi Contábil.</b></p>
 </aside>
 </div>
@@ -793,7 +793,7 @@ function porCodigo(q, kind){
   return out;
 }
 
-// ---- Tabela NCM + TIPI ----
+// ---- Tabela NCM ----
 const NROWS = DATA.ncm.rows, NMAP = new Map(), LEAVES = [];
 for (const r of NROWS){ const d = dig(r[0]); NMAP.set(d, r); if (d.length === 8) LEAVES.push(r); }
 const limpa = t => t.replace(/^[-\s]+/, "");
@@ -812,14 +812,13 @@ function badge(t){
 }
 const cheiaTot = () => num($("#cbs")) + num($("#ibs"));
 const redDe = t => t.best ? DATA.fontes[t.best.i.a].red : 0;
-const ipiTxt = v => v == null ? "ver TIPI" : v === "NT" ? "NT" : v + "%";
 function tabelaNcm(rows, max){
   const tot = cheiaTot();
   const linhas = rows.slice(0, max).map(r => { const d = dig(r[0]), t = tratarNcm(d);
-    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.cond && t.cond.length ? ` <span class="trat t-esp" title="Benefício só em operações específicas">Condicionado</span>` : ""}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n" data-label="Total">${pct(tot*(1-redDe(t)))}</td><td class="n" data-label="IPI">${ipiTxt(r[2])}</td></tr>`; }).join("");
-  return `<div class="tabela cods"><table><thead><tr><th>NCM</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th><th>IPI</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+    return `<tr tabindex="0" data-ncm="${r[0]}"><td class="c">${r[0]}</td><td>${esc(limpa(r[1]))}${(() => { const pos = NMAP.get(d.slice(0,4)); return pos ? `<div class="pos">${esc(limpa(pos[1]).slice(0,110))}${limpa(pos[1]).length > 110 ? "…" : ""}</div>` : ""; })()}</td><td>${badge(t)}${t.cond && t.cond.length ? ` <span class="trat t-esp" title="Benefício só em operações específicas">Condicionado</span>` : ""}${t.is ? ` <span class="trat t-is">Seletivo</span>` : ""}</td><td class="n" data-label="Total">${pct(tot*(1-redDe(t)))}</td></tr>`; }).join("");
+  return `<div class="tabela cods"><table><thead><tr><th>NCM</th><th>Descrição</th><th>IBS/CBS</th><th>Total</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
 }
-const NOTA_IPI = `IPI pela TIPI (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026). A partir de 2027 o IPI fica zerado, exceto para produtos com industrialização incentivada na Zona Franca de Manaus (Constituição, ADCT, art. 126, III, "a"; lista a ser divulgada pela União, LC 214/2025, art. 454, § 3º).`;
+const NOTA_IPI = `A partir de 2027 o IPI tem alíquota zero, exceto para produtos com industrialização incentivada na Zona Franca de Manaus (Constituição, ADCT, art. 126, III, "a"; lista a ser divulgada pela União, LC 214/2025, art. 454, § 3º).`;
 function blocoNcm(d, raw){
   const tr = trilha(d), row = NMAP.get(d);
   if (!tr.length) return `<div class="ncmbox"><p>O código <b>${esc(raw)}</b> não consta na Tabela NCM vigente (${esc(DATA.ncm.vig.replace(/[()]/g,""))}). Confira os dígitos.</p></div>`;
@@ -840,11 +839,10 @@ function blocoNcm(d, raw){
   } else {
     st = `<div><h3>Alíquota cheia</h3><p>Este NCM não consta nas listas de benefício da LC 214/2025 nem dos regulamentos do IBS e da CBS. Aplica-se a alíquota cheia de IBS e CBS.</p>${cond}</div>${calcHTML(0)}`;
   }
-  const ex = (DATA.ncm.ex[row[0]] || []).map(e => `<li>Ex ${e[0]}: ${esc(e[1])} (${ipiTxt(e[2])})</li>`).join("");
   const notaCond = t.cond.length ? `<p class="vig">Benefício condicionado: este NCM também está ${t.cond.map(x => esc(DATA.fontes[x.i.a].rot) + " (" + esc(TR[DATA.fontes[x.i.a].trat].l.toLowerCase()) + ")").join(" e ")}, que só vale em operações específicas. Veja a condição abaixo.</p>` : "";
   return `<div class="ncmbox">${tril}<div class="status">${st}</div>${notaCond}
     ${t.is ? `<p class="obs"><b>Sujeito ao Imposto Seletivo</b> (LC 214/2025, Anexo XVII).</p>` + isHtml(isRegrasNcm(d)) : ""}
-    <div class="ipi"><b>IPI (TIPI): ${ipiTxt(row[2])}</b>${ex ? `<ul>${ex}</ul>` : ""}<small>${NOTA_IPI}</small></div></div>`;
+    <div class="ipi"><small>${NOTA_IPI}</small></div></div>`;
 }
 
 // ---- NBS ----
@@ -1108,7 +1106,7 @@ function buscar(texto, max = 24, limiteChars = 70000){
 function trechosDeCodigos(texto){
   const out = [];
   for (const m of texto.matchAll(/\b(\d{4}\.?\d{2}\.?\d{2})\b/g)){ const d = dig(m[1]), row = NMAP.get(d); if (!row) continue; const t = tratarNcm(d);
-    out.push({ ref: `Consulta – resultado do NCM ${row[0]}`, t: `NCM ${row[0]}: ${trilha(d).map((x) => limpa(x[1])).join(" > ")}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (" + (/^[IVX]+$/.test(t.best.i.a) ? "LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n : DATA.fontes[t.best.i.a].tit) + "; LC art. " + DATA.fontes[t.best.i.a].lc + ")" : "alíquota cheia (não consta nas listas de benefício)"}.` + (t.cond.length ? `\nBenefício condicionado: ${t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | ")}` : "") + (t.is ? "\nSujeito ao Imposto Seletivo (LC 214/2025, Anexo XVII). " + (DATA.isgeral || "") + " " + isRegrasNcm(d).map((r) => r.t).join("; ") + "." : "") + `\nIPI na TIPI: ${ipiTxt(row[2])}.` }); }
+    out.push({ ref: `Consulta – resultado do NCM ${row[0]}`, t: `NCM ${row[0]}: ${trilha(d).map((x) => limpa(x[1])).join(" > ")}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (" + (/^[IVX]+$/.test(t.best.i.a) ? "LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n : DATA.fontes[t.best.i.a].tit) + "; LC art. " + DATA.fontes[t.best.i.a].lc + ")" : "alíquota cheia (não consta nas listas de benefício)"}.` + (t.cond.length ? `\nBenefício condicionado: ${t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | ")}` : "") + (t.is ? "\nSujeito ao Imposto Seletivo (LC 214/2025, Anexo XVII). " + (DATA.isgeral || "") + " " + isRegrasNcm(d).map((r) => r.t).join("; ") + "." : "") + `\nIPI: alíquota zero a partir de 2027, exceto produtos com industrialização incentivada na Zona Franca de Manaus (ADCT, art. 126, III, "a").` }); }
   for (const m of texto.matchAll(/\b(1\.\d{4}\.\d{2}\.\d{2})\b/g)){ const d = dig(m[1]), row = BMAP.get(d); if (!row) continue; const t = tratarNbs(d), rg = regrasNbs(d);
     out.push({ ref: `Consulta – resultado do NBS ${row[0]}`, t: `NBS ${row[0]}: ${row[1]}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n + ")" : "alíquota cheia pelo código"}.` + (rg.length ? `\nRegras por atividade que podem se aplicar: ${rg.map((v) => nomeRegra(v).t).join("; ")}.` : "") }); }
   for (const m of texto.matchAll(/\b(\d{4}-?\d\/?\d{2})\b/g)){ const d = dig(m[1]), row = CMAP.get(d); if (!row || d.length !== 7) continue; const rg = regrasCnae(d);
