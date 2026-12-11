@@ -236,7 +236,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 
 <div class="regua">
   <div class="aliq">
-    <label for="cbs">CBS % <input id="cbs" inputmode="decimal" value="11,32"></label>
+    <label for="cbs">CBS % <input id="cbs" inputmode="decimal" value="10,4"></label>
     <label for="ibs">IBS % <input id="ibs" inputmode="decimal" value="0,1"></label>
     <div class="tot"><span>Cheia</span><b id="cheia"></b></div>
     <button type="button" class="sair" id="sair">Sair</button>
@@ -393,6 +393,22 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     <h2>Prazos e obrigações da reforma</h2>
     <p class="lead">Datas de início dos documentos fiscais eletrônicos, da DeRE e outras obrigações. Estas mudanças não alteram alíquotas nem reduções.</p>
     <p class="cite">Fontes: Ato Conjunto RFB/CGIBS nº 1/2025, Atos Conjuntos RFB/CGIBS nº 4 a 10 de 2026 e notícia oficial do CGIBS de 12/11/2026. As datas dos documentos fiscais são as do Ato Conjunto nº 4, de 30/07/2026, com as alterações do Ato nº 7, de 11/11/2026.</p>
+  </section>
+
+  <section>
+    <h2>Alíquotas de 2027 e 2028</h2>
+    <div class="tabela"><table><thead><tr><th>Tributo</th><th>Alíquota</th></tr></thead><tbody>
+      <tr><td>CBS: alíquota de referência de 2027 fixada pelo Senado</td><td class="n">10,5%</td></tr>
+      <tr><td>CBS: alíquota-padrão em 2027 (referência menos 0,1 ponto, para compensar o IBS)</td><td class="n">10,4%</td></tr>
+      <tr><td>IBS em 2027 e 2028 (0,05% estadual + 0,05% municipal)</td><td class="n">0,1%</td></tr>
+      <tr><td><b>Total (alíquota cheia)</b></td><td class="n"><b>10,5%</b></td></tr>
+    </tbody></table></div>
+    <ul>
+      <li>Produtos e serviços com redução de 60% pagam 40% dessas alíquotas; os de alíquota zero não pagam.</li>
+      <li>Compras da administração pública direta, autarquias e fundações públicas: redutor de 39,7% na CBS (não vale para compras presenciais com dispensa de licitação, fornecedores do Simples Nacional e MEI, nem para estatais).</li>
+      <li>O Senado vai fixar a alíquota de referência da CBS a cada ano até 2033.</li>
+    </ul>
+    <p class="cite">Projeto de Resolução do Senado nº 76/2026, aprovado em 09/12/2026 e enviado à promulgação (Agência Senado, 09/12/2026); IBS: LC 214/2025, art. 344.</p>
   </section>
 
   <section>
@@ -671,7 +687,7 @@ DATA.itens.forEach(i => { const f = DATA.fontes[i.a]; i._t = sem([i.d, i.g, f.ti
 DATA.ativ.forEach(a => { a._t = sem([a.t, a.kw, a.obs].join(" ")); });
 
 function store(k,v){ try{ v===undefined ? v=localStorage.getItem(k) : localStorage.setItem(k,v); }catch(e){ return null } return v; }
-["cbs","ibs"].forEach(id => { const v = store("rt-"+id); if (v) $("#"+id).value = v; });
+["cbs","ibs"].forEach(id => { const v = store("rt27-"+id); if (v) $("#"+id).value = v; }); // rt27: chave nova para não reaproveitar a CBS antiga (11,32%) guardada no navegador
 
 function calcHTML(red){
   const cbs = num($("#cbs")), ibs = num($("#ibs"));
@@ -889,7 +905,7 @@ function blocoCnae(d, raw){
 function render(){
   const raw = $("#q").value.trim();
   const lista = $("#lista"), res = $("#resumo");
-  ["cbs","ibs"].forEach(id => store("rt-"+id, $("#"+id).value));
+  ["cbs","ibs"].forEach(id => store("rt27-"+id, $("#"+id).value));
   $("#cheia").textContent = pct(num($("#cbs")) + num($("#ibs")));
   if (!raw){ res.innerHTML = "Escolha como pesquisar:"; lista.innerHTML = `<div class="guia">
     <div><b>Mercadoria</b><span>Código NCM, completo ou só o começo</span><code>0402.21.10 · 0402</code></div>
@@ -1105,7 +1121,8 @@ async function perguntar(pergunta){
   try {
     await carregarBase();
     const ultimaPerg = historico.filter((m) => m.role === "user").slice(-1).map((m) => m.content).join(" ");
-    const trechos = [...trechosDeCodigos(pergunta), ...buscar(pergunta + " " + pergunta + " " + ultimaPerg)].slice(0, 26);
+    const aliqTxt = `Alíquotas usadas pela consulta para 2027 e 2028: CBS ${$("#cbs").value}% e IBS ${$("#ibs").value}% (0,05% estadual e 0,05% municipal, LC 214/2025, art. 344); alíquota cheia ${pct(cheiaTot())}. A CBS de 10,4% é a alíquota de referência de 10,5% para 2027 fixada pelo Senado (PRS 76/2026, aprovado em 09/12/2026), reduzida em 0,1 ponto percentual em 2027 e 2028 para compensar o IBS. Reduções de 60% ou alíquota zero valem sobre essas alíquotas.`;
+    const trechos = [{ ref: "Consulta – alíquotas em uso", t: aliqTxt }, ...trechosDeCodigos(pergunta), ...buscar(pergunta + " " + pergunta + " " + ultimaPerg)].slice(0, 26);
     caixa.innerHTML = '<p class="digitando">Analisando os artigos…</p>';
     const K = await chaveSite();
     const r = await fetch(CHAT.url, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await chaveChat(K) }, body: JSON.stringify({ pergunta, usuario, trechos, historico: historico.slice(-4) }) });

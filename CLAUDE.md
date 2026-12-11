@@ -8,7 +8,7 @@ Falar em português, direto. Público é cliente: linguagem simples, sem jargão
 - Norma nova chega como PDF/zip na conversa: seguir "Quando sair norma nova" do README.
   Sempre registrar a norma em `NORMAS` (build.py), mesmo quando não tem efeito.
 - Nunca inventar item, código ou percentual: tudo tem que sair do texto da norma, com o artigo citado.
-- Alíquotas padrão da tela (em `scripts/template.html`): CBS 11,32% e IBS 0,1%.
+- Alíquotas padrão da tela (em `scripts/template.html`): CBS 10,4% e IBS 0,1% (referência de 10,5% fixada pelo Senado para 2027, menos 0,1 p.p. do IBS). Ao mudar, trocar também a chave `rt27-` do navegador e o texto `aliqTxt` do chat.
 - Nada de dado de cliente, senha ou token neste repositório.
 - CNAE e regras por atividade da NBS são ligações por afinidade (`CNAE_MAP`/`NBS_MAP` no build.py), não tabela oficial: a tela avisa isso. Ao mudar, citar o artigo que justifica.
 - O site é protegido por login: `montar.sh` precisa de EMAIL_ACESSO e SENHA_ACESSO (pedir ao dono; nunca gravar em arquivo). Nunca publicar `dados/aberto.html` nem commitar `dados/`.
