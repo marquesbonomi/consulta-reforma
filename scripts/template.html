@@ -84,6 +84,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .trat{font:700 .74rem var(--f-body);text-transform:uppercase;letter-spacing:.07em;padding:3px 8px;border-radius:4px}
 .t-zero{background:var(--zero-bg);color:var(--zero)} .t-red{background:var(--red-bg);color:var(--red)}
 .t-esp{background:var(--esp-bg);color:var(--esp)} .t-is{background:var(--is-bg);color:var(--is)}
+.is-lista{margin:4px 0 0;padding-left:20px;font-size:.88rem;line-height:1.55;color:var(--muted)}
 .onde{font-size:.82rem;color:var(--muted)}
 .casa{font:600 .74rem var(--f-body);padding:2px 7px;border-radius:4px;border:1px solid currentColor}
 .c-full{color:var(--zero)} .c-parc{color:var(--warn)} .c-exc{color:var(--is)}
@@ -683,7 +684,11 @@ const num = el => { const v = parseFloat(el.value.replace(/\./g,"").replace(",",
 const pct = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:4}) + "%";
 
 // índices de texto
-DATA.itens.forEach(i => { const f = DATA.fontes[i.a]; i._t = sem([i.d, i.g, f.tit].join(" ")); });
+DATA.itens.forEach(i => { const f = DATA.fontes[i.a]; i._t = sem([i.d, i.g, f.tit, i.kw || ""].join(" ")); });
+// Imposto Seletivo em 2027 (MP nº 1.399/2026): regras que valem para um NCM (dígitos) ou para um item do Anexo XVII
+const isRegrasNcm = d => (DATA.ismp || []).filter(r => r.p.some(c => d.startsWith(dig(c))) && !r.x.some(c => d.startsWith(dig(c))));
+const isRegrasItem = n => (DATA.ismp || []).filter(r => r.item === n);
+const isHtml = regras => `<p class="obs"><b>${esc(DATA.isgeral || "")}</b></p>` + (regras.length ? `<ul class="is-lista">${regras.map(r => `<li>${esc(r.t)}</li>`).join("")}</ul>` : "");
 DATA.ativ.forEach(a => { a._t = sem([a.t, a.kw, a.obs].join(" ")); });
 
 function store(k,v){ try{ v===undefined ? v=localStorage.getItem(k) : localStorage.setItem(k,v); }catch(e){ return null } return v; }
@@ -725,7 +730,7 @@ function fichaItem(i, m){
       ${i.pend ? `<p class="obs">Código NBS pendente de classificação na lei.</p>` : ""}
       ${f.cond ? `<p class="vig">Condição: ${esc(f.cond)}</p>` : ""}
       ${f.aviso ? `<p class="vig">Atualização: ${esc(f.aviso)}</p>` : ""}
-      ${f.trat === "is" ? `<p class="obs">As alíquotas do Imposto Seletivo serão fixadas em lei ordinária. IBS e CBS continuam incidindo normalmente.</p>` : ""}
+      ${f.trat === "is" ? isHtml(isRegrasItem(i.n)) : ""}
     </div>
     ${f.trat === "is" ? calcHTML(0) : calcHTML(red)}
     <div class="lei">${leiHTML(f.lc, f.reg, isAnexo ? i.a : "")}</div>
@@ -812,7 +817,7 @@ function blocoNcm(d, raw){
   const ex = (DATA.ncm.ex[row[0]] || []).map(e => `<li>Ex ${e[0]}: ${esc(e[1])} (${ipiTxt(e[2])})</li>`).join("");
   const notaCond = t.cond.length ? `<p class="vig">Benefício condicionado: este NCM também está ${t.cond.map(x => esc(DATA.fontes[x.i.a].rot) + " (" + esc(TR[DATA.fontes[x.i.a].trat].l.toLowerCase()) + ")").join(" e ")}, que só vale em operações específicas. Veja a condição abaixo.</p>` : "";
   return `<div class="ncmbox">${tril}<div class="status">${st}</div>${notaCond}
-    ${t.is ? `<p class="obs"><b>Sujeito ao Imposto Seletivo</b> (LC 214/2025, Anexo XVII). As alíquotas serão fixadas em lei ordinária.</p>` : ""}
+    ${t.is ? `<p class="obs"><b>Sujeito ao Imposto Seletivo</b> (LC 214/2025, Anexo XVII).</p>` + isHtml(isRegrasNcm(d)) : ""}
     <div class="ipi"><b>IPI (TIPI): ${ipiTxt(row[2])}</b>${ex ? `<ul>${ex}</ul>` : ""}<small>${NOTA_IPI}</small></div></div>`;
 }
 
@@ -875,7 +880,7 @@ function nomeRegra(v){ if (v.startsWith("a:")){ const a = ATIV.get(v.slice(2)); 
 function fichaAnexo(rom){
   const f = DATA.fontes[rom], t = TR[f.trat], n = DATA.itens.filter(i => i.a === rom).length;
   return `<article class="ficha"><div class="topo"><span class="trat ${t.c}">${t.l}</span><span class="onde">Anexo ${rom} da LC 214/2025</span></div>
-    <div><p class="desc">${esc(f.tit)}</p><p class="obs">O benefício vale para os itens listados no anexo (${n} ${n>1?"itens":"item"}), com o código NCM ou NBS de cada um. <button class="link-aba" data-anexo="${rom}">Ver os itens</button></p></div>
+    <div><p class="desc">${esc(f.tit)}</p><p class="obs">${f.trat === "is" ? "O Imposto Seletivo incide sobre os itens listados no anexo" : "O benefício vale para os itens listados no anexo"} (${n} ${n>1?"itens":"item"}), com o código NCM ou NBS de cada um.${f.trat === "is" ? " Alíquotas de 2027: Medida Provisória nº 1.399/2026, a partir de 02/02/2027." : ""} <button class="link-aba" data-anexo="${rom}">Ver os itens</button></p></div>
     ${calcHTML(f.red)}<div class="lei">${leiHTML(f.lc, f.reg, rom)}</div></article>`;
 }
 function tabelaCnae(rows, max){
@@ -956,7 +961,8 @@ function render(){
     const ok = t => ws.every(w => t.includes(w));
     const at = DATA.ativ.filter(a => ok(a._t));
     const it = DATA.itens.filter(i => ok(i._t));
-    const lt = leafTxt(), nc = LEAVES.filter((r, k) => ok(lt[k]));
+    const lt = leafTxt(), sin = new Set(((DATA.sinon || {})[sem(raw).trim()] || []).map(dig));
+    const nc = [...LEAVES.filter((r) => sin.has(dig(r[0]))), ...LEAVES.filter((r, k) => !sin.has(dig(r[0])) && ok(lt[k]))];
     const bt = nbsTxt(), nb = BLEAVES.filter((r, k) => ok(bt[k]));
     const ct = cnaeTxt(), cn = CSUB.filter((r, k) => ok(ct[k]));
     n = at.length + it.length + nc.length + nb.length + cn.length;
@@ -1076,7 +1082,7 @@ function buscar(texto, max = 24, limiteChars = 70000){
 function trechosDeCodigos(texto){
   const out = [];
   for (const m of texto.matchAll(/\b(\d{4}\.?\d{2}\.?\d{2})\b/g)){ const d = dig(m[1]), row = NMAP.get(d); if (!row) continue; const t = tratarNcm(d);
-    out.push({ ref: `Consulta – resultado do NCM ${row[0]}`, t: `NCM ${row[0]}: ${trilha(d).map((x) => limpa(x[1])).join(" > ")}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (" + (/^[IVX]+$/.test(t.best.i.a) ? "LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n : DATA.fontes[t.best.i.a].tit) + "; LC art. " + DATA.fontes[t.best.i.a].lc + ")" : "alíquota cheia (não consta nas listas de benefício)"}.` + (t.cond.length ? `\nBenefício condicionado: ${t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | ")}` : "") + (t.is ? "\nSujeito ao Imposto Seletivo (LC 214/2025, Anexo XVII)." : "") + `\nIPI na TIPI: ${ipiTxt(row[2])}.` }); }
+    out.push({ ref: `Consulta – resultado do NCM ${row[0]}`, t: `NCM ${row[0]}: ${trilha(d).map((x) => limpa(x[1])).join(" > ")}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (" + (/^[IVX]+$/.test(t.best.i.a) ? "LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n : DATA.fontes[t.best.i.a].tit) + "; LC art. " + DATA.fontes[t.best.i.a].lc + ")" : "alíquota cheia (não consta nas listas de benefício)"}.` + (t.cond.length ? `\nBenefício condicionado: ${t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | ")}` : "") + (t.is ? "\nSujeito ao Imposto Seletivo (LC 214/2025, Anexo XVII). " + (DATA.isgeral || "") + " " + isRegrasNcm(d).map((r) => r.t).join("; ") + "." : "") + `\nIPI na TIPI: ${ipiTxt(row[2])}.` }); }
   for (const m of texto.matchAll(/\b(1\.\d{4}\.\d{2}\.\d{2})\b/g)){ const d = dig(m[1]), row = BMAP.get(d); if (!row) continue; const t = tratarNbs(d), rg = regrasNbs(d);
     out.push({ ref: `Consulta – resultado do NBS ${row[0]}`, t: `NBS ${row[0]}: ${row[1]}.\nResultado na consulta: ${t.best ? TR[DATA.fontes[t.best.i.a].trat].l + " (LC 214/2025, Anexo " + t.best.i.a + ", item " + t.best.i.n + ")" : "alíquota cheia pelo código"}.` + (rg.length ? `\nRegras por atividade que podem se aplicar: ${rg.map((v) => nomeRegra(v).t).join("; ")}.` : "") }); }
   for (const m of texto.matchAll(/\b(\d{4}-?\d\/?\d{2})\b/g)){ const d = dig(m[1]), row = CMAP.get(d); if (!row || d.length !== 7) continue; const rg = regrasCnae(d);

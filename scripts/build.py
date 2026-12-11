@@ -88,6 +88,8 @@ def art(n, lim=2200, fonte=None):
     return t[:lim]+(" […]" if len(t)>lim else "")
 
 FONTES={a[0]:{"trat":a[2],"red":a[3],"lc":a[4],"reg":a[5],"tit":a[6]} for a in ANEXOS}
+for i_ in IS:
+    if i_["n"]=="5": i_["kw"]="refrigerante refrigerantes refresco bebida açucarada"
 FONTES["XVII"]={"trat":"is","red":0,"lc":"409","reg":"—","tit":"Bens sujeitos ao Imposto Seletivo"}
 FONTES["art223"]={"trat":"zero","red":1.0,"lc":"147","reg":"223","tit":"Cuidados básicos à saúde menstrual"}
 for k,f in FONTES.items():
@@ -170,6 +172,7 @@ NORMAS=[
  ["Emenda Constitucional nº 132, de 20/12/2023","A reforma na Constituição: cria IBS, CBS e Imposto Seletivo e define a transição de 2026 a 2033. Disponível no chat","base"],
  ["LC 227, de 13/01/2026","Comitê Gestor do IBS, processo administrativo do IBS, distribuição da arrecadação, ITCMD e ajustes no Simples Nacional e em outras leis. As alterações que fez na LC 214 já estão no texto da consulta. Disponível no chat","base"],
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
+ ["Medida Provisória nº 1.399, de 04/11/2026","Alíquotas do Imposto Seletivo para 2027, com efeitos a partir de 02/02/2027 (bebidas açucaradas 2,6%, cervejas 4,2%, demais bebidas alcoólicas de 8% a 24%, cigarros 66,7% + R$ 3,50, outros fumígenos 37,5%, veículos, aeronaves e embarcações; bens minerais com alíquota zero até 31/12/2027; concursos de prognósticos 0,5%). Mostradas na ficha de cada NCM do Anexo XVII","aplicada"],
  ["Resolução do Senado (PRS nº 76/2026), aprovada em 09/12/2026","Alíquota de referência da CBS para 2027: 10,5%; em 2027 e 2028 a CBS é reduzida em 0,1 ponto (IBS de 0,1%), ficando em 10,4%. Redutor de 39,7% nas compras públicas. Alíquotas da tela atualizadas. Ver aba Prazos e obrigações","aplicada"],
  ["LC 238, de 21/10/2026","Limite do MEI: R$ 110 mil em 2027 (art. 2º) e R$ 140 mil a partir de 2028 (LC 123, art. 18-A, § 1º). Muda o limite do nanoempreendedor (menos de 50% do limite do MEI, LC 214, art. 26, IV). Também perdoa dívidas do MEI com a União até 13/10/2026 e permite até 2 empregados. Ver aba Prazos e obrigações","aplicada"],
  ["Portaria Conjunta MF/CGIBS nº 7, de 30/04/2026","Reconhece como regras comuns ao IBS e à CBS as do Livro I dos dois regulamentos, no texto original de 30/04/2026; o reconhecimento não alcança alterações posteriores (art. 1º, parágrafo único). Disponível no chat","sem efeito"],
@@ -217,6 +220,30 @@ NORMAS=[
  ["CNAE-Subclasses 2.3 (IBGE)","Atividades econômicas, ligadas às regras que podem se aplicar a cada uma","base"],
  ["TIPI 2022 (Decreto nº 11.158/2022, atualizada até o ADE RFB nº 1/2026)","Alíquotas de IPI por NCM, mostradas como informação","base"],
 ]
+# ---- Imposto Seletivo em 2027: alíquotas da MP nº 1.399/2026 (efeitos a partir de 02/02/2027) ----
+# item = item do Anexo XVII da LC 214; p = códigos (prefixos); x = exceções; t = texto mostrado
+IS_MP=[
+ {"item":"1","p":["87.03"],"x":[],"t":"Automóveis (87.03): 6,3% mais os ajustes de sustentabilidade do Anexo II da MP, multiplicado pelo fator de conversão 1,21 (MP 1.399/2026, Anexos I, II e V)"},
+ {"item":"1","p":["8704.21","8704.31","8704.41.00","8704.51.00","8704.60.00","8704.90.00"],"x":[],"t":"Veículos de carga leves: 3,9% mais os ajustes do Anexo III da MP, multiplicado pelo fator 1,21 (Anexos I, III e V). Caminhões (peso bruto total de 3.500 kg ou mais) não pagam (art. 5º, I)"},
+ {"item":"2","p":["88.02"],"x":["8802.60.00"],"t":"Aeronaves: 6,8% (MP 1.399/2026, Anexo V)"},
+ {"item":"2","p":["8903.3"],"x":[],"t":"Barcos a motor (8903.3): 12,0% (Anexo V)"},
+ {"item":"2","p":["89.03"],"x":["8903.3"],"t":"Demais embarcações de recreio ou de esporte, a motor: 7,8% (Anexo V)"},
+ {"item":"3","p":["2402.20.00","2402.10.00"],"x":[],"t":"Cigarros (2402.20.00, exceto o Ex 01) e cigarrilhas do Ex 01 do 2402.10.00: 66,7% mais R$ 3,50 de alíquota específica (Anexo IV)"},
+ {"item":"3","p":["24.01","24.02","24.03","24.04"],"x":[],"t":"Demais produtos fumígenos: 37,5% (Anexo IV)"},
+ {"item":"4","p":["22.03"],"x":[],"t":"Cervejas de malte: 4,2% (Anexo IV)"},
+ {"item":"4","p":["22.04","22.06"],"x":["2204.21.00","2204.22.11","2204.22.19","2204.29.10"],"t":"Vinhos (22.04) e bebidas da 22.06: 8,0%; na 2206.00.90, só se o teor alcoólico for de até 14% (Anexo IV)"},
+ {"item":"4","p":["22.05"],"x":[],"t":"Vermutes e demais bebidas da 22.05: 12,0% (Anexo IV)"},
+ {"item":"4","p":["2204.21.00","2204.22.11","2204.22.19","2204.29.10"],"x":[],"t":"Vinhos da Madeira, do Porto e de Xerez: 16,0% (Anexo IV)"},
+ {"item":"4","p":["2206.00.90"],"x":[],"t":"Bebidas da 2206.00.90 com teor alcoólico acima de 14%: 16,0% (Anexo IV)"},
+ {"item":"4","p":["2208.90.00"],"x":[],"t":"Bebidas refrescantes com teor alcoólico abaixo de 8% (2208.90.00): 16,0% (Anexo IV)"},
+ {"item":"4","p":["2208.40.00"],"x":[],"t":"Aguardente de cana-de-açúcar (exceto as obtidas do melaço): 20,0% (Anexo IV)"},
+ {"item":"4","p":["22.08"],"x":[],"t":"Demais bebidas da 22.08, inclusive rum e aguardentes obtidas do melaço: 24,0% (Anexo IV)"},
+ {"item":"4","p":["22.03","22.04","22.05","22.06","22.08"],"x":[],"t":"Pequenos produtores (até 250 mil litros de álcool por ano): redução de 10% a 40% da alíquota (art. 6º, IV, e Anexo VI)"},
+ {"item":"5","p":["2202.10.00"],"x":[],"t":"Bebidas açucaradas (2202.10.00): 2,6% (MP 1.399/2026, Anexo IV)"},
+ {"item":"6","p":["26.01","2709.00.10","2711.11.00","2711.21.00"],"x":[],"t":"Bens minerais extraídos: alíquota zero até 31/12/2027 (art. 6º, III, \"a\", 3)"},
+]
+IS_GERAL="Imposto Seletivo em 2027: alíquotas da Medida Provisória nº 1.399/2026, com efeitos a partir de 02/02/2027. Na importação, as alíquotas de bebidas são multiplicadas por 1,45 e as de veículos, aeronaves e embarcações por 1,17 (art. 8º). IBS e CBS continuam incidindo normalmente."
+SINON={"refrigerante":["2202.10.00"],"refrigerantes":["2202.10.00"]}
 NCM=json.load(open("ncm.json"))
 # ---- identificadores das atividades (usados pelo mapa CNAE) ----
 IDS={"innatura":"Produtos agropecuários","rural":"Compra de produtor rural","med60":"Medicamentos registrados","med0":"Medicamentos de alíquota zero",
@@ -267,7 +294,7 @@ assert all(k_ in _ids for k_ in IDS), [k_ for k_ in IDS if not any(a_.get("id")=
 # chave = dígitos do início do código CNAE (divisão, grupo, classe ou subclasse); valor = atividades (a:) ou anexos (x:)
 CNAE_MAP={
  "01":["a:innatura","a:rural"],"02":["a:innatura","a:rural"],"03":["a:innatura","a:rural"],
- "2013":["x:IX"],"2051":["x:IX"],"4683":["x:IX"],"0161":["x:IX"],"0162":["x:IX"],
+ "2013":["x:IX"],"2051":["x:IX"],"1111":["x:XVII"],"1112":["x:XVII"],"1113502":["x:XVII"],"1122401":["x:XVII"],"1220401":["x:XVII"],"1220402":["x:XVII"],"1220499":["x:XVII"],"2910701":["x:XVII"],"3012":["x:XVII"],"3041":["x:XVII"],"4683":["x:IX"],"0161":["x:IX"],"0162":["x:IX"],
  "85":["x:II"],"86":["x:III"],"87":["x:III"],"88":["x:III"],
  "6911":["a:prof-adv"],"6920":["a:prof-cont"],"7111":["a:prof-arq"],"7112":["a:prof-eng"],
  "7020":["a:prof-adm"],"7500":["a:prof-vet"],"9313":["a:prof-edf","a:desporto"],
@@ -295,7 +322,7 @@ NBS_MAP={"101":["a:imoveis"],"10301":["a:bares"],"103013":["!a:bares"],  # 1.030
  "11406":["a:comunic"],"11805":["a:turismo"],"122051200":["a:desporto"],"12505":["a:desporto","a:prof-edf"],"12507":["a:hotel"]}
 assert all(v_.lstrip("!")[2:] in _ids for vs_ in NBS_MAP.values() for v_ in vs_), "NBS_MAP com id inexistente"
 NBS=json.load(open("nbs.json")); CNAE=json.load(open("cnae.json"))
-json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP,"chat":(json.load(open("../chat.json")) if __import__("os").path.exists("../chat.json") else {})}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
+json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP,"ismp":IS_MP,"isgeral":IS_GERAL,"sinon":SINON,"chat":(json.load(open("../chat.json")) if __import__("os").path.exists("../chat.json") else {})}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
 from collections import Counter
 print(len(itens), Counter(i["a"] for i in itens)); print(len(A))
 print([ (i["n"],i["p"],i["x"]) for i in itens if i["a"]=="I"][18:20])
