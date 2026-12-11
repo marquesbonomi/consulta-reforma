@@ -1,0 +1,102 @@
+# Itens do site cgibs.gov.br já analisados (usado por scripts/verificar_cgibs.mjs).
+# Formato: nome do arquivo (ou noticia/endereço) | situação. Itens aqui não aparecem mais como novos.
+# Última verificação completa: 11/12/2026.
+09104120-ato-conjunto-rfb-cgibs-n-1-de-22-de-dezembro-de-2025.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-1-2025.pdf
+03111600-ato-conjunto-rfb-e-cibs-2827-05-29-assinado.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-2-2026.pdf
+22083423-ato-conjunto-nro-3-dere.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-3-2026.pdf
+31091735-20260730-16h30-ato-conjunto-rfb-cgibs-na-c2-ba-4-260731-090909.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-4-2026.pdf
+13065932-ato-conjunto-rfb-cgibs-n-c2-ba-5-2026-regulamenta-o-programa-nacional-de-conformidade-tributaria-docx-assinado.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-5-2026.pdf
+28193542-ade-rfb-cgibs-n-6-28-8-2026-com-paragrafo-unico-assinado.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-6-2026.pdf
+13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-7-2026.pdf
+18223257-ato-conjunto-n-8-2026-dispensa-cnpj-pf-2028-e-tac-assinado-1.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-8-2026.pdf
+01174348-ato-conjunto-rfb-cgibs-9-01-12-docx.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-9-2026.pdf
+08111234-ato-conjunto-rfb-cgibs-10-4-12-dou-261208-111217.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-10-2026.pdf
+01153321-am-ato-tecnico-conjunto-rfb-e-cgibs-ratificacao-nts-dfes-revisao-assinado.pdf | no acervo: ato-tecnico-conjunto-1-2026.pdf
+24185346-20260821-ato-tecnico-conjunto-n-2-assinado-cgibs.pdf | no acervo: ato-tecnico-conjunto-2-2026.pdf
+04223716-ato-tecnico-conjunto-n-3-dere.pdf | no acervo: ato-tecnico-conjunto-3-2026.pdf
+08090150-minuta-ato-tecnico-conjunto-nba-4-split-assinado-assinado-assinado-1.pdf | no acervo: ato-tecnico-conjunto-4-2026.pdf
+24094106-ato-tecnico-conjunto-5-rfb-cgibs-assinado-assinado.pdf | no acervo: ato-tecnico-conjunto-5-2026.pdf
+01120219-dere-atc-rfb-sufis-cgibs-diretoria-executiva-n-6-de-28-de-setembro-de-2026.pdf | no acervo: ato-tecnico-conjunto-6-2026.pdf
+01120218-nfse-e-nfsevia-atc-rfb-sufis-cgibs-diretoria-executiva-n-7-de-28-de-setembro-de-2026.pdf | no acervo: ato-tecnico-conjunto-7-2026.pdf
+01120217-nfe-nfc-cte-notas-faturas-e-demais-atc-rfb-sufis-cgibs-diretoria-executiva-n-8-de-29-de-setembro-de-2026.pdf | no acervo: ato-tecnico-conjunto-8-2026.pdf
+26090508-20261019-atc-rfb-cgibs-nba-9-2026-assinado-29-as-261026-090221.pdf | no acervo: ato-tecnico-conjunto-9-2026.pdf
+30102301-atc-10-vf-assinado-assinado-261030-102245.pdf | no acervo: ato-tecnico-conjunto-10-2026.pdf
+12145422-ato-tecnico-conjunto-11-duimp.pdf | no acervo: ato-tecnico-conjunto-11-2026.pdf
+12154837-ato-tecnico-conjunto-12-dir.pdf | no acervo: ato-tecnico-conjunto-12-2026.pdf
+01174325-ato-tecnico-conjunto-13-2026-dfes-nfse-dere.pdf | no acervo: ato-tecnico-conjunto-13-2026.pdf
+03140428-acesse-as-nts-do-ato-tecnico-conjunto-13-2026-cgibs-rfb-dfes-nfse.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05073640-ato-tecnico-conjunto-atc-14.pdf | no acervo: ato-tecnico-conjunto-14-2026.pdf
+05073729-acesse-as-nts-do-ato-tecnico-conjunto-14-2026-cgibs.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+11072359-ato-tecnico-conjunto-n-15-nfse-vf.pdf | no acervo: ato-tecnico-conjunto-15-2026.pdf
+26155056-cartilha-apurac-a-o-do-ibs-vol-2-v1-00-20260105-docx.pdf | no acervo: fontes/cartilhas/cgibs-cartilha-apuracao-ibs-vol-2.pdf
+13142212-item-2-3-cartilha-do-ibs-vol-1-formatada-20251110-1506.pdf | no acervo: fontes/cartilhas/cgibs-cartilha-apuracao-ibs-vol-1.pdf
+10113742-lista-das-empresas-habilitadas-a-participar-do-projeto-piloto-da-aa-ibs-10-11-2026.pdf | fora do acervo: lista de empresas do piloto da apuração assistida
+06092706-lista-das-empresas-piloto-apuracao-ibs-v2-05-01-2026.pdf | fora do acervo: lista de empresas do piloto da apuração assistida
+02192247-comunicado-conjunto-cgibs-e-rfb.pdf | no acervo: fontes/resolucoes/02192247-comunicado-conjunto-cgibs-e-rfb.pdf
+23171119-moc-api-apuracao-assistida-ibs-v1-10-23092026.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+02153215-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-4-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+02154645-02-leiautes-da-dere-eventos-v-1-4-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03141315-03-leiautes-da-dere-anexo-i-tabelas-v-1-3-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+02164503-03-leiautes-da-dere-anexo-i-tabelas-v-1-4-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+10151442-03-tabelas-de-correspondencia-do-codtrib-v-1-3-0-para-v-1-4-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+02155229-04-leiautes-da-dere-anexo-ii-regras-de-validacao-v-1-4-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03190756-06-versoes-dos-esquemas-xsd-da-dere-04-12-2026.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03173146-06-arquivos-xsd-producao-04-12-2026.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+30113553-06-arquivos-xsd-producao-restrita-empresas-piloto-30-11-2026.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+02155115-06-arquivos-xsd-v-1-4-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+18211952-07-manual-do-desenvolvedor-v-1-0-2.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05164748-08-manual-de-integracao-tecnica-receita-integra-v-1-4.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+18211950-dere-nota-orientativa-2026-001-18-08-2026.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+18211951-06-arquivos-xsd-nota-orientativa-2026-001.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+11185842-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+29203410-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141223-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03141320-01-manual-usuario-dere-declaracao-de-regimes-especificos-v-1-3-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200912-02-leiautes-da-dere-eventos-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+29203411-02-leiautes-da-dere-eventos-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141225-02-leiautes-da-dere-eventos-v-1-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05150133-02-leiautes-da-dere-eventos-v-1-2-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03141317-02-leiautes-da-dere-eventos-v-1-3-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200923-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+29203413-03-leiautes-da-dere-anexo-i-tabelas-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141221-03-leiautes-da-dere-anexo-i-tabelas-v-1-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05150130-03-leiautes-da-dere-anexo-i-tabelas-v-1-2-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+25120923-04-leiautes-da-dere-anexo-ii-regras-de-validac-a-o-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+29203414-04-leiautes-da-dere-anexo-ii-regras-de-validacao-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141448-04-leiautes-da-dere-anexo-ii-regras-de-validacao-v-1-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05150131-04-leiautes-da-dere-anexo-ii-regras-de-validacao-v-1-2-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03141313-04-leiautes-da-dere-anexo-ii-regras-de-validacao-v-1-3-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200935-05-leiautes-da-dere-historico-de-versoes-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+29203416-05-leiautes-da-dere-historico-de-versoes-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141226-05-leiautes-da-dere-historico-de-versoes-v-1-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05164042-05-leiautes-da-dere-historico-de-versoes-v-1-2-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200936-06-arquivos-xsd-v-1-0-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200549-06-arquivos-xsd-v-1-0-1.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141428-06-arquivos-xsd-v-1-1-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05145813-06-arquivos-xsd-v-1-2-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05144622-06-arquivos-xsd-producao.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+12102847-06-arquivos-xsd-producao-11-11-2026.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+21141947-06-arquivos-xsd-producao-restrita-empresas-piloto-1.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+03150355-06-arquivos-xsd-producao-restrita-empresas-piloto-03-11-2026.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+26124007-06-arquivos-xsd-producao-restrita-empresas-piloto-26-11-2026.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05144621-06-arquivos-xsd-v-1-3-0.zip | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+23200938-07-manual-do-desenvolvedor-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141451-07-manual-do-desenvolvedor-v-1-0-1.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+05164747-08-manual-de-integracao-tecnica-receita-integra-v-1-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+22141452-08-mensagens-de-erro-do-sistema-v-1-0-0.pdf | fora do acervo: documentação técnica (manual, leiaute, XSD ou pacote de notas técnicas)
+19141509-cgibs-guia-orientativo-para-impactos-administrativos-da-reforma-tributaria.pdf | no acervo: fontes/cartilhas/cgibs-guia-impactos-administrativos.pdf
+noticia/programa-de-conformidade-reconhece-boa-fe-do-contribuinte-na-transicao-da-reforma-tributaria | lida: sem efeito na consulta (evento ou assunto já coberto)
+noticia/cgibs-e-receita-federal-disponibilizam-nos-ambientes-da-dere-os-codigos-de-tributacao-da-versao-1-4-0 | incluída na aba Prazos e obrigações (DeRE)
+noticia/cgibs-debate-contencioso-do-ibs-e-cbs-durante-7-edicao-da-aconcarf-itinerante | lida: sem efeito na consulta (evento ou assunto já coberto)
+noticia/rfb-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-i | incluída: fontes/noticias/cgibs-2026-12-04-cooperativas-prazo-15-12.txt
+noticia/ambiente-de-producao-beta-da-dere-passa-a-receber-os-eventos-mensais-nesta-sexta-feira-04-12 | incluída na aba Prazos e obrigações (DeRE)
+noticia/plano-nacional-de-conformidade-tributaria-tem-como-principal-meta-trazer-seguranca-aos-contribuintes-diz-presidente-do-cgibs | lida: sem efeito na consulta (evento ou assunto já coberto)
+noticia/cgibs-e-receita-federal-publicam-a-versao-1-4-0-da-documentacao-tecnica-da-dere | incluída na aba Prazos e obrigações (DeRE)
+noticia/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica | lida: sem efeito na consulta (evento ou assunto já coberto)
+noticia/cgibs-participa-do-congresso-de-direito-tributario-do-codecon-sp | lida: sem efeito na consulta (evento ou assunto já coberto)
+07163240-sei-mgi-64901753-portaria-conjunta.pdf | no acervo: fontes/legislacao/portaria-conjunta-mf-cgibs-14-2026.txt
+30094136-sei-mgi-60959979-portaria-conjunta.pdf | no acervo: fontes/legislacao/portaria-conjunta-mf-cgibs-7-2026.pdf
+15185302-relatorios-fiscais-cg-ibs-atualizado-assinado.pdf | fora do acervo: relatório administrativo do Comitê Gestor
+16130427-balanco-geral-cgibs-2025-assinado-1.pdf | fora do acervo: relatório administrativo do Comitê Gestor
+30084927-res-cgibs-n-6-30-abr-2026-regulamenta-o-ibs.pdf | no acervo: fontes/resolucao-cgibs-6-2026-regulamento-ibs.pdf
+02165956-resolucao-cgibs-n-23-2026.pdf | no acervo: fontes/resolucoes/resolucao-cgibs-23-2026-altera-regulamento-ibs.pdf

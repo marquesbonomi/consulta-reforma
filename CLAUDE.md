@@ -7,6 +7,7 @@ Falar em português, direto. Público é cliente: linguagem simples, sem jargão
 - Qualquer commit no `main` publica o site (GitHub Pages). Testar antes.
 - Norma nova chega como PDF/zip na conversa: seguir "Quando sair norma nova" do README.
   Sempre registrar a norma em `NORMAS` (build.py), mesmo quando não tem efeito.
+- Sempre que mexer no acervo (e quando o dono pedir), verificar novidades no site do Comitê Gestor: `node scripts/verificar_cgibs.mjs` (lista só o que ainda não está em `fontes/` nem em `fontes/cgibs-vistos.txt`). Analisar cada item; o que ficar de fora (manual técnico, edital, assunto interno) vai para `cgibs-vistos.txt` com o motivo. Atos da Receita com o CGIBS também saem em normas.receita.fazenda.gov.br (texto em normasinternet2…/#/consulta/externa/imprimir/ID/visao/multivigente).
 - Nunca inventar item, código ou percentual: tudo tem que sair do texto da norma, com o artigo citado.
 - Alíquotas padrão da tela (em `scripts/template.html`): CBS 10,4% e IBS 0,1% (referência de 10,5% fixada pelo Senado para 2027, menos 0,1 p.p. do IBS). Ao mudar, trocar também a chave `rt27-` do navegador e o texto `aliqTxt` do chat.
 - Nada de dado de cliente, senha ou token neste repositório.

@@ -72,14 +72,24 @@ CARTILHAS = {
     "rfb-2026-12-cartilha-cashback.pdf": "Cartilha RFB – Cashback: imposto de volta para as famílias (02/12/2026)",
     "rfb-2026-12-cartilha-medicamentos-saude-menstrual.pdf": "Cartilha RFB – O que muda para medicamentos e saúde menstrual (dez/2026)",
     "rfb-2026-12-cartilha-locacao-imoveis.pdf": "Cartilha RFB – Locação de imóveis: o que muda com o IBS e a CBS (dez/2026)",
+    "cgibs-cartilha-apuracao-ibs-vol-1.pdf": "Cartilha CGIBS – Apuração do IBS, volume 1 (efeitos dos documentos fiscais na apuração assistida, 2025)",
+    "cgibs-cartilha-apuracao-ibs-vol-2.pdf": "Cartilha CGIBS – Apuração do IBS, volume 2 (jan/2026)",
 }
 pasta = os.path.join(os.path.dirname(os.path.abspath(template)), "..", "fontes", "cartilhas")
 for arq, nome in CARTILHAS.items():
     txt = subprocess.run(["pdftotext", "-layout", os.path.join(pasta, arq), "-"], capture_output=True, text=True, check=True).stdout
     for k, pag in enumerate(txt.split("\f"), 1):
         ls = [re.sub(r"\s+", " ", l).strip(" ›") for l in pag.split("\n")]
-        ls = [l for l in ls if l and not l.startswith("Sumário ") and not re.fullmatch(r"Receita Federal( \d+ / \d+)?", l)]
+        ls = [l for l in ls if len(l) > 3 and not l.startswith("Sumário ") and not re.fullmatch(r"Receita Federal( \d+ / \d+)?", l)]  # > 3: tira a marca-d'água vertical
         if ls: add(f"{nome}, p. {k}", "\n".join(ls), lim=4000)
+
+# ---- notícias oficiais guardadas em texto (fontes/noticias/*.txt): 1ª linha = fonte, 2ª = título ----
+pn = os.path.join(os.path.dirname(os.path.abspath(template)), "..", "fontes", "noticias")
+for arq in sorted(os.listdir(pn)):
+    if arq.endswith(".txt"):
+        ls = [l.strip() for l in open(os.path.join(pn, arq), encoding="utf-8") if l.strip()]
+        fonte = ls[0].replace("Fonte: ", "").split(",")[0] if ls and ls[0].startswith("Fonte:") else "Notícia oficial"
+        add(f"Notícia {fonte} – {ls[1][:90] if len(ls) > 1 else arq}", "\n".join(ls), lim=4000)
 
 # ---- EC 132/2023, LC 227/2026 e portarias (fontes/legislacao), artigo por artigo ----
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

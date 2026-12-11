@@ -52,3 +52,7 @@ No ar em: **https://crt.bonomi.com.br/** (endereço oficial, definido pela Bonom
   limita 30 perguntas por pessoa por dia e chama o Claude Opus 5.5. Instalação: `chat/COMO-INSTALAR.md`.
 - Endereço do Worker em `chat.json` (`{"url": "..."}`); vazio = aba mostra "chat em configuração".
 - Testes do Worker: `cd chat && npm install && npm run build && npm test` (API simulada, sem custo).
+
+## Verificar novidades no site do Comitê Gestor
+
+`node scripts/verificar_cgibs.mjs` abre as seções de cgibs.gov.br (resoluções, atos conjuntos, atos técnicos, portarias, cartilhas, guias, comunicados, documentos técnicos e notícias) e lista o que ainda não está no acervo. O que for analisado e deixado de fora entra em `fontes/cgibs-vistos.txt`, com o motivo. `--todos` lista tudo.
