@@ -83,6 +83,20 @@ for arq, nome in CARTILHAS.items():
         ls = [l for l in ls if len(l) > 3 and not l.startswith("Sumário ") and not re.fullmatch(r"Receita Federal( \d+ / \d+)?", l)]  # > 3: tira a marca-d'água vertical
         if ls: add(f"{nome}, p. {k}", "\n".join(ls), lim=4000)
 
+# ---- Simples Nacional: tabelas de 2027 e 2028 (simples.json, lido do texto da LC 214) ----
+if os.path.exists("simples.json"):
+    S = json.load(open("simples.json")); pc = lambda v: f"{v*100:.2f}".replace(".", ",") + "%"
+    for rom, a in S["anexos"].items():
+        linhas = [f"Simples Nacional, Anexo {rom} da LC 123 ({a['nome']}), anos-calendário 2027 e 2028 (LC 214/2025, com a redação da LC 227/2026)."]
+        for k, (f, p) in enumerate(zip(a["faixas"], a["partilha"]), 1):
+            linhas.append(f"{k}ª faixa ({f['txt']}): alíquota nominal {pc(f['aliq'])}, valor a deduzir R$ {f['ded']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                          + "; repartição: " + ", ".join(f"{t} {pc(v)}" for t, v in p.items()))
+        if a.get("iss5"): linhas.append(f"5ª faixa: ISS limitado a 5% da receita; com alíquota efetiva acima de {pc(a['iss5']['limite'])}, o restante (alíquota efetiva - 5%) é repartido: " + ", ".join(f"{t} {pc(v)}" for t, v in a["iss5"]["pct"].items()))
+        linhas.append("Alíquota efetiva = (receita bruta dos últimos 12 meses x alíquota nominal - valor a deduzir) / receita bruta dos últimos 12 meses (LC 123, art. 18, § 1º-A).")
+        add(f"LC 214/2025 – Simples Nacional 2027 e 2028, Anexo {rom} da LC 123 ({a['nome'][:40]})", "\n".join(linhas), lim=4000)
+    add("LC 214/2025 – MEI: valores fixos mensais de ICMS, ISS, CBS e IBS (Anexo VII da LC 123)", "\n".join(
+        f"{m['periodo']}: " + ", ".join(f"{c} R$ {v:.3f}".replace(".", ",").rstrip("0").rstrip(",") for c, v in zip(m["cols"], m["vals"])) for m in S["mei"]))
+
 # ---- notícias oficiais guardadas em texto (fontes/noticias/*.txt): 1ª linha = fonte, 2ª = título ----
 pn = os.path.join(os.path.dirname(os.path.abspath(template)), "..", "fontes", "noticias")
 for arq in sorted(os.listdir(pn)):

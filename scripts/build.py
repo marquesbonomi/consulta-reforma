@@ -172,6 +172,7 @@ NORMAS=[
  ["Emenda Constitucional nº 132, de 20/12/2023","A reforma na Constituição: cria IBS, CBS e Imposto Seletivo e define a transição de 2026 a 2033. Disponível no chat","base"],
  ["LC 227, de 13/01/2026","Comitê Gestor do IBS, processo administrativo do IBS, distribuição da arrecadação, ITCMD e ajustes no Simples Nacional e em outras leis. As alterações que fez na LC 214 já estão no texto da consulta. Disponível no chat","base"],
  ["Resolução CGIBS nº 6, de 30/04/2026","Regulamento do IBS","base"],
+ ["LC 214/2025, Anexos XVIII a XXII e alterações da LC 123 (Simples Nacional)","Novas tabelas do Simples Nacional para 2027 e 2028, com a parcela de CBS e IBS dentro do DAS, e valores fixos do MEI até 2033 (Anexo VII da LC 123). Ver aba Simples Nacional","aplicada"],
  ["Medida Provisória nº 1.399, de 04/11/2026","Alíquotas do Imposto Seletivo para 2027, com efeitos a partir de 02/02/2027 (bebidas açucaradas 2,6%, cervejas 4,2%, demais bebidas alcoólicas de 8% a 24%, cigarros 66,7% + R$ 3,50, outros fumígenos 37,5%, veículos, aeronaves e embarcações; bens minerais com alíquota zero até 31/12/2027; concursos de prognósticos 0,5%). Mostradas na ficha de cada NCM do Anexo XVII","aplicada"],
  ["Resolução do Senado (PRS nº 76/2026), aprovada em 09/12/2026","Alíquota de referência da CBS para 2027: 10,5%; em 2027 e 2028 a CBS é reduzida em 0,1 ponto (IBS de 0,1%), ficando em 10,4%. Redutor de 39,7% nas compras públicas. Alíquotas da tela atualizadas. Ver aba Prazos e obrigações","aplicada"],
  ["LC 238, de 21/10/2026","Limite do MEI: R$ 110 mil em 2027 (art. 2º) e R$ 140 mil a partir de 2028 (LC 123, art. 18-A, § 1º). Muda o limite do nanoempreendedor (menos de 50% do limite do MEI, LC 214, art. 26, IV). Também perdoa dívidas do MEI com a União até 13/10/2026 e permite até 2 empregados. Ver aba Prazos e obrigações","aplicada"],
@@ -331,7 +332,8 @@ NBS_MAP={"101":["a:imoveis"],"10301":["a:bares"],"103013":["!a:bares"],  # 1.030
  "11406":["a:comunic"],"11805":["a:turismo"],"122051200":["a:desporto"],"12505":["a:desporto","a:prof-edf"],"12507":["a:hotel"]}
 assert all(v_.lstrip("!")[2:] in _ids for vs_ in NBS_MAP.values() for v_ in vs_), "NBS_MAP com id inexistente"
 NBS=json.load(open("nbs.json")); CNAE=json.load(open("cnae.json"))
-json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP,"ismp":IS_MP,"isgeral":IS_GERAL,"sinon":SINON,"chat":(json.load(open("../chat.json")) if __import__("os").path.exists("../chat.json") else {})}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
+SIMPLES=json.load(open("simples.json"))
+json.dump({"fontes":FONTES,"itens":itens,"ativ":A,"normas":NORMAS,"lc381":LC381,"lc383":LC383,"ncm":NCM,"nbs":NBS,"cnae":CNAE,"cnaemap":CNAE_MAP,"nbsmap":NBS_MAP,"ismp":IS_MP,"simples":SIMPLES,"isgeral":IS_GERAL,"sinon":SINON,"chat":(json.load(open("../chat.json")) if __import__("os").path.exists("../chat.json") else {})}, open("data.json","w"), ensure_ascii=False, separators=(",",":"))
 from collections import Counter
 print(len(itens), Counter(i["a"] for i in itens)); print(len(A))
 print([ (i["n"],i["p"],i["x"]) for i in itens if i["a"]=="I"][18:20])

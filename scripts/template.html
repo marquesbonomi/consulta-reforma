@@ -134,6 +134,8 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .calc2 label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .calc2 input,.calc2 select{font:600 1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .calc2 select{font-family:var(--f-body)}
+.sn-novo td{font-weight:700;color:var(--accent)}
+#v-simples details{margin:8px 0}#v-simples summary{cursor:pointer;font-weight:600}
 .res2{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px;font:600 1rem var(--f-mono);font-variant-numeric:tabular-nums}
 .res2 div{display:flex;flex-direction:column}
 .res2 span{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -270,6 +272,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <button class="tab" role="tab" id="tab-chat" aria-selected="false">Pergunte sobre a reforma</button>
   <button class="tab" role="tab" id="tab-anexos" aria-selected="false">Navegar por benefício</button>
   <button class="tab" role="tab" id="tab-estoque" aria-selected="false">Crédito do estoque</button>
+  <button class="tab" role="tab" id="tab-simples" aria-selected="false">Simples Nacional</button>
   <button class="tab" role="tab" id="tab-prazos" aria-selected="false">Prazos e obrigações</button>
   <button class="tab" role="tab" id="tab-cbs" aria-selected="false">Regulamento CBS</button>
   <button class="tab" role="tab" id="tab-normas" aria-selected="false">Normas consideradas</button>
@@ -384,6 +387,50 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 
   <section>
     <details><summary>Ver texto da LC 214/2025 (arts. 381 e 383)</summary><pre class="txt" id="est-texto"></pre></details>
+  </section>
+</div>
+</div>
+
+<div id="v-simples" hidden>
+<div class="est">
+  <section>
+    <h2>Simples Nacional em 2027 e 2028</h2>
+    <p class="lead">A empresa do Simples continua pagando um único DAS. A diferença é que, no lugar do PIS e da Cofins, entra a <b>CBS</b>, e passa a existir uma pequena parcela de <b>IBS</b>. As tabelas abaixo são as novas tabelas da LC 123 para 2027 e 2028.</p>
+    <ul>
+      <li>A alíquota nominal de cada faixa praticamente não muda; muda a repartição do DAS entre os tributos.</li>
+      <li>Quem compra de empresa do Simples só aproveita como crédito a CBS e o IBS que estão dentro do DAS. A empresa do Simples pode optar por recolher a CBS e o IBS por fora, no regime regular, para que o cliente aproveite o crédito integral (LC 214/2025, art. 41, § 3º).</li>
+      <li>Na 6ª faixa (receita acima de R$ 3,6 milhões), a tabela não reparte ICMS, ISS nem IBS dentro do DAS.</li>
+    </ul>
+    <p class="cite">LC 214/2025, Anexos XVIII a XXII, que dão nova redação aos Anexos I a V da LC 123/2006 (Anexo III com a redação da LC 227/2026). Alíquota efetiva: LC 123, art. 18, § 1º-A.</p>
+  </section>
+
+  <section>
+    <h2>Simulação do DAS</h2>
+    <div class="calc2">
+      <label for="sn-anexo">Anexo<select id="sn-anexo"></select></label>
+      <label for="sn-rbt">Receita bruta dos últimos 12 meses (R$)<input id="sn-rbt" inputmode="decimal" value="600.000,00"></label>
+      <label for="sn-mes">Receita do mês (R$)<input id="sn-mes" inputmode="decimal" value="50.000,00"></label>
+    </div>
+    <div class="res2">
+      <div><span>Faixa</span><b id="sn-faixa"></b></div>
+      <div><span>Alíquota nominal</span><b id="sn-nom"></b></div>
+      <div><span>Alíquota efetiva</span><b class="big" id="sn-ef"></b></div>
+      <div><span>DAS do mês</span><b class="big" id="sn-das"></b></div>
+    </div>
+    <div class="tabela" id="sn-part"></div>
+    <p class="cite" id="sn-obs"></p>
+  </section>
+
+  <section>
+    <h2>Tabelas por anexo (2027 e 2028)</h2>
+    <div id="sn-tabs"></div>
+  </section>
+
+  <section>
+    <h2>MEI: valores fixos mensais</h2>
+    <p>Valores que o MEI paga por mês de ICMS, ISS, CBS e IBS, além da contribuição ao INSS. O ICMS e o ISS caem aos poucos e somem em 2033.</p>
+    <div class="tabela" id="sn-mei"></div>
+    <p class="cite">Anexo VII da LC 123/2006, na redação da LC 214/2025. Limite de receita do MEI: R$ 110 mil em 2027 e R$ 140 mil a partir de 2028 (LC 238/2026).</p>
   </section>
 </div>
 </div>
@@ -1009,7 +1056,7 @@ function verAnexo(a){
 }
 
 function aba(n){
-  for (const k of ["busca","chat","anexos","estoque","prazos","cbs","normas"]){
+  for (const k of ["busca","chat","anexos","estoque","simples","prazos","cbs","normas"]){
     $("#tab-"+k).setAttribute("aria-selected", n===k); $("#v-"+k).hidden = n!==k; }
 }
 const NT = {base:["Base","t-zero"], aplicada:["Aplicada","t-red"], "sem efeito":["Sem efeito nos benefícios","t-esp"], pendente:["Texto pendente","t-cheia"]};
@@ -1030,6 +1077,7 @@ $("#tab-busca").onclick = () => aba("busca");
 $("#tab-anexos").onclick = () => aba("anexos");
 $("#tab-normas").onclick = () => aba("normas");
 $("#tab-estoque").onclick = () => aba("estoque");
+$("#tab-simples").onclick = () => aba("simples");
 $("#tab-prazos").onclick = () => aba("prazos");
 $("#tab-cbs").onclick = () => aba("cbs");
 $("#est-texto").textContent = DATA.lc381 + "\n\n" + DATA.lc383;
@@ -1045,6 +1093,43 @@ function calcEstoque(){
 }
 ["est-valor","est-mes"].forEach(id => $("#"+id).addEventListener("input", calcEstoque));
 calcEstoque();
+// ---- Simples Nacional: simulação e tabelas (dados das tabelas da LC 214) ----
+const SN = DATA.simples || {anexos:{}, mei:[]};
+const pct2 = v => (v*100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
+$("#sn-anexo").innerHTML = Object.entries(SN.anexos).map(([k,a]) => `<option value="${k}">Anexo ${k}: ${esc(a.nome.split(" (")[0])}</option>`).join("");
+function calcSimples(){
+  const a = SN.anexos[$("#sn-anexo").value]; if (!a) return;
+  const rbt = num($("#sn-rbt")), mes = num($("#sn-mes"));
+  const lim = [180000, 360000, 720000, 1800000, 3600000, 4800000];
+  const idx = lim.findIndex(x => rbt <= x), fora = idx === -1, i = fora ? 5 : idx, f = a.faixas[i];
+  const ef = rbt > 0 ? Math.max(0, (rbt * f.aliq - f.ded) / rbt) : f.aliq;
+  let part = Object.entries(a.partilha[i]), obs = "";
+  if (i === 4 && a.iss5 && ef > a.iss5.limite){
+    const r = ef - 0.05;
+    part = [...Object.entries(a.iss5.pct).map(([t,p]) => [t, r * p / ef]), ["ISS", 0.05 / ef]];
+    obs = `5ª faixa com alíquota efetiva acima de ${pct2(a.iss5.limite)}: ISS fixo em 5% da receita e o restante repartido entre os demais tributos. `;
+  }
+  $("#sn-faixa").textContent = fora ? "Acima do limite do Simples" : `${i+1}ª (${f.txt})`;
+  $("#sn-nom").textContent = pct2(f.aliq);
+  $("#sn-ef").textContent = pct2(ef);
+  $("#sn-das").textContent = brl(mes * ef);
+  $("#sn-part").innerHTML = `<table><thead><tr><th>Tributo</th><th>Parte do DAS</th><th>% da receita</th><th>Valor no mês</th></tr></thead><tbody>${part.map(([t,p]) =>
+    `<tr${t==="CBS"||t==="IBS" ? ' class="sn-novo"' : ""}><td>${t}</td><td class="n">${pct2(p)}</td><td class="n">${pct2(ef*p)}</td><td class="n">${brl(mes*ef*p)}</td></tr>`).join("")}</tbody></table>`;
+  $("#sn-obs").textContent = (fora ? "Receita acima de R$ 4,8 milhões: a empresa sai do Simples. " : "")
+    + obs + (i === 5 ? "Na 6ª faixa a tabela não reparte ICMS, ISS nem IBS dentro do DAS. " : "")
+    + ($("#sn-anexo").value === "IV" ? "No Anexo IV a contribuição previdenciária patronal (CPP) é paga fora do DAS. " : "")
+    + "Alíquota efetiva = (receita de 12 meses × alíquota nominal − valor a deduzir) ÷ receita de 12 meses (LC 123, art. 18, § 1º-A). Simulação sem fator r, sem retenções e sem ICMS-ST.";
+}
+["sn-anexo","sn-rbt","sn-mes"].forEach(id => $("#"+id).addEventListener("input", calcSimples));
+calcSimples();
+$("#sn-tabs").innerHTML = Object.entries(SN.anexos).map(([k,a]) => `<details><summary>Anexo ${k}: ${esc(a.nome)}</summary>
+  <div class="tabela"><table><thead><tr><th>Faixa</th><th>Receita em 12 meses (R$)</th><th>Alíquota</th><th>Valor a deduzir (R$)</th></tr></thead><tbody>${a.faixas.map((f,j) =>
+    `<tr><td>${j+1}ª</td><td>${esc(f.txt)}</td><td class="n">${pct2(f.aliq)}</td><td class="n">${f.ded ? f.ded.toLocaleString("pt-BR",{minimumFractionDigits:2}) : "–"}</td></tr>`).join("")}</tbody></table></div>
+  <div class="tabela"><table><thead><tr><th>Faixa</th>${a.cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${a.partilha.map((p,j) =>
+    `<tr><td>${j+1}ª</td>${a.cols.map(c => `<td class="n">${p[c] != null ? pct2(p[c]) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`).join("");
+$("#sn-mei").innerHTML = (() => { const cols = ["ICMS","ISS","CBS","IBS","TOTAL"];
+  return `<table><thead><tr><th>Período</th>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${SN.mei.map(m =>
+    `<tr><td>${esc(m.periodo)}</td>${cols.map(c => { const k = m.cols.indexOf(c); return `<td class="n">${k < 0 ? "–" : "R$ " + m.vals[k].toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:3})}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`; })();
 const irNcm = tr => { $("#q").value = tr.dataset.ncm || tr.dataset.cod; render(); $(".tabs").scrollIntoView({block:"start"}); };
 $("#lista").addEventListener("click", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr) irNcm(tr); const ax = e.target.closest("[data-anexo]"); if (ax) verAnexo(ax.dataset.anexo); });
 $("#lista").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-ncm], tr[data-cod]"); if (tr && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); irNcm(tr); } });
