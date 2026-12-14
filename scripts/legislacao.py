@@ -21,7 +21,8 @@ NORMAS_LEG = [
     ("../atos/ato-conjunto-rfb-cgibs-8-2026.pdf", "Ato Conjunto RFB/CGIBS nº 8/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
-    ("../atos/ato-conjunto-rfb-cgibs-11-2026.pdf", "Ato Conjunto RFB/CGIBS nº 11/2026 (valor de mercado do imóvel)", False),  # textos sem PDF: .txt do site de normas da Receita
+    ("../atos/ato-conjunto-rfb-cgibs-11-2026.pdf", "Ato Conjunto RFB/CGIBS nº 11/2026 (valor de mercado do imóvel)", False),
+    ("../atos/ato-conjunto-rfb-cgibs-12-2026.pdf", "Ato Conjunto RFB/CGIBS nº 12/2026 (emissão dos documentos fiscais)", False),  # textos sem PDF: .txt do site de normas da Receita
 ] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 16)]
 # documentos cujos anexos (listas de membros etc.) não entram no chat
 SEM_ANEXOS = {"ato-tecnico-conjunto-9-2026.pdf"}
