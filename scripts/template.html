@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("crt-tema");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+
 <title>Consulta Reforma Tributária</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +52,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .aliq label{display:flex;align-items:center;gap:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .aliq input{width:6.2em;font:600 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);text-align:right}
 .aliq .tot{font:600 .95rem var(--f-mono);color:var(--ink)}
+.tema{margin-left:auto}.tema+.sair{margin-left:0}
 .sair{margin-left:auto;font:600 .85rem var(--f-body);padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--muted);cursor:pointer}
 .sair:hover,.sair:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 .aliq .tot span{color:var(--muted);font:600 .78rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
@@ -243,6 +246,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     <label for="cbs">CBS % <input id="cbs" inputmode="decimal" value="10,4"></label>
     <label for="ibs">IBS % <input id="ibs" inputmode="decimal" value="0,1"></label>
     <div class="tot"><span>Cheia</span><b id="cheia"></b></div>
+    <button type="button" class="sair tema" id="tema"></button>
     <button type="button" class="sair" id="sair">Sair</button>
   </div>
 </div>
@@ -1283,6 +1287,14 @@ $("#tab-chat").onclick = () => { aba("chat"); exemplosChat(); if (CHAT.url) carr
 $("#chat-form").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#chat-q").value.trim(); if (!q || $("#chat-env").disabled) return; $("#chat-q").value = ""; perguntar(q); });
 $("#chat-q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("#chat-form").requestSubmit(); } });
 
+
+// ---- botão de modo claro/escuro (guardado neste navegador) ----
+function temaAtual(){ const t = document.documentElement.getAttribute("data-theme"); return t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+function rotuloTema(){ const b = document.getElementById("tema"); if (!b) return; const esc = temaAtual() === "dark";
+  b.textContent = esc ? "\u2600 Modo claro" : "\u263E Modo escuro"; b.setAttribute("aria-label", esc ? "Mudar para o modo claro" : "Mudar para o modo escuro"); }
+document.getElementById("tema").addEventListener("click", () => { const n = temaAtual() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", n); try { localStorage.setItem("crt-tema", n); } catch (e) {} rotuloTema(); });
+rotuloTema();
 </script>
 </body>
 </html>
