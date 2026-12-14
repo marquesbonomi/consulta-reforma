@@ -1159,7 +1159,7 @@ $("#limpar").addEventListener("click", () => { $("#q").value = ""; aba("busca");
 let tm; $("#q").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { aba("busca"); render(); }, 150); });
 ["cbs","ibs"].forEach(id => $("#"+id).addEventListener("input", render));
 
-$("#q").value = "0402.21.10";
+$("#q").value = "";  // a consulta sempre abre limpa
 render();
 // ---------- Chat "Pergunte sobre a reforma" ----------
 // A busca dos trechos acontece aqui na página (base criptografada corpus.bin, aberta com a chave do login).
