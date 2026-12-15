@@ -1253,7 +1253,7 @@ render();
     sns: { tit: "Precificação — Simples Nacional / Serviço", tipo: "serv", aliq: { rot: "Alíquota efetiva do Simples (%)", ini: "6" } },
     snc: { tit: "Precificação — Simples Nacional / Comércio/Indústria", tipo: "prod", aliq: { rot: "Alíquota efetiva do Simples (%)", ini: "4" } },
   };
-  let k = "lps", sel = null; const aliqs = { lpc: "18", sns: "6", snc: "4" };
+  let k = "lps", sel = null; const aliqs = { lpc: "18,00%", sns: "6,00%", snc: "4,00%" };
   const R = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const P2 = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
   const rotTrat = (t, red) => !t ? "Alíquota cheia" : red >= 1 ? "Alíquota zero" : red > 0 ? `Redução de ${Math.round(red * 100)}%` : TR[t] ? TR[t].l : "Alíquota cheia";
@@ -1308,7 +1308,7 @@ render();
     if (!(V > 0)){ erros.push("informe o valor atual (maior que zero)"); $("#prec-v").classList.add("err"); }
     if (c.aliq && !(A > 0 && A < 100)){ erros.push("informe a alíquota (entre 0 e 100%)"); $("#prec-a").classList.add("err"); }
     if (erros.length){ $("#prec-erro").textContent = "Para calcular, " + erros.join(", ") + "."; $("#prec-erro").hidden = false; $("#prec-res").hidden = true; return; }
-    $("#prec-erro").hidden = true; $("#prec-v").value = R(V);
+    $("#prec-erro").hidden = true; $("#prec-v").value = R(V); if (c.aliq) $("#prec-a").value = pctCampo(A);
     const cbs = num($("#cbs")) / 100, ibs = num($("#ibs")) / 100, red = Math.min(1, Math.max(0, sel.red || 0));
     const r = k === "lps" ? PREC.lpServico(V, cbs, ibs, red) : k === "lpc" ? PREC.lpComercio(V, A / 100, cbs, ibs, red)
       : PREC.simples(V, A / 100, k === "sns" ? "servico" : "comercio", cbs, ibs, red);
@@ -1351,6 +1351,11 @@ render();
   $("#prec-v").addEventListener("blur", fmtValor);
   $("#prec-v").addEventListener("focus", (e) => { const v = PREC.lerNumero(e.target.value); if (v > 0){ e.target.value = v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); e.target.select(); } });
   $("#prec-v").addEventListener("input", () => { $("#prec-v").value = $("#prec-v").value.replace(/[^\d.,R$\s]/g, ""); });
+  // alíquota sempre em %: ao sair do campo (ou ao calcular), mostra 6,00%
+  const pctCampo = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + "%";
+  $("#prec-a").addEventListener("blur", (e) => { const v = PREC.lerNumero(e.target.value); if (v > 0) e.target.value = pctCampo(v); });
+  $("#prec-a").addEventListener("focus", (e) => { const v = PREC.lerNumero(e.target.value); if (v > 0){ e.target.value = v.toLocaleString("pt-BR", { maximumFractionDigits: 4 }); e.target.select(); } });
+  $("#prec-a").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/[^\d.,%\s]/g, ""); });
   document.querySelectorAll(".prec-aba").forEach((b) => b.addEventListener("click", () => trocarAba(b.dataset.k)));
   let tp; $("#prec-q").addEventListener("input", () => { clearTimeout(tp); tp = setTimeout(mostrarOpcoes, 150); });
   $("#prec-op").addEventListener("click", (e) => { const b = e.target.closest(".prec-op"); if (b) escolher($("#prec-op")._ops[+b.dataset.i]); });
