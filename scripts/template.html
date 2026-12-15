@@ -145,6 +145,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--p-azul:#7fb4e8;--p-verde:#5cc4a3;--p-ambar:#e0a45a;--p-verm:#f0938a}}
 :root[data-theme="dark"]{--p-azul:#7fb4e8;--p-verde:#5cc4a3;--p-ambar:#e0a45a;--p-verm:#f0938a}
 .prec{max-width:760px;margin:16px auto 0;display:flex;flex-direction:column;gap:16px}
+.prec [hidden]{display:none !important}
 .prec h2{font:700 1.3rem/1.2 var(--f-display);margin:0}
 .prec .sub{margin:2px 0 0}
 .prec-abas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -820,7 +821,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
     </div>
     <div class="prec-sel" id="prec-sel" hidden></div>
     <div class="prec-linha">
-      <label for="prec-v">Valor atual (R$)<input id="prec-v" inputmode="decimal" placeholder="1.000,00"></label>
+      <label for="prec-v">Valor atual (R$)<input id="prec-v" inputmode="decimal" placeholder="R$ 0,00"></label>
       <label for="prec-a" id="prec-a-rot"><span></span><input id="prec-a" inputmode="decimal"></label>
     </div>
     <p class="prec-erro" id="prec-erro" role="alert" hidden></p>
@@ -1307,7 +1308,7 @@ render();
     if (!(V > 0)){ erros.push("informe o valor atual (maior que zero)"); $("#prec-v").classList.add("err"); }
     if (c.aliq && !(A > 0 && A < 100)){ erros.push("informe a alíquota (entre 0 e 100%)"); $("#prec-a").classList.add("err"); }
     if (erros.length){ $("#prec-erro").textContent = "Para calcular, " + erros.join(", ") + "."; $("#prec-erro").hidden = false; $("#prec-res").hidden = true; return; }
-    $("#prec-erro").hidden = true;
+    $("#prec-erro").hidden = true; $("#prec-v").value = R(V);
     const cbs = num($("#cbs")) / 100, ibs = num($("#ibs")) / 100, red = Math.min(1, Math.max(0, sel.red || 0));
     const r = k === "lps" ? PREC.lpServico(V, cbs, ibs, red) : k === "lpc" ? PREC.lpComercio(V, A / 100, cbs, ibs, red)
       : PREC.simples(V, A / 100, k === "sns" ? "servico" : "comercio", cbs, ibs, red);
@@ -1345,6 +1346,11 @@ render();
     };
     $("#prec-res").scrollIntoView({ block: "start", behavior: "smooth" });
   }
+  // valor em reais: ao sair do campo (ou ao calcular), mostra no formato R$ 1.000,00
+  const fmtValor = () => { const v = PREC.lerNumero($("#prec-v").value); if (v > 0) $("#prec-v").value = R(v); };
+  $("#prec-v").addEventListener("blur", fmtValor);
+  $("#prec-v").addEventListener("focus", (e) => { const v = PREC.lerNumero(e.target.value); if (v > 0){ e.target.value = v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); e.target.select(); } });
+  $("#prec-v").addEventListener("input", () => { $("#prec-v").value = $("#prec-v").value.replace(/[^\d.,R$\s]/g, ""); });
   document.querySelectorAll(".prec-aba").forEach((b) => b.addEventListener("click", () => trocarAba(b.dataset.k)));
   let tp; $("#prec-q").addEventListener("input", () => { clearTimeout(tp); tp = setTimeout(mostrarOpcoes, 150); });
   $("#prec-op").addEventListener("click", (e) => { const b = e.target.closest(".prec-op"); if (b) escolher($("#prec-op")._ops[+b.dataset.i]); });
