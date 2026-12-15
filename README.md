@@ -56,3 +56,7 @@ No ar em: **https://crt.bonomi.com.br/** (endereço oficial, definido pela Bonom
 ## Verificar novidades no site do Comitê Gestor
 
 `node scripts/verificar_cgibs.mjs` abre as seções de cgibs.gov.br (resoluções, atos conjuntos, atos técnicos, portarias, cartilhas, guias, comunicados, documentos técnicos e notícias) e lista o que ainda não está no acervo. O que for analisado e deixado de fora entra em `fontes/cgibs-vistos.txt`, com o motivo. `--todos` lista tudo.
+
+## Precificador de produtos e serviços
+
+Aba da consulta. As fórmulas ficam em `scripts/precificador.js` (inserido na página pelo `montar.sh`) e são conferidas por `node --test scripts/precificador.test.mjs` (referências do prompt original: LP Serviço base 913,50; LP Comércio com ICMS 18% base 790,07; Simples Serviço 6% preço base 990,22; Simples Comércio 4% preço base 993,80). A busca de produto (NCM) ou serviço (NBS e atividades) usa as mesmas regras da primeira tela e aplica a redução do item escolhido à CBS e ao IBS.

@@ -140,6 +140,56 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .calc2 select{font-family:var(--f-body)}
 .sn-novo td{font-weight:700;color:var(--accent)}
 #v-simples details{margin:8px 0}#v-simples summary{cursor:pointer;font-weight:600}
+/* ---- Precificador ---- */
+:root{--p-azul:#185FA5;--p-verde:#0f6e56;--p-ambar:#854F0B;--p-verm:#a32d2d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--p-azul:#7fb4e8;--p-verde:#5cc4a3;--p-ambar:#e0a45a;--p-verm:#f0938a}}
+:root[data-theme="dark"]{--p-azul:#7fb4e8;--p-verde:#5cc4a3;--p-ambar:#e0a45a;--p-verm:#f0938a}
+.prec{max-width:760px;margin:16px auto 0;display:flex;flex-direction:column;gap:16px}
+.prec h2{font:700 1.3rem/1.2 var(--f-display);margin:0}
+.prec .sub{margin:2px 0 0}
+.prec-abas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prec-aba{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:600 .92rem var(--f-body);color:var(--muted);cursor:pointer;text-align:left}
+.prec-aba[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);box-shadow:inset 3px 0 0 var(--accent)}
+.prec-form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.prec-form h3{margin:0;font:700 1.05rem var(--f-body)}
+.prec-form label{display:flex;flex-direction:column;gap:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.prec-form input{font:600 1rem var(--f-body);padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;text-transform:none;letter-spacing:0}
+.prec-form input.err{border-color:var(--p-verm)}
+.prec-linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.prec-busca{position:relative}
+.prec-opcoes{position:absolute;z-index:6;left:0;right:0;top:100%;margin-top:4px;max-height:320px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.prec-op{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer;color:var(--ink);font:400 .9rem var(--f-body)}
+.prec-op:hover,.prec-op:focus-visible{background:var(--accent-soft);outline:none}
+.prec-op code{font:600 .82rem var(--f-mono)}
+.prec-op small{grid-column:2/4;color:var(--muted)}
+.prec-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:8px;font-size:.92rem}
+.prec-sel button{margin-left:auto;font:600 .82rem var(--f-body);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--muted);cursor:pointer}
+.prec-erro{color:var(--p-verm);font-weight:600;font-size:.9rem;margin:0}
+.prec-btn{align-self:flex-start;font:600 1rem var(--f-body);padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:var(--bg);cursor:pointer}
+.prec-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prec-card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px}
+.prec-card span{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
+.prec-card b{display:block;font:700 1.35rem var(--f-mono);color:var(--c);margin:4px 0}
+.prec-card small{color:var(--muted);font-size:.8rem}
+.prec-var{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.prec-var b{font:700 1.2rem var(--f-mono)}
+.prec-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prec-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.prec-col h4{margin:0 0 6px;font:700 1rem var(--f-body)}
+.prec-col table{width:100%;border-collapse:collapse;font-size:.92rem}
+.prec-col td{padding:4px 0;border-bottom:1px solid var(--line)}
+.prec-col td.n{text-align:right;font-family:var(--f-mono);white-space:nowrap}
+.prec-col tr.f td{font-weight:700;border-bottom:0}
+.prec-notas p{margin:4px 0;font-size:.85rem;color:var(--muted);text-align:justify}
+.prec-ref{font-weight:600}
+@media (max-width:640px){.prec-abas,.prec-cards,.prec-cols{grid-template-columns:1fr}}
+#prec-impressao{display:none}
+@media print{
+  body.imprimindo > *:not(#prec-impressao){display:none !important}
+  body.imprimindo #prec-impressao{display:block;max-width:760px;margin:0 auto}
+  #prec-impressao .prec-imprimir{display:none}
+  .prec-card,.prec-col,.prec-var{break-inside:avoid}
+}
 .res2{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px;font:600 1rem var(--f-mono);font-variant-numeric:tabular-nums}
 .res2 div{display:flex;flex-direction:column}
 .res2 span{font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -281,6 +331,7 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <button class="tab" role="tab" id="tab-prazos" aria-selected="false">Prazos e obrigações</button>
   <button class="tab" role="tab" id="tab-cbs" aria-selected="false">Regulamento CBS</button>
   <button class="tab" role="tab" id="tab-normas" aria-selected="false">Normas consideradas</button>
+  <button class="tab" role="tab" id="tab-preco" aria-selected="false">Precificador de produtos e serviços</button>
 </div>
 
 <div id="v-busca">
@@ -749,6 +800,36 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 </div>
 </div>
 
+<div id="v-preco" hidden>
+<div class="prec">
+  <div>
+    <h2>Precificador pós-reforma tributária</h2>
+    <p class="sub">Bonomi Contábil · compara o preço atual com o preço sugerido na transição de 2027, já com a redução do produto ou serviço escolhido.</p>
+  </div>
+  <div class="prec-abas" role="group" aria-label="Regime e atividade">
+    <button type="button" class="prec-aba" data-k="lps" aria-pressed="true">Lucro Presumido — Serviço</button>
+    <button type="button" class="prec-aba" data-k="lpc" aria-pressed="false">Lucro Presumido — Comércio/Indústria</button>
+    <button type="button" class="prec-aba" data-k="sns" aria-pressed="false">Simples Nacional — Serviço</button>
+    <button type="button" class="prec-aba" data-k="snc" aria-pressed="false">Simples Nacional — Comércio/Indústria</button>
+  </div>
+  <form class="prec-form" id="prec-form" novalidate>
+    <h3 id="prec-tit"></h3>
+    <div class="prec-busca">
+      <label for="prec-q"><span id="prec-q-rot"></span><input id="prec-q" type="search" autocomplete="off"></label>
+      <div class="prec-opcoes" id="prec-op" hidden></div>
+    </div>
+    <div class="prec-sel" id="prec-sel" hidden></div>
+    <div class="prec-linha">
+      <label for="prec-v">Valor atual (R$)<input id="prec-v" inputmode="decimal" placeholder="1.000,00"></label>
+      <label for="prec-a" id="prec-a-rot"><span></span><input id="prec-a" inputmode="decimal"></label>
+    </div>
+    <p class="prec-erro" id="prec-erro" role="alert" hidden></p>
+    <button type="submit" class="prec-btn">Calcular preço sugerido</button>
+  </form>
+  <div id="prec-res" hidden></div>
+</div>
+</div>
+
 <div id="v-normas" hidden>
   <p class="resumo">Normas já analisadas nesta consulta e o efeito de cada uma sobre os benefícios.</p>
   <div class="normas" id="normas"></div>
@@ -1076,7 +1157,7 @@ function verAnexo(a){
 }
 
 function aba(n){
-  for (const k of ["busca","chat","anexos","estoque","simples","prazos","cbs","normas"]){
+  for (const k of ["busca","chat","anexos","estoque","simples","prazos","cbs","normas","preco"]){
     $("#tab-"+k).setAttribute("aria-selected", n===k); $("#v-"+k).hidden = n!==k; }
 }
 const NT = {base:["Base","t-zero"], aplicada:["Aplicada","t-red"], "sem efeito":["Sem efeito nos benefícios","t-esp"], pendente:["Texto pendente","t-cheia"]};
@@ -1098,6 +1179,7 @@ $("#tab-anexos").onclick = () => aba("anexos");
 $("#tab-normas").onclick = () => aba("normas");
 $("#tab-estoque").onclick = () => aba("estoque");
 $("#tab-simples").onclick = () => aba("simples");
+$("#tab-preco").onclick = () => aba("preco");
 $("#tab-prazos").onclick = () => aba("prazos");
 $("#tab-cbs").onclick = () => aba("cbs");
 $("#est-texto").textContent = DATA.lc381 + "\n\n" + DATA.lc383;
@@ -1161,6 +1243,117 @@ let tm; $("#q").addEventListener("input", () => { clearTimeout(tm); tm = setTime
 
 $("#q").value = "";  // a consulta sempre abre limpa
 render();
+// ---------- Precificador de produtos e serviços ----------
+/*__PRECIFICADOR__*/
+(() => {
+  const CFG = {
+    lps: { tit: "Precificação — Lucro Presumido / Serviços", tipo: "serv", aliq: null },
+    lpc: { tit: "Precificação — Lucro Presumido / Comércio/Indústria", tipo: "prod", aliq: { rot: "Qual a sua alíquota de ICMS? (%)", ini: "18" } },
+    sns: { tit: "Precificação — Simples Nacional / Serviço", tipo: "serv", aliq: { rot: "Alíquota efetiva do Simples (%)", ini: "6" } },
+    snc: { tit: "Precificação — Simples Nacional / Comércio/Indústria", tipo: "prod", aliq: { rot: "Alíquota efetiva do Simples (%)", ini: "4" } },
+  };
+  let k = "lps", sel = null; const aliqs = { lpc: "18", sns: "6", snc: "4" };
+  const R = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const P2 = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  const rotTrat = (t, red) => !t ? "Alíquota cheia" : red >= 1 ? "Alíquota zero" : red > 0 ? `Redução de ${Math.round(red * 100)}%` : TR[t] ? TR[t].l : "Alíquota cheia";
+  // opções de produto (NCM) ou serviço (NBS e atividades), como na primeira tela
+  function opcoes(q){
+    const s = sem(q.trim()), d = dig(q), ws = s.split(/\s+/).filter(Boolean), out = [];
+    if (!ws.length) return out;
+    const porTexto = (txt) => ws.every((w) => txt.includes(w));
+    if (CFG[k].tipo === "prod"){
+      const lt = leafTxt(), sin = new Set(((DATA.sinon || {})[s] || []).map(dig));
+      const addNcm = (r) => { const t = tratarNcm(dig(r[0])); out.push({ tipo: "NCM", cod: r[0], desc: limpa(r[1]), red: redDe(t), trat: t.best ? DATA.fontes[t.best.i.a].trat : null, is: t.is }); };
+      LEAVES.forEach((r) => { if (sin.has(dig(r[0]))) addNcm(r); });
+      LEAVES.forEach((r, i) => { if (out.length < 40 && !sin.has(dig(r[0])) && ((d.length >= 2 && /^[\d.\s]+$/.test(q.trim()) && dig(r[0]).startsWith(d)) || (!/^[\d.\s]+$/.test(q.trim()) && porTexto(lt[i])))) {
+        const t = tratarNcm(dig(r[0])); out.push({ tipo: "NCM", cod: r[0], desc: limpa(r[1]), red: redDe(t), trat: t.best ? DATA.fontes[t.best.i.a].trat : null, is: t.is }); } });
+    } else {
+      const bt = nbsTxt();
+      BLEAVES.forEach((r, i) => { if (out.length < 30 && ((d.length >= 3 && /^[\d.\s]+$/.test(q.trim()) && dig(r[0]).startsWith(d)) || (!/^[\d.\s]+$/.test(q.trim()) && porTexto(bt[i])))) {
+        const dd = dig(r[0]), t = tratarNbs(dd), rg = regrasNbs(dd).map((v) => nomeRegra(v).t);
+        out.push({ tipo: "NBS", cod: r[0], desc: r[1], red: redDe(t), trat: t.best ? DATA.fontes[t.best.i.a].trat : null, obs: !t.best && rg.length ? "Pode se aplicar: " + rg.join("; ") + ". Se for o caso, escolha a atividade correspondente." : "" }); } });
+    }
+    DATA.ativ.forEach((a) => { if (out.length < 60 && porTexto(a._t)) out.push({ tipo: "Atividade", cod: "", desc: a.t, red: typeof a.red === "number" ? a.red : 0, trat: a.trat, obs: (typeof a.red !== "number" ? "Regime específico: o precificador usa a alíquota cheia; confirme com a Bonomi. " : "") + (a.obs || "") }); });
+    return out;
+  }
+  function mostrarOpcoes(){
+    const box = $("#prec-op"), q = $("#prec-q").value; const ops = opcoes(q);
+    if (!q.trim()){ box.hidden = true; return; }
+    box.innerHTML = ops.length ? ops.map((o, i) => `<button type="button" class="prec-op" data-i="${i}">${o.cod ? `<code>${esc(o.cod)}</code>` : `<code>${o.tipo}</code>`}<span>${esc(o.desc.slice(0, 120))}</span><span class="trat ${o.red >= 1 ? "t-zero" : o.red > 0 ? "t-red" : "t-cheia"}">${esc(rotTrat(o.trat, o.red))}</span>${o.obs ? `<small>${esc(o.obs.slice(0, 160))}</small>` : ""}</button>`).join("")
+      : `<p class="resumo" style="padding:10px">Nada encontrado. Tente outra palavra ou o código ${CFG[k].tipo === "prod" ? "NCM" : "NBS"}.</p>`;
+    box.hidden = false; box._ops = ops;
+  }
+  function escolher(o){
+    sel = o; $("#prec-op").hidden = true; $("#prec-q").value = ""; $("#prec-q").classList.remove("err");
+    $("#prec-sel").innerHTML = `<b>${o.cod ? esc(o.tipo + " " + o.cod) : "Atividade"}</b><span>${esc(o.desc.slice(0, 140))}</span><span class="trat ${o.red >= 1 ? "t-zero" : o.red > 0 ? "t-red" : "t-cheia"}">${esc(rotTrat(o.trat, o.red))}</span>${o.is ? '<span class="trat t-is">Imposto Seletivo (não incluído no cálculo)</span>' : ""}<button type="button" id="prec-trocar">Trocar</button>`;
+    $("#prec-sel").hidden = false; $("#prec-q").closest(".prec-busca").hidden = true;
+    $("#prec-trocar").onclick = () => { sel = null; $("#prec-sel").hidden = true; $("#prec-q").closest(".prec-busca").hidden = false; $("#prec-q").focus(); };
+  }
+  function trocarAba(n){
+    if (CFG[k].aliq) aliqs[k] = $("#prec-a").value;
+    if (CFG[n].tipo !== CFG[k].tipo){ sel = null; $("#prec-sel").hidden = true; $("#prec-q").closest(".prec-busca").hidden = false; }
+    k = n; const c = CFG[k];
+    document.querySelectorAll(".prec-aba").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === k));
+    $("#prec-tit").textContent = c.tit;
+    $("#prec-q-rot").textContent = c.tipo === "prod" ? "Produto (NCM, nome ou palavra)" : "Serviço (NBS, nome da atividade ou palavra)";
+    $("#prec-q").placeholder = c.tipo === "prod" ? "Ex.: 0402.21.10, leite, arroz, medicamento" : "Ex.: 1.1806.10.00, contabilidade, advocacia, hotel";
+    $("#prec-a-rot").hidden = !c.aliq; if (c.aliq){ $("#prec-a-rot span").textContent = c.aliq.rot; $("#prec-a").value = aliqs[k]; }
+    $("#prec-res").hidden = true; $("#prec-erro").hidden = true;
+  }
+  function calcular(){
+    const c = CFG[k], erros = []; ["prec-q","prec-v","prec-a"].forEach((id) => $("#"+id).classList.remove("err"));
+    const V = PREC.lerNumero($("#prec-v").value), A = c.aliq ? PREC.lerNumero($("#prec-a").value) : null;
+    if (!sel){ erros.push(c.tipo === "prod" ? "escolha o produto na lista" : "escolha o serviço na lista"); $("#prec-q").classList.add("err"); }
+    if (!(V > 0)){ erros.push("informe o valor atual (maior que zero)"); $("#prec-v").classList.add("err"); }
+    if (c.aliq && !(A > 0 && A < 100)){ erros.push("informe a alíquota (entre 0 e 100%)"); $("#prec-a").classList.add("err"); }
+    if (erros.length){ $("#prec-erro").textContent = "Para calcular, " + erros.join(", ") + "."; $("#prec-erro").hidden = false; $("#prec-res").hidden = true; return; }
+    $("#prec-erro").hidden = true;
+    const cbs = num($("#cbs")) / 100, ibs = num($("#ibs")) / 100, red = Math.min(1, Math.max(0, sel.red || 0));
+    const r = k === "lps" ? PREC.lpServico(V, cbs, ibs, red) : k === "lpc" ? PREC.lpComercio(V, A / 100, cbs, ibs, red)
+      : PREC.simples(V, A / 100, k === "sns" ? "servico" : "comercio", cbs, ibs, red);
+    mostrar(r, V, c, cbs, ibs, red);
+  }
+  function mostrar(r, V, c, cbs, ibs, red){
+    const n = r.novo, cor = r.variacao > 0 ? "var(--p-verm)" : "var(--p-verde)";
+    const linhas = (ls) => ls.map(([t, v]) => `<tr><td>${esc(t)}</td><td class="n">${R(v)}</td></tr>`).join("");
+    const redTxt = red >= 1 ? "alíquota zero" : red > 0 ? `redução de ${Math.round(red * 100)}%` : "alíquota cheia";
+    $("#prec-res").innerHTML = `
+      <p class="prec-ref">Referência: ${esc(sel.cod ? sel.tipo + " " + sel.cod + " – " : "")}${esc(sel.desc.slice(0, 160))} (${redTxt}: CBS ${P2(n.cbsA)} e IBS ${P2(n.ibsA)})</p>
+      <div class="prec-cards">
+        <div class="prec-card" style="--c:var(--p-azul)"><span>Valor total da NF — sistema atual</span><b>${R(V)}</b><small>Carga por dentro: ${P2(r.atual.carga)}</small></div>
+        <div class="prec-card" style="--c:var(--p-verde)"><span>Preço base — pós-reforma</span><b>${R(n.precoBase)}</b><small>Sem CBS e IBS (por fora).</small></div>
+        <div class="prec-card" style="--c:var(--p-ambar)"><span>Valor total da NF — pós-reforma</span><b>${R(n.nf)}</b><small>Base ${R(n.precoBase)} + CBS ${R(n.cbs)} + IBS ${R(n.ibs)}</small></div>
+      </div>
+      <div class="prec-var"><span>Variação no valor total da NF</span><b style="color:${cor}">${r.variacao > 0 ? "+" : ""}${r.variacao.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</b><span>(${R(V)} → ${R(n.nf)})</span><b style="color:${cor};font-size:1rem">${r.variacao > 0 ? "NF maior" : "NF menor"}</b></div>
+      <div class="prec-cols">
+        <div class="prec-col"><h4>Sistema atual</h4><table>${linhas(r.atual.linhas)}<tr class="f"><td>Total de tributos</td><td class="n">${R(r.atual.total)}</td></tr><tr class="f"><td>Lucro</td><td class="n">${R(r.atual.lucro)}</td></tr><tr class="f"><td>Preço ao cliente</td><td class="n">${R(V)}</td></tr></table></div>
+        <div class="prec-col"><h4>Pós-reforma (2027)</h4><table>${linhas(n.linhas.map(([t, v]) => [t === "CBS*" ? `CBS* (${P2(n.cbsA)})` : t === "IBS*" ? `IBS* (${P2(n.ibsA)})` : t, v]))}<tr class="f"><td>Total de tributos</td><td class="n">${R(n.total)}</td></tr><tr class="f"><td>Lucro</td><td class="n">${R(n.lucro)}</td></tr><tr class="f"><td>Preço ao cliente</td><td class="n">${R(n.nf)}</td></tr></table></div>
+      </div>
+      <div class="prec-notas">
+        ${r.participacao ? `<p>No Simples Nacional, a parcela de PIS/COFINS (${P2(r.participacao).replace(",00", "")} do DAS, equivalente a ${(r.reducaoPP * 100).toLocaleString("pt-BR", { maximumFractionDigits: 2 })} p.p.) é eliminada do DAS e substituída por CBS/IBS destacados por fora. O cálculo considera a opção de recolher CBS e IBS por fora do DAS (LC 214/2025, art. 41, § 3º).</p>` : ""}
+        <p>* CBS e IBS destacados na nota: cobrados por fora do preço base. IBS de ${P2(ibs)}: ${P2(ibs / 2)} estadual e ${P2(ibs / 2)} municipal.${red > 0 ? ` Com a ${redTxt} do item escolhido, CBS de ${P2(n.cbsA)} e IBS de ${P2(n.ibsA)}.` : ""}</p>
+        ${sel.is ? "<p>Este produto também está sujeito ao Imposto Seletivo, que não entra nesta conta.</p>" : ""}
+        <p>Estimativa com base nas regras de transição de 2027. Alíquotas definitivas serão fixadas por lei complementar. Consulte a Bonomi Contábil.</p>
+        <p>© ${new Date().getFullYear()} Bonomi Contábil — ferramenta de estimativa, não substitui análise tributária individualizada.</p>
+      </div>
+      <button type="button" class="prec-btn prec-imprimir" id="prec-print">Imprimir / PDF</button>`;
+    $("#prec-res").hidden = false;
+    $("#prec-print").onclick = () => {  // imprime só o resultado, com o logotipo da Bonomi
+      let box = document.getElementById("prec-impressao"); if (!box){ box = document.createElement("div"); box.id = "prec-impressao"; document.body.appendChild(box); }
+      const logo = document.querySelector(".logo-l"); box.innerHTML = (logo ? `<img src="${logo.src}" alt="Bonomi Contábil" style="height:40px;margin-bottom:8px">` : "") + `<h2 style="margin:0 0 8px">Precificador pós-reforma tributária</h2>` + $("#prec-res").innerHTML;
+      document.body.classList.add("imprimindo"); window.print();
+    };
+    $("#prec-res").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+  document.querySelectorAll(".prec-aba").forEach((b) => b.addEventListener("click", () => trocarAba(b.dataset.k)));
+  let tp; $("#prec-q").addEventListener("input", () => { clearTimeout(tp); tp = setTimeout(mostrarOpcoes, 150); });
+  $("#prec-op").addEventListener("click", (e) => { const b = e.target.closest(".prec-op"); if (b) escolher($("#prec-op")._ops[+b.dataset.i]); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".prec-busca")) $("#prec-op").hidden = true; });
+  $("#prec-form").addEventListener("submit", (e) => { e.preventDefault(); calcular(); });
+  $("#prec-q").addEventListener("keydown", (e) => { if (e.key === "Enter"){ e.preventDefault(); const ops = $("#prec-op")._ops; if (!$("#prec-op").hidden && ops && ops.length) escolher(ops[0]); } });
+  window.addEventListener("afterprint", () => document.body.classList.remove("imprimindo"));
+  trocarAba("lps");
+})();
 // ---------- Chat "Pergunte sobre a reforma" ----------
 // A busca dos trechos acontece aqui na página (base criptografada corpus.bin, aberta com a chave do login).
 // O servidor intermediário (Cloudflare Worker) só confere o acesso, aplica o limite diário e chama o Claude.
