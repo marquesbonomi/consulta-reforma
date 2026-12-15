@@ -25,8 +25,8 @@ python3 -I ../scripts/corpus.py lc.txt reg_arts.json cbs_arts.json data.json ../
 cd ..
 python3 -I -c "
 t=open('scripts/template.html').read(); d=open('dados/data.json').read().replace('</','<\\\\/')
-pr=open('scripts/precificador.js').read()
-open('dados/aberto.html','w').write(t.replace('/*__PRECIFICADOR__*/',pr).replace('__DATA__',d))"
+pr=open('scripts/precificador.js').read(); pl=open('scripts/planilha.js').read()
+open('dados/aberto.html','w').write(t.replace('/*__PRECIFICADOR__*/',pr).replace('/*__PLANILHA__*/',pl).replace('__DATA__',d))"
 # O site publicado é só a tela de login com o conteúdo criptografado (scripts/proteger.mjs).
 # Precisa do e-mail e da senha de um acesso cadastrado; eles NÃO ficam no repositório.
 if [ -z "${EMAIL_ACESSO:-}" ] || [ -z "${SENHA_ACESSO:-}" ]; then

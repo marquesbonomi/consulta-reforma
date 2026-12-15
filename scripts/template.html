@@ -227,6 +227,16 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
 .chat-topo h2{margin:0;font:700 1.2rem/1.25 var(--f-display)}
 .chat-topo p{margin:0;font-size:.88rem;line-height:1.55;color:var(--muted);text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .chat-msgs{display:flex;flex-direction:column;gap:12px}
+.chat-plan{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;background:var(--surface);border:1px dashed var(--accent);border-radius:10px;padding:14px 18px}
+.chat-plan>div{flex:1 1 320px}
+.chat-plan p{margin:4px 0 0;font-size:.88rem;color:var(--muted);text-align:justify}
+.botao-plan{font:600 .95rem var(--f-body);padding:9px 16px;border-radius:8px;background:var(--accent);color:var(--bg);cursor:pointer;white-space:nowrap}
+.botao-plan input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.botao-plan:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.plan-res table{border-collapse:collapse;font-size:.9rem;margin:6px 0}
+.plan-res td{padding:3px 10px 3px 0}
+.plan-res td.n{text-align:right;font-family:var(--f-mono)}
+.plan-baixar{display:inline-block;margin-top:8px;font:600 .95rem var(--f-body);padding:9px 16px;border-radius:8px;background:var(--accent);color:var(--bg);text-decoration:none}
 .msg{border-radius:10px;padding:12px 16px;max-width:100%;min-width:0;line-height:1.6;font-size:.97rem}
 .msg-eu{align-self:flex-end;background:var(--accent-soft);color:var(--ink);max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg-ia{align-self:stretch;background:var(--surface);border:1px solid var(--line)}
@@ -792,6 +802,13 @@ pre.txt{white-space:pre-wrap;font:400 .86rem/1.55 var(--f-body);background:var(-
   <div class="chat-topo">
     <h2>Pergunte sobre a reforma</h2>
     <p>Respostas geradas por inteligência artificial (Claude, da Anthropic) a partir das normas desta consulta: LC 214/2025, regulamentos do IBS e da CBS, anexos e atos. Cada resposta cita a base legal; confira os artigos antes de decidir. As perguntas não são guardadas. Limite de 30 perguntas por pessoa por dia.</p>
+  </div>
+  <div class="chat-plan">
+    <div>
+      <b>Planilha de produtos (NCM)</b>
+      <p>Anexe a lista de produtos do cliente (.xlsx ou .csv, com uma coluna de NCM). A consulta devolve a mesma planilha com o tratamento de IBS e CBS de cada item, as alíquotas e a base legal. O arquivo é lido aqui no seu navegador: não é enviado para nenhum servidor e não gasta perguntas do chat.</p>
+    </div>
+    <label class="botao-plan" for="plan-arq">📎 Anexar planilha<input id="plan-arq" type="file" accept=".xlsx,.xlsm,.csv,.txt"></label>
   </div>
   <div class="chat-msgs" id="chat-msgs" aria-live="polite"></div>
   <form class="chat-form" id="chat-form">
@@ -1364,6 +1381,60 @@ render();
   $("#prec-q").addEventListener("keydown", (e) => { if (e.key === "Enter"){ e.preventDefault(); const ops = $("#prec-op")._ops; if (!$("#prec-op").hidden && ops && ops.length) escolher(ops[0]); } });
   window.addEventListener("afterprint", () => document.body.classList.remove("imprimindo"));
   trocarAba("lps");
+})();
+// ---------- Planilha de NCMs anexada no chat: preenche IBS/CBS de cada produto, tudo no navegador ----------
+/*__PLANILHA__*/
+(() => {
+  const P2 = (v) => (v * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+  const NOVAS = ["NCM consultado", "Descrição oficial do NCM", "Tratamento IBS/CBS", "Redução", "CBS", "IBS", "IBS + CBS", "Imposto Seletivo", "Base legal", "Observação"];
+  function analisar(cel, cbs, ibs){
+    const d = PLAN.digNcm(cel);
+    if (!d) return null;
+    const row = NMAP.get(d);
+    if (d.length !== 8 || !row) return { cont: "nao", cols: [String(cel), "", "NCM não encontrado", "", "", "", "", "", "", "Código não existe na Tabela NCM vigente (" + DATA.ncm.vig.replace(/[()]/g, "") + "). Confira o código."] };
+    const t = tratarNcm(d), red = redDe(t), f = t.best ? DATA.fontes[t.best.i.a] : null;
+    const trat = f ? TR[f.trat].l : "Alíquota cheia";
+    const base = f ? (/^[IVX]+$/.test(t.best.i.a) ? `LC 214/2025, Anexo ${t.best.i.a}, item ${t.best.i.n} (art. ${f.lc})` : `${f.rot || f.tit} (LC 214/2025, art. ${f.lc})`) + (f.reg && f.reg !== "—" ? `; regulamentos do IBS e da CBS, art. ${f.reg}` : "") : "Não consta nas listas de benefício da LC 214/2025 nem dos regulamentos";
+    const obs = [];
+    if (t.cond.length) obs.push("Também pode ter benefício condicionado: " + t.cond.map((x) => DATA.fontes[x.i.a].rot + " – " + DATA.fontes[x.i.a].cond).join(" | "));
+    if (!f && +d.slice(0, 2) <= 14) obs.push("Se for produto agropecuário, pesqueiro ou extrativista in natura, tem redução de 60% mesmo fora das listas (regulamentos, art. 212).");
+    if (f && f.cond) obs.push("Condição: " + f.cond);
+    const is = t.is ? "Sim — " + isRegrasNcm(d).map((r) => r.t).join("; ") : "Não";
+    return { cont: red >= 1 ? "zero" : red > 0 ? "red" + Math.round(red * 100) : "cheia", is: t.is,
+      cols: [row[0], (() => { const tr = trilha(d).map((x) => limpa(x[1])); const fim = tr.at(-1) || ""; return tr.length > 2 && fim.length < 60 ? tr[1].replace(/\.$/, "").slice(0, 90) + " › " + fim : fim; })(), trat, red ? { pct: red } : "", { pct: cbs * (1 - red) }, { pct: ibs * (1 - red) }, { pct: (cbs + ibs) * (1 - red) }, is, base, obs.join(" ")] };
+  }
+  async function processar(arq){
+    const caixa = addMsg("msg-ia plan-res", `<p class="digitando">Lendo a planilha ${esc(arq.name)}…</p>`);
+    try {
+      const linhas = await PLAN.lerArquivo(arq.name, new Uint8Array(await arq.arrayBuffer()));
+      const pos = PLAN.acharColunaNcm(linhas);
+      if (!pos) throw new Error("Não encontrei uma coluna de NCM. Coloque o título \"NCM\" na coluna com os códigos (8 dígitos) e anexe de novo.");
+      const cbs = num($("#cbs")) / 100, ibs = num($("#ibs")) / 100, larg = Math.max(...linhas.map((l) => l.length));
+      const saida = [], cont = {}; let n = 0, nIs = 0;
+      linhas.forEach((l, i) => {
+        const base = Array.from({ length: larg }, (_, k) => { const v = l[k]; return v === "" || v == null ? "" : k !== pos.col && /^-?(0|[1-9]\d*)(\.\d+)?(E[+-]?\d+)?$/i.test(String(v).trim()) ? Number(v) : String(v); });
+        if (i === pos.cab){ saida.push([...base, ...NOVAS]); return; }
+        if (i < pos.cab){ saida.push(base); return; }
+        const r = analisar(l[pos.col], cbs, ibs);
+        if (!r){ saida.push(base); return; }
+        n++; cont[r.cont] = (cont[r.cont] || 0) + 1; if (r.is) nIs++;
+        saida.push([...base, ...r.cols]);
+      });
+      if (pos.cab < 0) saida.unshift([...Array.from({ length: larg }, (_, k) => k === pos.col ? "NCM" : ""), ...NOVAS]);
+      if (!n) throw new Error("A coluna de NCM foi encontrada, mas não tem códigos para consultar.");
+      const cabIdx = pos.cab < 0 ? 0 : pos.cab;
+      const blob = PLAN.gravarXlsx(saida, { aba: "IBS e CBS", cabecalho: cabIdx, larguras: [...Array(larg).fill(16), 14, 40, 22, 10, 9, 9, 11, 30, 45, 50] });
+      const url = URL.createObjectURL(blob), nome = arq.name.replace(/\.[^.]+$/, "") + " - IBS e CBS.xlsx";
+      const rot = { zero: "Alíquota zero", cheia: "Alíquota cheia", nao: "NCM não encontrado (conferir)" };
+      const linhasRes = Object.entries(cont).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td>${rot[k] || "Redução de " + k.slice(3) + "%"}</td><td class="n">${v}</td></tr>`).join("");
+      caixa.innerHTML = `<p><b>Planilha pronta: ${n} ${n === 1 ? "produto analisado" : "produtos analisados"}.</b> Alíquotas usadas: CBS ${P2(cbs)} e IBS ${P2(ibs)} (2027 e 2028).</p>
+        <table>${linhasRes}${nIs ? `<tr><td>Sujeitos também ao Imposto Seletivo</td><td class="n">${nIs}</td></tr>` : ""}</table>
+        <p>Foram acrescentadas colunas com o tratamento, a redução, as alíquotas de CBS e IBS, o Imposto Seletivo, a base legal e observações. As reduções seguem os anexos da LC 214/2025 e os regulamentos; confira as condições indicadas na coluna "Observação".</p>
+        <a class="plan-baixar" href="${url}" download="${esc(nome)}">⬇ Baixar ${esc(nome)}</a>`;
+    } catch (e){ caixa.className = "msg msg-erro"; caixa.textContent = e.message || "Não consegui ler a planilha."; }
+    $("#plan-arq").value = "";
+  }
+  $("#plan-arq").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) processar(f); });
 })();
 // ---------- Chat "Pergunte sobre a reforma" ----------
 // A busca dos trechos acontece aqui na página (base criptografada corpus.bin, aberta com a chave do login).

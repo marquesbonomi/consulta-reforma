@@ -60,3 +60,7 @@ No ar em: **https://crt.bonomi.com.br/** (endereço oficial, definido pela Bonom
 ## Precificador de produtos e serviços
 
 Aba da consulta. As fórmulas ficam em `scripts/precificador.js` (inserido na página pelo `montar.sh`) e são conferidas por `node --test scripts/precificador.test.mjs` (referências do prompt original: LP Serviço base 913,50; LP Comércio com ICMS 18% base 790,07; Simples Serviço 6% preço base 990,22; Simples Comércio 4% preço base 993,80). A busca de produto (NCM) ou serviço (NBS e atividades) usa as mesmas regras da primeira tela e aplica a redução do item escolhido à CBS e ao IBS.
+
+## Planilha de NCMs no chat
+
+Na aba "Pergunte sobre a reforma", o botão "Anexar planilha" lê um .xlsx ou .csv do cliente **no próprio navegador** (nada vai para servidor nem para a IA), acha a coluna de NCM, aplica as mesmas regras da consulta a cada código e devolve a planilha com colunas de tratamento, redução, CBS, IBS, Imposto Seletivo, base legal e observação. Leitura e gravação de planilhas: `scripts/planilha.js` (sem bibliotecas externas), inserido pelo `montar.sh`; testes em `node --test scripts/planilha.test.mjs`.
