@@ -7,6 +7,8 @@ NORMAS_LEG = [
     ("lc-227-2026.pdf", "LC 227/2026", False),
     ("lc-238-2026.pdf", "LC 238/2026 (limite do MEI)", False),
     ("decreto-13140-2026.pdf", "Decreto nº 13.140/2026 (dispensas do nanoempreendedor e do MEI)", False),  # texto do Planalto em decreto-13140-2026.txt
+    ("adi-rfb-10-2026.pdf", "ADI RFB nº 10/2026 (crédito do estoque no Simples híbrido)", False),  # texto do site de normas da Receita em .txt
+    ("in-rfb-2355-2026.pdf", "IN RFB nº 2.355/2026 (créditos de PIS/Cofins usados na CBS)", False),
     ("mp-1399-2026.pdf", "MP nº 1.399/2026 (alíquotas do Imposto Seletivo em 2027)", False),  # texto do Planalto em mp-1399-2026.txt  # texto do Planalto em lc-238-2026.txt (cópia da página em .htm)
     ("portaria-conjunta-mf-cgibs-14-2026.pdf", "Portaria Conjunta MF/CGIBS nº 14/2026 (combustíveis)", False),
     ("portaria-conjunta-mf-cgibs-7-2026.pdf", "Portaria Conjunta MF/CGIBS nº 7/2026", False),
@@ -23,7 +25,10 @@ NORMAS_LEG = [
     ("../atos/ato-conjunto-rfb-cgibs-9-2026.pdf", "Ato Conjunto RFB/CGIBS nº 9/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-10-2026.pdf", "Ato Conjunto RFB/CGIBS nº 10/2026", False),
     ("../atos/ato-conjunto-rfb-cgibs-11-2026.pdf", "Ato Conjunto RFB/CGIBS nº 11/2026 (valor de mercado do imóvel)", False),
-    ("../atos/ato-conjunto-rfb-cgibs-12-2026.pdf", "Ato Conjunto RFB/CGIBS nº 12/2026 (emissão dos documentos fiscais)", False),  # textos sem PDF: .txt do site de normas da Receita
+    ("../atos/ato-conjunto-rfb-cgibs-12-2026.pdf", "Ato Conjunto RFB/CGIBS nº 12/2026 (emissão dos documentos fiscais)", False),
+    ("../atos/ato-conjunto-rfb-cgibs-13-2026.pdf", "Ato Conjunto RFB/CGIBS nº 13/2026 (atualização de valores pelo IPCA)", False),
+    ("../atos/ato-conjunto-rfb-cgibs-14-2026.pdf", "Ato Conjunto RFB/CGIBS nº 14/2026 (importação de serviços financeiros)", False),
+    ("../atos/ato-conjunto-rfb-cgibs-15-2026.pdf", "Ato Conjunto RFB/CGIBS nº 15/2026 (prazos de recolhimento em 2027)", False),  # textos sem PDF: .txt do site de normas da Receita
 ] + [(f"../atos-tecnicos/ato-tecnico-conjunto-{n}-2026.pdf", f"Ato Técnico Conjunto RFB/CGIBS nº {n}/2026", False) for n in range(1, 16)]
 # documentos cujos anexos (listas de membros etc.) não entram no chat
 SEM_ANEXOS = {"ato-tecnico-conjunto-9-2026.pdf"}

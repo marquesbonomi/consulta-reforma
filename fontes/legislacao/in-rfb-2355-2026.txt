@@ -1,0 +1,99 @@
+INSTRUÇÃO NORMATIVA RFB Nº 2355, DE 4 DE DEZEMBRO DE 2026
+Publicado(a) no DOU de 11/12/2026, seção 1-E, página 15
+Altera a Instrução Normativa RFB nº 2.055, de 6 de dezembro de 2021, que dispõe sobre restituição, compensação, ressarcimento e reembolso no âmbito da Secretaria Especial da Receita Federal do Brasil.
+O SECRETÁRIO ESPECIAL DA RECEITA FEDERAL DO BRASIL, no uso da atribuição que lhe confere o art. 350, caput, inciso III, do Regimento Interno da Secretaria Especial da Receita Federal do Brasil, aprovado pela Portaria ME nº 284, de 27 de julho de 2020, e tendo em vista o disposto no art. 378 da Lei Complementar nº 214, de 16 de janeiro de 2025, e no Decreto nº 12.955, de 29 de abril de 2026, resolve:
+Art. 1º A Instrução Normativa RFB nº 2.055, de 6 de dezembro de 2021, passa a vigorar com as seguintes alterações:
+"Art. 1º ................................................................................................................
+III - ressarcimento e compensação de créditos do Imposto sobre Produtos Industrializados - IPI, da Contribuição para os Programas de Integração Social e de Formação do Patrimônio do Servidor Público - Contribuição para o PIS/Pasep, da Contribuição para o Financiamento da Seguridade Social - Cofins e do Regime Especial de Reintegração de Valores Tributários para as Empresas Exportadoras - Reintegra;   import_export
+IV - reembolso de quotas de salário-família e de salário-maternidade; e   import_export
+V - utilização de créditos da Contribuição para o PIS/Pasep e da Cofins de que trata o art. 378 da Lei Complementar nº 214, de 16 de janeiro de 2025, para compensação com débitos da Contribuição Social sobre Bens e Serviços - CBS." (NR)   import_export
+"Art. 56-A. A pessoa jurídica que, em 31 de dezembro de 2026, possuir créditos relativos ao regime de não cumulatividade da Contribuição para o PIS/Pasep e da Cofins, inclusive créditos presumidos, ainda não apropriados ou utilizados, nos termos do art. 378 da Lei Complementar nº 214, de 16 de janeiro de 2025, poderá utilizá-los para compensação com débitos próprios da CBS, mediante prévia formalização do Pedido de Utilização de Créditos da Contribuição para o PIS/Pasep e da Cofins para Compensação com Débitos da CBS - PUC.   import_export
+§ 1º Poderão ser objeto do PUC os créditos que:   import_export
+I - permanecerem válidos na data de extinção da Contribuição para o PIS/Pasep e da Cofins;   import_export
+II - estiverem devidamente registrados na EFD-Contribuições, nos termos da legislação da Contribuição para o PIS/Pasep e da Cofins e da Instrução Normativa RFB nº 1.252, de 1º de março de 2012;   import_export
+III - não tiverem sido utilizados para desconto, compensação, ressarcimento ou outra forma de aproveitamento do direito creditório; e   import_export
+IV - estiverem disponíveis para utilização na data da apresentação do pedido.   import_export
+§ 2º Desde que atendidos os requisitos previstos no § 1º, os créditos poderão ser utilizados por meio do PUC ainda que não sejam passíveis de ressarcimento em espécie ou de compensação com outros tributos administrados pela Secretaria Especial da Receita Federal do Brasil.   import_export
+§ 3º Não poderão ser objeto de PUC os créditos:   import_export
+I - relativos a pagamento indevido ou a maior de tributo;   import_export
+II - que não pertençam à pessoa jurídica requerente;   import_export
+III - já integralmente incluídos em pedido de ressarcimento ou declaração de compensação;   import_export
+IV - extintos por prescrição ou decadência; e   import_export
+V - cuja utilização esteja vedada por disposição legal.   import_export
+§ 4º No caso de sucessão empresarial, a empresa sucessora poderá pleitear os créditos da sucedida." (NR)   import_export
+"Art. 56-B. O PUC deverá ser apresentado pelo estabelecimento matriz da pessoa jurídica mediante a utilização do programa PER/DCOMP.   import_export
+§ 1º Caso não seja possível a utilização do programa PER/DCOMP, o contribuinte poderá formalizar o pedido de utilização de crédito em processo administrativo por meio do sistema Requerimentos Web, disponível no Portal de Serviços da Receita Federal, acompanhado da documentação comprobatória do direito creditório.   import_export
+§ 2º Para fins do disposto no § 1º, aplica-se o disposto nos arts. 160 e 161." (NR)   import_export
+"Art. 56-C. O PUC deverá:   import_export
+I - referir-se a um único trimestre-calendário;   import_export
+II - identificar separadamente os créditos da Contribuição para o PIS/Pasep e da Cofins;   import_export
+III - indicar o saldo credor mensal apurado no trimestre-calendário a que se refere;   import_export
+IV - discriminar os valores anteriormente utilizados em compensação, ressarcimento ou qualquer outra modalidade de aproveitamento, desde que não registrados na EFD-Contribuições; e   import_export
+V - indicar o valor do crédito destinado à compensação com débitos da CBS.   import_export
+§ 1º O valor do PUC somado ao valor do pedido de ressarcimento relativo ao mesmo crédito do respectivo trimestre-calendário deverá corresponder à totalidade do saldo credor remanescente.   import_export
+§ 2º Para fins do disposto no § 1º, considera-se saldo credor remanescente o saldo apurado ao final do trimestre-calendário, após a dedução dos valores:   import_export
+I - utilizados mediante desconto da Contribuição para o PIS/Pasep e da Cofins;   import_export
+II - objeto de pedido de compensação anterior;   import_export
+III - objeto de pedido de ressarcimento anterior;   import_export
+IV - estornados na escrituração;   import_export
+V - transferidos em operações de sucessão; e   import_export
+VI - correspondentes a qualquer outra forma de utilização ou redução do direito creditório.   import_export
+§ 3º A parcela objeto de PUC será utilizada exclusivamente na compensação de débitos da CBS, vedados o ressarcimento em espécie e a compensação com outros tributos administrados pela Secretaria Especial da Receita Federal do Brasil." (NR)   import_export
+"Art. 56-D. O PUC poderá ser apresentado somente depois de transmitida a EFD-Contribuições relativa ao período de apuração de dezembro de 2026.   import_export
+Parágrafo único. O crédito objeto do PUC deverá estar demonstrado de forma individualizada na escrituração correspondente:   import_export
+I - ao período em que tenha sido apurado; e   import_export
+II - aos períodos em que tenham ocorrido as utilizações de que trata o art. 56-C, § 2º." (NR)   import_export
+"Art. 56-E. A recepção válida do PUC constitui requisito para a utilização do crédito na compensação de débitos da CBS.   import_export
+§ 1º Após o deferimento do PUC, a utilização do crédito será efetuada de forma automática pela apuração assistida da CBS a que se refere o art. 46 da Lei Complementar nº 214, de 16 de janeiro de 2025, sem a necessidade de ação adicional por parte do contribuinte.   import_export
+§ 2º A simples apresentação do PUC:   import_export
+I - não extingue débito da CBS do contribuinte;   import_export
+II - não caracteriza compensação; e   import_export
+III - não suspende a exigibilidade do débito da CBS.   import_export
+§ 3º A fluência do prazo de que trata o art. 378, inciso I, da Lei Complementar nº 214, de 2025, fica suspensa no período compreendido entre a data de apresentação do PUC e a data da disponibilização do crédito para a apuração assistida da CBS.   import_export
+§ 4º A compensação será considerada efetuada na data em que o crédito for utilizado para extinção do débito da CBS na forma do §1º.   import_export
+§ 5º Os débitos da CBS compensados sofrerão a incidência de acréscimos legais, na forma da legislação de regência, até a data da apresentação do PUC.   import_export
+§ 6º O controle do saldo será efetuado automaticamente pela apuração assistida da CBS, sem a necessidade de atuação do contribuinte na EFD-Contribuições." (NR)   import_export
+"Art. 56-F. Não poderá ser objeto de PUC o crédito cujo valor possa ser alterado, total ou parcialmente, por decisão definitiva proferida em processo judicial ou administrativo fiscal em curso, relativo à determinação ou à exigência da Contribuição para o PIS/Pasep ou da Cofins.   import_export
+Parágrafo único. Ao formalizar o PUC, o representante legal da pessoa jurídica deverá declarar, sob as penas da lei, que o crédito objeto do pedido não se encontra na situação referida no caput." (NR)   import_export
+"Art. 109. A retificação de pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou de declaração de compensação, formalizados pelo sujeito passivo com utilização:   import_export
+I - do programa PER/DCOMP, deverá ser requerida mediante documento retificador gerado por meio do referido programa;   import_export
+II - de formulário, nas hipóteses em que admitida, deverá ser requerida mediante formulário retificador, o qual será juntado ao processo administrativo de restituição, de ressarcimento, de reembolso ou de compensação para posterior exame pelo Auditor-Fiscal da Receita Federal do Brasil; e   import_export
+III - do sistema Requerimentos Web, disponível no Portal de Serviços da Receita Federal, nas hipóteses em que admitida." (NR)   import_export
+"Art. 110. Poderá ser objeto de retificação pelo sujeito passivo o pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou a declaração de compensação, desde que esteja pendente de decisão administrativa na data do envio do documento retificador.   import_export
+......................................................................................................................." (NR)
+"Art. 115. O cancelamento do pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou da declaração de compensação, formalizado pelo sujeito passivo com utilização:   import_export
+...........................................................................................................................
+II - de formulário ou do sistema Requerimentos Web, nas hipóteses em que admitidos, deverá ser solicitado mediante requerimento, o qual será juntado ao processo administrativo correspondente, para exame pelo Auditor-Fiscal da Receita Federal do Brasil." (NR)   import_export
+"Art. 116. Poderá ser objeto de cancelamento pelo sujeito passivo o pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou a declaração de compensação, desde que pendente de decisão administrativa na data do envio do pedido de cancelamento.   import_export
+......................................................................................................................" (NR)
+"Art. 118. Considera-se pendente de decisão administrativa, para fins do disposto neste Capítulo, o pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou a declaração de compensação, enquanto o sujeito passivo não for intimado do despacho decisório proferido pelo Auditor-Fiscal da Receita Federal do Brasil." (NR)   import_export
+"Art. 119. A decisão relativa ao pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito, caberá à DRF ou à Delegacia Especializada da Receita Federal do Brasil que, na data do despacho decisório, tenha jurisdição sobre o domicílio tributário do sujeito passivo." (NR)   import_export
+"Art. 140. O sujeito passivo poderá apresentar manifestação de inconformidade contra a decisão que indeferiu seu pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou contra a decisão que não homologou a compensação por ele efetuada no prazo de trinta dias, contado da data da ciência da referida decisão, nos termos da Lei nº 9.430, de 27 de dezembro de 1996.   import_export
+.............................................................................................................................
+"Art. 146. É definitiva a decisão do Auditor-Fiscal da Receita Federal do Brasil que não admitir pedido de retificação ou de cancelamento de pedido de restituição, de ressarcimento, de reembolso ou de utilização de crédito ou de declaração de compensação." (NR)   import_export
+"Art. 151. ...........................................................................................................
+............................................................................................................................
+IV - na compensação do crédito de IRRF relativo a juros sobre capital próprio e de IRRF incidente sobre pagamentos efetuados a cooperativas a que se referem o art. 81 e o caput do art. 82, respectivamente;   import_export
+V - no ressarcimento ou na compensação de crédito fiscal decorrente de subvenção para implantação ou expansão de empreendimento econômico a que se referem os arts. 58-A a 58-C; e   import_export
+VI - na utilização de créditos da Contribuição para o PIS/Pasep e da Cofins para compensação de débitos da CBS, a que se referem os arts. 56-A a 56-F." (NR)   import_export
+"Art. 154-A. No caso de pagamento indevido de restituição, ressarcimento ou reembolso, a cobrança dos valores indevidamente restituídos, ressarcidos ou reembolsados observará o rito processual estabelecido na Lei nº 9.784, de 29 de janeiro de 1999.   import_export
+§ 1º Na hipótese de apresentação de manifestação de inconformidade contra a decisão de indeferimento do pedido de restituição, ressarcimento ou reembolso a que se refere o art. 140, ficarão suspensos:   import_export
+I - o julgamento do recurso apresentado nos termos da Lei nº 9.784, de 29 de janeiro de 1999; e   import_export
+II - a cobrança dos valores indevidamente restituídos, ressarcidos ou reembolsados.   import_export
+§ 2º A suspensão a que se refere o § 1º produzirá efeitos até a data em que se tornar definitiva a decisão de indeferimento do pedido de restituição, ressarcimento ou reembolso.   import_export
+§ 3º A Subsecretaria de Arrecadação, Cadastros e Atendimento poderá editar normas complementares ao disposto neste artigo ." (NR)   import_export
+Art. 2º A Seção III do Capítulo III da Instrução Normativa RFB nº 2.055, de 6 de dezembro de 2021, passa a vigorar com o seguinte enunciado:
+"Seção III
+Dos créditos da Contribuição para o PIS/Pasep e da Cofins" (NR)   import_export
+Art. 3º Ficam inseridas as seguintes subseções na Seção III do Capítulo III da Instrução Normativa RFB nº 2.055, de 6 de dezembro de 2021
+I - Subseção I, com o seguinte enunciado, posicionado imediatamente antes do art. 48:
+"Subseção I
+Do ressarcimento e da compensação de créditos da Contribuição para o PIS/Pasep e da Cofins" (NR)   import_export
+II - Subseção II, com o seguinte enunciado, na qual serão inseridos os art. 56-A a 56-F:
+"Subseção II
+Do Pedido de Utilização de Créditos da Contribuição para o PIS/Pasep e da Cofins para Compensação com Débitos da CBS" (NR)   import_export
+Art. 4º O Capítulo VII da Instrução Normativa RFB nº 2.055, de 6 de dezembro de 2021, passa a vigorar com o seguinte enunciado:
+"CAPÍTULO VII
+DA RETIFICAÇÃO E DO CANCELAMENTO DO PEDIDO DE RESTITUIÇÃO, DO PEDIDO DE RESSARCIMENTO, DO PEDIDO DE REEMBOLSO, DO PEDIDO DE UTILIZAÇÃO DE CRÉDITO E DA DECLARAÇÃO DE COMPENSAÇÃO" (NR)   import_export
+Art. 5º Esta Instrução Normativa entra em vigor na data de sua publicação no Diário Oficial da União.
+ROBINSON SAKIYAMA BARREIRINHAS
