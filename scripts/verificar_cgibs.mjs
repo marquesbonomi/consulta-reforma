@@ -14,7 +14,7 @@ const MENU = /^\/(inicial|institucional|quem-somos|conselho-superior|organograma
 const conhecidos = new Set();
 (function varre(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) e.isDirectory() ? varre(path.join(d, e.name)) : conhecidos.add(e.name.toLowerCase()); })(path.join(RAIZ, "fontes"));
 const vistos = path.join(RAIZ, "fontes", "cgibs-vistos.txt");
-if (fs.existsSync(vistos)) for (const l of fs.readFileSync(vistos, "utf8").split("\n")) { const k = l.split("|")[0].trim().toLowerCase(); if (k && !k.startsWith("#")) conhecidos.add(k); }
+if (fs.existsSync(vistos)) for (const l of fs.readFileSync(vistos, "utf8").split("\n")) { const k = l.split("|")[0].trim().toLowerCase(); if (k && !k.startsWith("#")) { conhecidos.add(k); if (!k.includes("/") && !k.includes(".")) conhecidos.add("noticia/" + k); } }  // aceita notícia anotada sem o prefixo "noticia/"
 const px = process.env.HTTPS_PROXY || process.env.https_proxy;
 const b = await chromium.launch({ ...(px ? { proxy: { server: px } } : {}), args: ["--ignore-certificate-errors"] });
 const p = await b.newPage(); const achados = new Map();

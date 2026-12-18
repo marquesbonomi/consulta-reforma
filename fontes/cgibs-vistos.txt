@@ -108,4 +108,8 @@ noticia/receita-federal-e-comite-gestor-do-ibs-consolidam-regras-sobre-documento
 16081724-ato-conjunto-rfb-cgibs-15-14-12-dou.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-15-2026.pdf
 15181551-06-versoes-dos-esquemas-xsd-da-dere-15-12-2026.pdf | fora: tabela técnica de versões dos esquemas XSD da DeRE
 15181216-06-arquivos-xsd-producao-restrita-empresas-piloto-15-12-2026.zip | fora: arquivos técnicos XSD da DeRE
-cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere | lida: guardada em fontes/noticias/cgibs-2026-12-15-dere-ajuste-fechamento-mensal.txt
+noticia/cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere | lida: guardada em fontes/noticias/cgibs-2026-12-15-dere-ajuste-fechamento-mensal.txt
+noticia/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027 | lida: notícia do Ato Conjunto nº 15/2026, já incluído (aba Prazos e obrigações)
+17142120-ato-conjunto-rfb-cgibs-16-15-12-dou.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-16-2026.pdf
+17142122-ato-conjunto-rfb-cgibs-17-15-12-dou.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-17-2026.pdf
+17142125-ato-conjunto-rfb-cgibs-18-15-12-dou-1.pdf | no acervo: fontes/atos/ato-conjunto-rfb-cgibs-18-2026.pdf
